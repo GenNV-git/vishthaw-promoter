@@ -1,0 +1,49 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isPdf() {
+      return request.resource.contentType == 'application/pdf';
+    }
+
+    // Brochure PDFs: publicly readable (the gate is the mobile-number modal
+    // in the UI, not file permissions — these are marketing documents).
+    // Only admins may upload/replace, max 50 MB, PDFs only.
+    match /brochures/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && isPdf()
+                   && request.resource.size < 50 * 1024 * 1024;
+    }
+
+    // Project imagery: public read, admin write, images only, max 10 MB.
+    match /projects/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && isImage()
+                   && request.resource.size < 10 * 1024 * 1024;
+    }
+
+    // Logo and general site assets.
+    match /site/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && isImage()
+                   && request.resource.size < 10 * 1024 * 1024;
+    }
+
+    // Default deny.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

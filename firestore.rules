@@ -1,0 +1,194 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+
+    // An admin is any signed-in user carrying the custom claim admin == true.
+    // Set it with the Firebase Admin SDK (see README "Create your admin user").
+    // Signing up alone does NOT grant admin.
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    function isNonEmptyString(v, maxLen) {
+      return v is string && v.size() > 0 && v.size() <= maxLen;
+    }
+
+    // Canonical +91XXXXXXXXXX only — mirrors normalizeIndianMobile().
+    function isNormalizedMobile(v) {
+      return v is string && v.matches('^\\+91[6-9][0-9]{9}$');
+    }
+
+    // Only these keys may appear, and required ones must be present.
+    function hasOnly(keys) {
+      return request.resource.data.keys().hasOnly(keys);
+    }
+
+    // ============================================================
+    // PUBLIC CONTENT — world-readable, admin-writable
+    // ============================================================
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /brochures/{brochureId} {
+      // Unpublished brochures stay invisible to the public via `get`, which
+      // is checked per-document. The list rule stays permissive because
+      // Firestore rules cannot inspect query filters — enforcement of the
+      // published-only view happens on the `get` side above (and in the
+      // public brochure query itself).
+      allow get: if resource.data.published == true || isAdmin();
+      allow list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /amenities/{amenityId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ============================================================
+    // LEADS — fully closed to the public
+    // ============================================================
+    //
+    // Deliberately NO public access of any kind. Firestore rules cannot
+    // inspect a query's where() filters, so there is no way to allow
+    // "query leads where mobileNumber == mine" without also allowing
+    // "list every lead". Dedupe therefore runs in the trusted server route
+    // /api/leads/resolve using the Admin SDK, which bypasses these rules.
+    //
+    // Result: a visitor can never read anyone's phone number, including
+    // their own, straight from the database.
+    match /leads/{leadId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ============================================================
+    // ANALYTICS — public may append, only admins may read
+    // ============================================================
+
+    match /brochureSessions/{sessionId} {
+      // Reading other people's reading habits is admin-only.
+      allow read: if isAdmin();
+
+      // A visitor may open a session for a lead id they just obtained.
+      allow create: if isNonEmptyString(request.resource.data.leadId, 128)
+                    && isNonEmptyString(request.resource.data.brochureId, 128)
+                    && isNonEmptyString(request.resource.data.sessionId, 128)
+                    && request.resource.data.downloaded is bool
+                    && request.resource.data.durationSeconds is number
+                    && request.resource.data.durationSeconds >= 0;
+
+      // Heartbeats/close may only touch the analytics fields, and may never
+      // rewrite who the session belongs to.
+      allow update: if hasOnly([
+                         'leadId', 'brochureId', 'projectId', 'sessionId',
+                         'startedAt', 'createdAt',
+                         'endedAt', 'durationSeconds', 'lastPage',
+                         'pagesViewed', 'downloaded'
+                       ])
+                    && request.resource.data.leadId == resource.data.leadId
+                    && request.resource.data.brochureId == resource.data.brochureId
+                    && request.resource.data.sessionId == resource.data.sessionId
+                    && request.resource.data.durationSeconds is number
+                    && request.resource.data.durationSeconds >= 0;
+
+      // Analytics history must not be erasable by visitors.
+      allow delete: if isAdmin();
+    }
+
+    match /pageViews/{pageViewId} {
+      allow read: if isAdmin();
+      allow create: if isNonEmptyString(request.resource.data.sessionId, 128)
+                    && isNonEmptyString(request.resource.data.leadId, 128)
+                    && isNonEmptyString(request.resource.data.brochureId, 128)
+                    && request.resource.data.pageNumber is int
+                    && request.resource.data.pageNumber > 0
+                    && request.resource.data.pageNumber <= 2000;
+      // Append-only for the public.
+      allow update, delete: if isAdmin();
+    }
+
+    // ============================================================
+    // ENQUIRIES — public may submit, only admins may read
+    // ============================================================
+
+    match /enquiries/{enquiryId} {
+      allow read: if isAdmin();
+
+      allow create: if isNonEmptyString(request.resource.data.name, 120)
+                    && isNormalizedMobile(request.resource.data.mobileNumber)
+                    && request.resource.data.status == 'new'
+                    && request.resource.data.source in ['contact', 'enquire']
+                    && (request.resource.data.message == null
+                        || (request.resource.data.message is string
+                            && request.resource.data.message.size() <= 2000))
+                    // optional "How far is it from me?" result: a small map
+                    && (!('distanceCheck' in request.resource.data)
+                        || (request.resource.data.distanceCheck is map
+                            && request.resource.data.distanceCheck.size() <= 12
+                            && request.resource.data.distanceCheck.place is string
+                            && request.resource.data.distanceCheck.place.size() <= 120
+                            && request.resource.data.distanceCheck.km is number))
+                    // optional visit details (IP, approximate place, device, source)
+                    && (!('visitor' in request.resource.data)
+                        || (request.resource.data.visitor is map
+                            && request.resource.data.visitor.size() <= 14
+                            && request.resource.data.visitor.vid is string
+                            && request.resource.data.visitor.vid.size() <= 40));
+
+      // A visitor cannot revisit, edit, or delete a submitted enquiry.
+      allow update, delete: if isAdmin();
+    }
+
+    // ============================================================
+    // PLOT HOLDERS — who each reserved / booked plot is for (admin only)
+    // ============================================================
+    //
+    // Names and mobile numbers of buyers. Never public: the website only
+    // reads the plot status from the project document.
+    match /plotHolders/{projectId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ============================================================
+    // DISTANCE CHECKS — "How far is it from me?" (town + km only)
+    // ============================================================
+    //
+    // Written only by the website's server (/api/distance, Admin SDK, which
+    // bypasses these rules). No names, numbers or coordinates are stored.
+    match /distanceChecks/{checkId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ============================================================
+    // VISITS — IP address + approximate location of each visit
+    // ============================================================
+    //
+    // Written only by the website's server (/api/visit, Admin SDK). Personal
+    // data: admins only, deleted after 30 days.
+    match /visits/{visitId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if false;
+    }
+
+    // ============================================================
+    // DEFAULT DENY — anything not matched above is refused
+    // ============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

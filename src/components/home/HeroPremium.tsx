@@ -1,0 +1,135 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, BadgeCheck, CalendarCheck, MapPin, Ruler, Star } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { Button } from '@/components/ui/Button';
+import { MEDIA } from '@/lib/media';
+
+/**
+ * HOME HERO (premium) - deep navy with the Green Paradise render across the
+ * full width on desktops (it is as wide as the screen, so almost nothing is
+ * cut) and shown whole under the text on phones. Serif italic for the second
+ * line, a "now selling" strip with the project logo at the foot.
+ */
+export function HeroPremium({
+  lineOne,
+  lineTwo,
+  subheadline,
+  projectHref,
+  projectName,
+  plotRange,
+}: {
+  lineOne: string;
+  lineTwo?: string;
+  subheadline?: string;
+  projectHref: string;
+  projectName: string;
+  plotRange?: string;
+}) {
+  const img = MEDIA.render;
+  const faces = MEDIA.handover.slice(0, 4);
+  const short = projectName.replace(/^Vishthaw\s+/i, '');
+
+  return (
+    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+      {/* full-width render (desktop) */}
+      <div aria-hidden className="absolute inset-0 -z-20 hidden lg:block">
+        <Image src={img.src} alt="" fill priority sizes="100vw" className="hero-kenburns object-cover object-[50%_45%]" />
+      </div>
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(7,26,48,0.97)_0%,rgba(7,26,48,0.9)_34%,rgba(7,26,48,0.45)_62%,rgba(7,26,48,0.15)_100%)] lg:block"
+      />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-64 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent" />
+      {/* soft gold light */}
+      <div aria-hidden className="absolute -left-40 top-24 -z-10 h-[420px] w-[420px] rounded-full bg-gold-500/10 blur-[110px]" />
+
+      <Container className="flex flex-col pb-10 pt-[118px] sm:pt-[132px] lg:min-h-[800px] lg:pb-12 lg:pt-[136px]">
+        <div className="max-w-[660px]">
+          <p className="hero-in flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.24em] text-gold-400">
+            <span aria-hidden className="h-px w-10 bg-gold-500" /> Since 2008 · DTCP approved layouts
+          </p>
+          <h1 className="hero-in mt-6 font-display text-[clamp(42px,6.2vw,84px)] font-semibold leading-[1.02] tracking-[-0.02em]" style={{ animationDelay: '0.08s' }}>
+            {lineOne}
+            {lineTwo && (
+              <span className="mt-1 block font-serif font-medium italic tracking-[-0.01em] text-gold-400">{lineTwo}</span>
+            )}
+          </h1>
+          {subheadline && (
+            <p className="hero-in mt-7 max-w-xl text-[17px] leading-relaxed text-white/75 sm:text-lg" style={{ animationDelay: '0.2s' }}>
+              {subheadline}
+            </p>
+          )}
+          <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.3s' }}>
+            <Button href={projectHref}>
+              Explore {short} <ArrowRight size={17} />
+            </Button>
+            <Button href="/enquire" variant="outlineLight">
+              <CalendarCheck size={17} /> Book a site visit
+            </Button>
+          </div>
+          <div className="hero-in mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: '0.42s' }}>
+            <div className="flex -space-x-3">
+              {faces.map((f, i) => (
+                <span key={f.src} className="relative h-11 w-11 overflow-hidden rounded-full border-[3px] border-navy-950 bg-navy-800" style={{ zIndex: 10 - i }}>
+                  <Image src={f.src} alt="" fill sizes="44px" className="object-cover" />
+                </span>
+              ))}
+            </div>
+            <div className="leading-tight">
+              <p className="font-display text-xl font-semibold">2,000+ families</p>
+              <p className="flex items-center gap-1 text-sm text-white/70">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} size={14} className="fill-gold-500 text-gold-500" />
+                ))}
+                <span className="ml-1">4.7 customer rating</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* render, shown whole on phones and tablets */}
+        <figure className="hero-in relative mt-10 overflow-hidden rounded-2xl ring-1 ring-white/15 lg:hidden" style={{ animationDelay: '0.2s' }}>
+          <Image src={img.src} alt={img.alt} width={img.w} height={img.h} priority sizes="100vw" className="h-auto w-full" />
+          <span className="absolute bottom-2 right-2 rounded-md bg-navy-950/60 px-2 py-0.5 text-[10px] text-white backdrop-blur">Artist&apos;s impression</span>
+        </figure>
+
+        {/* now selling */}
+        <div className="hero-in mt-8 lg:mt-auto lg:pt-14" style={{ animationDelay: '0.5s' }}>
+          <div className="grid overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1fr_auto]">
+            <Link href={projectHref} className="flex items-center gap-4 bg-white px-5 py-4 sm:col-span-2 lg:col-span-1 lg:px-6" aria-label={`${projectName} project page`}>
+              <Image src={MEDIA.projectLogo.src} alt={projectName} width={MEDIA.projectLogo.w} height={MEDIA.projectLogo.h} className="h-auto w-[150px]" />
+              <span className="hidden border-l border-navy-900/10 pl-4 text-[11px] font-semibold uppercase leading-tight tracking-[0.16em] text-gold-700 xl:block">
+                Now
+                <br />
+                selling
+              </span>
+            </Link>
+            {[
+              { Icon: MapPin, k: 'Location', v: 'Thimmavaram, Chengalpattu' },
+              { Icon: Ruler, k: 'Villa plots', v: plotRange ?? '875 – 2,400 sq ft' },
+              { Icon: BadgeCheck, k: 'Approval', v: 'DTCP approved' },
+            ].map(({ Icon, k, v }) => (
+              <div key={k} className="flex items-center gap-3 border-t border-white/10 px-5 py-4 sm:border-l lg:border-t-0">
+                <Icon size={20} className="shrink-0 text-gold-400" />
+                <span className="leading-tight">
+                  <span className="block text-[11px] uppercase tracking-[0.16em] text-white/55">{k}</span>
+                  <span className="mt-1 block text-[15px] font-semibold">{v}</span>
+                </span>
+              </div>
+            ))}
+            <div className="flex items-center border-t border-white/10 p-3 sm:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0">
+              <Link
+                href={projectHref}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-400"
+              >
+                View project <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+          <p className="mt-3 hidden text-right text-[11px] text-white/45 lg:block">Background: artist&apos;s impression of Green Paradise</p>
+        </div>
+      </Container>
+    </section>
+  );
+}

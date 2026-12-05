@@ -1,0 +1,55 @@
+/*
+ * Every photo with its real pixel size, so pages can show it at its own
+ * shape (width/height) instead of cropping it into a fixed box.
+ */
+export interface Media {
+  src: string;
+  w: number;
+  h: number;
+  alt: string;
+}
+
+const m = (src: string, w: number, h: number, alt: string): Media => ({ src, w, h, alt });
+
+export const MEDIA = {
+  entrance: m('/img/green-paradise-entrance.webp', 819, 562, 'The Vishthaw Green Paradise entrance arch at Sri Ramakrishna Nagar, Chengalpattu'),
+  render: m('/img/green-paradise-render.webp', 1752, 945, "Green Paradise layout, artist's impression from the brochure"),
+  map: m('/img/green-paradise-map.webp', 645, 543, 'Location map of Green Paradise with GST Road, Chengalpattu railway station and Mahindra World City'),
+  masterLayout: m('/img/green-paradise-master-layout.webp', 1241, 1754, 'Green Paradise master layout with plot numbers, roads and the park'),
+  brochureCover: m('/brochures/green-paradise-cover.webp', 900, 1273, 'Cover of the Green Paradise brochure'),
+  founder: m('/img/founder-karthikeyan.webp', 900, 1004, 'Karthikeyan K, Founder and Managing Director of Vishthaw Promoters'),
+  founderSmall: m('/img/leaders/karthikeyan.webp', 302, 350, 'Karthikeyan K, Founder and Managing Director'),
+  award: m('/img/leaders/award.webp', 720, 660, 'The Vishthaw leadership team receiving an industry award'),
+  site: [
+    m('/img/green-paradise/site-1.webp', 516, 550, 'A family home already built on a Vishthaw plot'),
+    m('/img/green-paradise/site-2.webp', 358, 263, 'New homes in a Vishthaw layout'),
+    m('/img/green-paradise/site-3.webp', 358, 263, 'Freshly laid black-top road at Green Paradise'),
+    m('/img/green-paradise/site-4.webp', 740, 263, 'Black-top road inside Green Paradise'),
+    m('/img/green-paradise/site-5.webp', 302, 235, 'Plot marker stones beside the road'),
+    m('/img/green-paradise/site-6.webp', 456, 500, 'Roads and plot boundaries at Green Paradise'),
+    m('/img/green-paradise/site-7.webp', 456, 500, 'Homes along a Vishthaw layout road'),
+  ],
+  /** Brochure pages, rendered sharp from the PDF (Dec 2025 brochure). */
+  locationMap: m('/img/green-paradise/location-map.webp', 1771, 1830, 'Illustrated location map of Green Paradise with GST Road, Chengalpattu town, railway stations and Mahindra World City (not to scale)'),
+  masterLayoutHd: m('/img/green-paradise/master-layout-hd.webp', 1774, 2354, 'Green Paradise master layout: plot numbers, plot sizes in sq ft, 23, 30 and 40 ft roads and the park'),
+  projectLogo: m('/img/green-paradise/green-paradise-logo.png', 1245, 512, 'Vishthaw Green Paradise'),
+  mapsQr: m('/img/green-paradise/maps-qr.png', 396, 396, 'QR code that opens Green Paradise in Google Maps'),
+  founderPortrait: m('/img/founder/portrait.webp', 853, 1280, 'Karthikeyan K, Founder and Managing Director of Vishthaw Promoters'),
+  moments: [
+    m('/img/founder/cni-award.webp', 1400, 886, 'Karthikeyan K receiving an award at the CNI construction awards'),
+    m('/img/founder/siref-speech.webp', 1400, 933, 'Karthikeyan K speaking at the SIREF real estate summit'),
+    m('/img/founder/award-ceremony.webp', 1400, 933, 'Karthikeyan K receiving an industry recognition'),
+    m('/img/founder/stage-speech.webp', 1066, 1600, 'Karthikeyan K addressing a real estate conference'),
+    m('/img/founder/site-visit-guest.webp', 1280, 591, 'Karthikeyan K welcoming guests at a Vishthaw site'),
+  ],
+  handover: [1, 2, 3, 4, 5, 6].map((n) =>
+    m(`/img/handover/${n}.webp`, 1120, 500, 'Vishthaw buyers receiving their plot registration documents')
+  ),
+} as const;
+
+/** Looks up a photo's size by its path (for images coming from data). */
+export function mediaFor(src?: string): Media | undefined {
+  if (!src) return undefined;
+  const all: Media[] = [MEDIA.entrance, MEDIA.render, MEDIA.map, MEDIA.masterLayout, MEDIA.masterLayoutHd, MEDIA.locationMap, MEDIA.brochureCover, MEDIA.founder, MEDIA.founderPortrait, MEDIA.award, ...MEDIA.site, ...MEDIA.moments, ...MEDIA.handover];
+  return all.find((m) => m.src === src);
+}

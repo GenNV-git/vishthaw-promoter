@@ -1,0 +1,572 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   VISHTHAW PROMOTERS — BRAND TOKENS (single source of truth)
+
+   Taken from the Vishthaw logo: brand blue #106CB6, logo yellow
+   #F9C51F and deep navy #0D2844. Change a colour here and the whole
+   site follows (tailwind.config.ts maps utilities onto these).
+
+   Values are stored as SPACE-SEPARATED RGB CHANNELS, not hex.
+   Tailwind composes opacity modifiers like `text-ivory-100/80`
+   into `rgb(var(--ivory-100) / 0.8)`, which only works if the
+   variable holds bare channels.
+
+   Names are kept from the original kit: "gold" is the Vishthaw
+   yellow, "ivory" the page white, "sand" the pale blue tint.
+   ============================================================ */
+:root {
+  --navy-950: 7 26 48;         /* #071A30 */
+  --navy-900: 13 40 68;        /* #0D2844  Vishthaw navy */
+  --navy-800: 18 56 95;        /* #12385F */
+  --navy-700: 22 76 128;       /* #164C80 */
+
+  /* Vishthaw blue - the "VISHTHAW" lettering in the logo */
+  --brand-700: 13 90 151;      /* #0D5A97  text on light backgrounds */
+  --brand-600: 16 108 182;     /* #106CB6  logo blue */
+  --brand-500: 44 131 204;     /* #2C83CC */
+  --brand-100: 231 227 218;    /* #E7E3DA  (neutral; blue tints removed) */
+  --brand-50: 247 245 240;     /* #F7F5F0  (neutral) */
+
+  /* Vishthaw yellow - the "V" and "PROMOTERS" in the logo */
+  --gold-700: 122 89 0;        /* #7A5900  readable gold text on light */
+  --gold-600: 224 168 0;       /* #E0A800 */
+  --gold-500: 249 197 31;      /* #F9C51F  logo yellow */
+  --gold-400: 251 210 79;      /* #FBD24F */
+  --gold-300: 253 226 143;     /* #FDE28F */
+
+  --ivory-100: 250 249 246;    /* #FAF9F6  warm page white */
+  --ivory-200: 242 239 232;    /* #F2EFE8 */
+
+  /* Pale blue - behind the projects showcase and soft panels */
+  --sand-100: 246 243 236;     /* #F6F3EC  soft stone section background */
+  --sand-200: 234 228 214;     /* #EAE4D6 */
+
+  --charcoal-900: 24 30 40;
+  --charcoal-700: 68 76 90;
+  --charcoal-500: 110 118 132;
+
+  --ease-premium: cubic-bezier(.22,1,.36,1);
+}
+
+/* Font fallbacks with zero specificity, so the next/font variables set on
+   <html> in app/layout.tsx always win over them. */
+:where(:root) {
+  --font-display: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: rgb(var(--ivory-100));
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--ivory-100));
+  color: rgb(var(--charcoal-900));
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+@media (min-width: 640px) { body { font-size: 16px; } }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Keyboard focus ring for links and buttons. Form fields show focus with
+   their own gold border instead, so no ring appears around a field you tap. */
+:where(a, button, summary, [role='button']):focus-visible {
+  outline: 2px solid rgb(var(--gold-500));
+  outline-offset: 3px;
+}
+:where(input, select, textarea):focus,
+:where([role='dialog'], [tabindex='-1']):focus {
+  outline: none;
+}
+
+/* ---------- Type scale ----------
+   Fluid sizes: small enough to sit comfortably on a 375px phone,
+   growing to full size on desktop. */
+@layer components {
+  .h-display, .h-section, .h-card { text-wrap: balance; }
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.125rem, 1.35rem + 3.6vw, 4.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.016em;
+  }
+  .h-card {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 1.08rem + 0.7vw, 1.75rem);
+    line-height: 1.2;
+  }
+  .t-lead {
+    font-size: clamp(0.97rem, 0.9rem + 0.35vw, 1.15rem);
+    line-height: 1.7;
+  }
+  .t-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ---------- Scroll reveal ----------
+   Elements carrying data-reveal start hidden only once JavaScript is
+   running (html.reveal-ready, set by RevealObserver), so the site is
+   fully readable even if scripts fail. Stagger with style="--d:120ms". */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.9s var(--ease-premium),
+    transform 0.9s var(--ease-premium),
+    clip-path 1.1s var(--ease-premium);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-ready [data-reveal='up'] { transform: translateY(28px); }
+.reveal-ready [data-reveal='left'] { transform: translateX(-36px); }
+.reveal-ready [data-reveal='right'] { transform: translateX(36px); }
+.reveal-ready [data-reveal='scale'] { transform: scale(0.94); }
+.reveal-ready [data-reveal='clip'] { opacity: 1; }
+/* The clip runs on the children: Chromium's IntersectionObserver treats a
+   fully clipped element as invisible, so the observed box itself stays whole. */
+.reveal-ready [data-reveal='clip'] > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.2s var(--ease-premium), transform 1.2s var(--ease-premium);
+  transition-delay: var(--d, 0ms);
+}
+.reveal-ready [data-reveal='clip'].is-in > * { clip-path: inset(0 0 0 0); }
+.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+/* ---------- Hero ---------- */
+@keyframes vs-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vs-kenburns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes vs-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-rise > * { animation: vs-rise 1s var(--ease-premium) both; }
+.hero-rise > *:nth-child(2) { animation-delay: 0.1s; }
+.hero-rise > *:nth-child(3) { animation-delay: 0.2s; }
+.hero-rise > *:nth-child(4) { animation-delay: 0.3s; }
+.hero-rise > *:nth-child(5) { animation-delay: 0.4s; }
+.hero-rise > *:nth-child(6) { animation-delay: 0.5s; }
+.kenburns { animation: vs-kenburns 18s var(--ease-premium) both; }
+.line-draw { transform-origin: left; animation: vs-line 1.4s var(--ease-premium) 0.5s both; }
+
+/* ---------- Marquee ---------- */
+@keyframes vs-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: vs-marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ---------- Layout-plan graphic ----------
+   Roads and plot outlines draw themselves when the graphic scrolls in,
+   then plots fill one after another. */
+.plan .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.plan.is-in .draw {
+  transition: stroke-dashoffset 2.2s var(--ease-premium);
+  transition-delay: var(--d, 0ms);
+  stroke-dashoffset: 0;
+}
+.plan .plot-fill { opacity: 0; transition: opacity 0.6s ease; transition-delay: var(--d, 0ms); }
+.plan.is-in .plot-fill { opacity: 1; }
+@keyframes vs-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.ping { transform-box: fill-box; transform-origin: center; animation: vs-ping 2.2s ease-out infinite; }
+
+/* ---------- Process line ---------- */
+.grow-x { transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease-premium) 0.2s; }
+.is-in .grow-x, .grow-x.is-in { transform: scaleX(1); }
+
+/* ---------- FAQ ---------- */
+details.faq > summary { list-style: none; cursor: pointer; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-icon { transform: rotate(45deg); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal-ready [data-reveal], .reveal-ready [data-reveal='clip'] > * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .marquee-track { animation: none; }
+}
+
+/* ---------- EMI calculator sliders ----------
+   The filled part of the track follows --pct, set inline by the component. */
+.emi-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    rgb(var(--navy-900)) 0,
+    rgb(var(--navy-900)) var(--pct, 0%),
+    rgb(var(--navy-900) / 0.1) var(--pct, 0%),
+    rgb(var(--navy-900) / 0.1) 100%
+  );
+  cursor: pointer;
+  outline: none;
+  touch-action: pan-y;
+}
+.emi-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid rgb(var(--gold-500));
+  box-shadow: 0 6px 14px -4px rgba(13, 40, 68, 0.45);
+  transition: transform 0.2s var(--ease-premium);
+}
+.emi-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid rgb(var(--gold-500));
+  box-shadow: 0 6px 14px -4px rgba(13, 40, 68, 0.45);
+}
+.emi-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.emi-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(249, 197, 31, 0.25); }
+.emi-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgba(249, 197, 31, 0.25); }
+
+/* ============================================================
+   INF icons - hover loops (MOTION-GLOBAL)
+   Entrance drawing is done in Framer Motion; these CSS loops run
+   once on entrance (data-shown) and repeat while a card is hovered
+   (data-active).
+   ============================================================ */
+@keyframes inf-lane { to { stroke-dashoffset: -15; } }
+[data-active='true'] .inf-lane { animation: inf-lane 0.9s linear infinite; }
+
+@keyframes inf-ripple {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.inf-ripple { transform-box: fill-box; transform-origin: center; opacity: 0; }
+[data-shown='true'] .inf-ripple { animation: inf-ripple 1.6s ease-out 0.7s 1 both; }
+[data-shown='true'] .inf-ripple.r2 { animation-delay: 1.1s; }
+[data-active='true'] .inf-ripple { animation: inf-ripple 1.6s ease-out 0s infinite both; }
+[data-active='true'] .inf-ripple.r2 { animation-delay: 0.8s; }
+
+@keyframes inf-pulse { from { stroke-dashoffset: 0.2; } to { stroke-dashoffset: -1; } }
+.inf-pulse { stroke-dasharray: 0.2 1.2; stroke-dashoffset: 0.2; }
+[data-shown='true'] .inf-pulse { animation: inf-pulse 1.1s cubic-bezier(.45,0,.25,1) 0.85s 1 both; }
+[data-active='true'] .inf-pulse { animation: inf-pulse 1.1s cubic-bezier(.45,0,.25,1) 0s infinite both; }
+
+.inf-cone { opacity: 0; transition: opacity 0.6s var(--ease-premium); }
+[data-shown='true'] .inf-cone { opacity: 0.6; transition-delay: 0.8s; }
+[data-active='true'] .inf-cone { opacity: 1; transition-delay: 0s; }
+
+@keyframes inf-sweep {
+  0% { transform: translateX(-20px); }
+  70%, 100% { transform: translateX(56px); }
+}
+.inf-sweep { transform: translateX(-20px); }
+[data-shown='true'] .inf-sweep { animation: inf-sweep 1.3s var(--ease-premium) 0.9s 1 both; }
+[data-active='true'] .inf-sweep { animation: inf-sweep 1.5s var(--ease-premium) 0s infinite both; }
+
+@keyframes inf-stamp {
+  0% { transform: scale(1.8) rotate(-26deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+@keyframes inf-press {
+  0%, 100% { transform: scale(1) rotate(-8deg); }
+  40% { transform: scale(0.84) rotate(-8deg); }
+}
+.inf-stamp { transform-box: fill-box; transform-origin: center; opacity: 0; }
+[data-shown='true'] .inf-stamp { animation: inf-stamp 0.55s var(--ease-premium) 0.95s both; }
+[data-active='true'] .inf-stamp { opacity: 1; animation: inf-press 0.5s var(--ease-premium) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .inf-icon *, .inf-icon { animation: none !important; }
+  .inf-cone { opacity: 0.6 !important; }
+  .inf-stamp { opacity: 1 !important; transform: rotate(-8deg) !important; }
+  .inf-pulse, .inf-ripple, .inf-sweep { display: none; }
+}
+
+/* ---------- Ambient glass backdrops (brochures, process) ---------- */
+@keyframes vs-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -30px, 0) scale(1.08); }
+}
+.orb { animation: vs-float 16s ease-in-out infinite; will-change: transform; }
+.orb.slow { animation-duration: 22s; animation-direction: reverse; }
+
+@keyframes vs-drift { to { transform: translateX(-50%); } }
+.contour-drift { animation: vs-drift 70s linear infinite; }
+
+@keyframes vs-fan {
+  0%, 100% { transform: rotate(var(--r0, 0deg)) translateY(0); }
+  50% { transform: rotate(var(--r1, 0deg)) translateY(-4px); }
+}
+.doc-fan { transform-box: fill-box; transform-origin: 50% 100%; animation: vs-fan 6s ease-in-out infinite; }
+
+@keyframes vs-halo {
+  0% { r: 6; opacity: 0.55; }
+  100% { r: 18; opacity: 0; }
+}
+.head-halo { animation: vs-halo 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .contour-drift, .doc-fan, .head-halo { animation: none !important; }
+}
+
+/* ============================================================
+   Amenities page
+   ============================================================ */
+/* Gold light that runs around a card's border on hover. */
+@property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes ring-spin { to { --ring-angle: 360deg; } }
+.gold-ring { position: relative; }
+.gold-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--ring-angle), transparent 0 62%, rgb(var(--gold-400) / 0.95) 76%, rgb(var(--gold-300)) 80%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-premium);
+  pointer-events: none;
+}
+.gold-ring:hover::before, .gold-ring:focus-within::before { opacity: 1; animation: ring-spin 3.2s linear infinite; }
+
+/* Slow gold light travelling along the hero's bottom curve. */
+@keyframes trail-run { from { stroke-dashoffset: 1.25; } to { stroke-dashoffset: -0.25; } }
+.light-trail { stroke-dasharray: 0.16 1.4; stroke-dashoffset: 1.25; animation: trail-run 7.5s cubic-bezier(.45,0,.35,1) infinite; }
+.light-trail.late { animation-delay: 3.7s; animation-duration: 9s; }
+
+/* Golden connection lines on the isometric layout. */
+@keyframes iso-flow { to { stroke-dashoffset: -24; } }
+.iso-flow { stroke-dasharray: 4 8; animation: iso-flow 1.6s linear infinite; }
+@keyframes iso-pulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.2); opacity: 0; } }
+.iso-pulse { transform-box: fill-box; transform-origin: center; animation: iso-pulse 2.4s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-ring:hover::before { animation: none; }
+  .light-trail, .iso-flow, .iso-pulse { animation: none !important; }
+  .light-trail { stroke-dasharray: none; opacity: 0.4; }
+}
+
+/* ---------- PLOT-3D-SHOWCASE ---------- */
+/* HUD corner brackets around the 3D stage on phones and tablets. */
+.hud-corner { position: absolute; z-index: 10; width: 18px; height: 18px; border-color: rgb(var(--gold-300) / 0.55); pointer-events: none; }
+/* A soft gold scan line that sweeps once as the model appears. */
+@keyframes plot-scan { 0% { transform: translateY(-100%); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(900px); opacity: 0; } }
+.plot-scan { animation: plot-scan 2.4s cubic-bezier(.45,0,.35,1) 0.2s both; }
+/* Light glint that runs across a gold button. */
+@keyframes btn-sheen { 0%, 55% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+.btn-sheen { overflow: hidden; } /* the element must already be positioned */
+.btn-sheen::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent); animation: btn-sheen 2.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plot-scan, .btn-sheen::after { animation: none !important; display: none; }
+}
+
+/* ---------- Hero timing ---------- */
+html { scrollbar-gutter: stable; }
+:root { --splash-delay: 0s; }
+
+/* ---------- Footer website credit: gold border with a travelling glint ---------- */
+@property --credit-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.dev-credit {
+  background: conic-gradient(from var(--credit-angle), rgb(var(--gold-600)), rgb(var(--gold-300)) 20%, rgb(var(--gold-600)) 40%, rgb(var(--gold-400)) 60%, #fff3cf 70%, rgb(var(--gold-600)) 85%);
+  box-shadow: 0 10px 30px -14px rgb(var(--gold-400) / 0.7);
+  animation: credit-spin 6s linear infinite;
+  transition: transform 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium);
+}
+.dev-credit:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -14px rgb(var(--gold-400) / 0.9); }
+.dev-credit-name {
+  background: linear-gradient(100deg, rgb(var(--gold-300)) 0%, #fff3cf 45%, rgb(var(--gold-400)) 60%, rgb(var(--gold-300)) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: credit-shine 3.5s ease-in-out infinite;
+}
+@keyframes credit-spin { to { --credit-angle: 360deg; } }
+@keyframes credit-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .dev-credit, .dev-credit-name { animation: none; } }
+
+/* ---------- HOME-HERO ---------- */
+.hero-in { animation: vs-rise 1s var(--ease-premium) var(--splash-delay) both; }
+.hero-rule { transform-origin: left; animation: vs-line 1.2s var(--ease-premium) calc(var(--splash-delay) + 0.25s) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .hero-rule, .kenburns { animation: none; }
+}
+
+/* ---------- Location board: the leaves on the title grow in ---------- */
+@keyframes sprout { from { transform: scale(0) rotate(-25deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [class*="animate-[sprout"] { animation: none !important; } }
+
+/* ---------- WHY-VISHTHAW: promise cards ---------- */
+.why-card {
+  --mx: 50%; --my: 0%;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgb(var(--gold-400) / 0.10), transparent 45%),
+    linear-gradient(160deg, rgb(var(--navy-800) / 0.75), rgb(var(--navy-900) / 0.55));
+  border: 1px solid rgb(var(--gold-500) / 0.16);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 30px 60px -40px rgb(0 0 0 / 0.8);
+  transition: border-color .5s var(--ease-premium), transform .5s var(--ease-premium), box-shadow .5s var(--ease-premium);
+}
+.why-card:hover {
+  border-color: rgb(var(--gold-500) / 0.45);
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 70px -40px rgb(0 0 0 / 0.9), 0 0 40px -12px rgb(var(--gold-500) / 0.35);
+}
+.why-num {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--gold-400) / 0.28);
+  transition: color .6s var(--ease-premium), -webkit-text-stroke-color .6s var(--ease-premium);
+}
+.why-card:hover .why-num { color: rgb(var(--gold-400) / 0.10); -webkit-text-stroke-color: rgb(var(--gold-400) / 0.5); }
+.why-ring {
+  background: conic-gradient(from 0deg, rgb(var(--gold-300)), rgb(var(--gold-600) / 0.15) 30%, transparent 55%, rgb(var(--gold-400) / 0.5) 80%, rgb(var(--gold-300)));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: why-spin 7s linear infinite;
+}
+.why-medal { filter: drop-shadow(0 0 14px rgb(var(--gold-500) / 0.25)); }
+.why-card:hover .why-medal { filter: drop-shadow(0 0 20px rgb(var(--gold-500) / 0.5)); }
+@keyframes why-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .why-ring { animation: none; } .why-card, .why-card:hover { transform: none; } }
+
+/* ---------- 3D picker nudge (40 s into the visit) ---------- */
+/* A gold light that slowly circles the card's border. */
+.nudge-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--ring-angle), transparent 0 68%, rgb(var(--gold-400) / 0.9) 80%, rgb(var(--gold-300)) 84%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ring-spin 4.8s linear infinite;
+  pointer-events: none;
+}
+/* the 3D preview drifts slowly, and a soft scan line passes over it now and then */
+@keyframes nudge-pan { from { transform: scale(1.06) translateX(-2.5%); } to { transform: scale(1.14) translateX(2.5%); } }
+.nudge-shot img { animation: nudge-pan 12s ease-in-out infinite alternate; }
+@keyframes nudge-scan { 0% { transform: translateY(-100%); opacity: 0; } 8% { opacity: 1; } 42%, 100% { transform: translateY(340%); opacity: 0; } }
+.nudge-scan { animation: nudge-scan 5s cubic-bezier(.45,0,.35,1) 0.6s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nudge-card::after, .nudge-shot img, .nudge-scan { animation: none !important; }
+  .nudge-scan { display: none; }
+}
+
+
+/* ============================================================
+   VISHTHAW GRAPHICS - patterns and motion used by the redesign
+   ============================================================ */
+/* Repeating "V" chevrons from the logo, as a faint texture. */
+.bg-chevrons { background-image: none; }
+.bg-chevrons-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40' viewBox='0 0 56 40'%3E%3Cpath d='M8 10 L28 30 L48 10' fill='none' stroke='%23FFFFFF' stroke-opacity='.035' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 56px 40px;
+}
+.bg-dots {
+  background-image: radial-gradient(rgb(var(--navy-900) / 0.10) 1.1px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+.bg-dots-gold {
+  background-image: radial-gradient(rgb(var(--gold-500) / 0.75) 1.4px, transparent 1.6px);
+  background-size: 14px 14px;
+}
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgb(var(--navy-900) / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--navy-900) / 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.text-gradient-brand {
+  background: linear-gradient(100deg, rgb(var(--brand-600)) 0%, rgb(var(--brand-500)) 55%, rgb(var(--brand-700)) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes vs-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes vs-float-x { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+@keyframes vs-spin-slow { to { transform: rotate(360deg); } }
+@keyframes vs-dash { to { stroke-dashoffset: 0; } }
+@keyframes vs-pulse-ring { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes vs-move-dash { to { stroke-dashoffset: -40; } }
+.anim-float { animation: vs-float 6s ease-in-out infinite; }
+.anim-float-slow { animation: vs-float 9s ease-in-out infinite; }
+.anim-float-x { animation: vs-float-x 7s ease-in-out infinite; }
+.anim-spin-slow { animation: vs-spin-slow 40s linear infinite; }
+.anim-pulse-ring { transform-origin: center; transform-box: fill-box; animation: vs-pulse-ring 2.4s ease-out infinite; }
+.anim-road { stroke-dasharray: 10 10; animation: vs-move-dash 1.6s linear infinite; }
+/* SVG paths that draw themselves once their parent is revealed */
+.draw-path { stroke-dasharray: var(--len, 1200); stroke-dashoffset: var(--len, 1200); transition: stroke-dashoffset 2.4s var(--ease-premium) var(--d, 0ms); }
+.is-in .draw-path, .draw-path.is-in { stroke-dashoffset: 0; }
+html:not(.reveal-ready) .draw-path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-float-slow, .anim-float-x, .anim-spin-slow, .anim-pulse-ring, .anim-road { animation: none !important; }
+  .draw-path { stroke-dashoffset: 0 !important; transition: none; }
+}
+/* Underline swoosh under a highlighted word */
+.swoosh { position: relative; white-space: nowrap; }
+.swoosh::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -0.12em; height: 0.32em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C 50 4, 120 2, 197 9' fill='none' stroke='%23F9C51F' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  z-index: -1;
+}
+
+/* Project pages: room for the fixed bottom bar on desktops. */
+@media (min-width: 1024px) {
+  html.has-project-bar body { padding-bottom: 68px; }
+}
+
+/* Slow push-in on the home hero photo */
+@keyframes vs-kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-kenburns { animation: vs-kenburns 16s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-kenburns { animation: none; } }
