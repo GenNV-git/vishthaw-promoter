@@ -161,7 +161,7 @@ export function Footer({
                 <li className="flex items-start gap-3">
                   <MapPin size={15} className="mt-0.5 shrink-0 text-gold-400" />
                   <span>
-                    <span className="block text-[11px] uppercase tracking-[0.14em] text-white/45">Corporate office</span>
+                    <span className="block text-[11px] uppercase tracking-[0.14em] text-white/45">Head office</span>
                     {contact.address}
                   </span>
                 </li>
@@ -169,7 +169,7 @@ export function Footer({
               <li className="flex items-start gap-3">
                 <MapPin size={15} className="mt-0.5 shrink-0 text-gold-400" />
                 <span>
-                  <span className="block text-[11px] uppercase tracking-[0.14em] text-white/45">Branch office</span>
+                  <span className="block text-[11px] uppercase tracking-[0.14em] text-white/45">{contact?.address ? 'Branch office' : 'Office'}</span>
                   {BRANCH_OFFICE}
                 </span>
               </li>

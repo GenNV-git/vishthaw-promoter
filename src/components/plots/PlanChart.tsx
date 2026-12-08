@@ -213,11 +213,12 @@ export function PlanChart({
             );
           })}
 
-      {/* plots */}
+      {/* plots (the ghost plan breathes as one group: one animation instead of one per plot) */}
+      <g className={theme === 'ghost' ? 'animate-pulse' : undefined}>
       {layout.plots.map((p) => {
         const s = plotState(p.no);
         const interactive = Boolean(onPick) && (s === 'available' || s === 'selected' || theme === 'light');
-        const pulse = (theme === 'mini' && p.no % 7 === 3) || theme === 'ghost';
+        const pulse = theme === 'mini' && p.no % 7 === 3;
         const goldStroke = gold ? { stroke: '#fde28f', strokeOpacity: 0.9, strokeWidth: bold ? 0.6 : 0.32 } : null;
         return (
           <g
@@ -248,6 +249,7 @@ export function PlanChart({
           </g>
         );
       })}
+      </g>
 
       {!deco && (
         <>

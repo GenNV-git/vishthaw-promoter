@@ -32,9 +32,12 @@ export function HeroPremium({
 
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
-      {/* full-width render (desktop) */}
-      <div aria-hidden className="absolute inset-0 -z-20 hidden lg:block">
-        <Image src={img.src} alt="" fill priority sizes="100vw" className="hero-kenburns object-cover object-[50%_45%]" />
+      {/* The photo: a bright band under the header on phones and tablets, the
+          whole background on desktops. */}
+      <div className="absolute inset-x-0 top-[72px] -z-20 h-[300px] overflow-hidden sm:h-[430px] lg:inset-0 lg:top-0 lg:h-auto">
+        <Image src={img.src} alt={img.alt} fill priority sizes="100vw" className="hero-kenburns object-cover object-[68%_62%] lg:object-[50%_45%]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,48,0)_0%,rgba(7,26,48,0)_45%,rgba(7,26,48,0.75)_82%,rgb(7,26,48)_100%)] lg:hidden" />
+        <span className="absolute right-3 top-3 rounded-md bg-navy-950/55 px-2 py-0.5 text-[11px] text-white/90 backdrop-blur lg:hidden">Artist&apos;s impression</span>
       </div>
       <div
         aria-hidden
@@ -44,12 +47,12 @@ export function HeroPremium({
       {/* soft gold light */}
       <div aria-hidden className="absolute -left-40 top-24 -z-10 h-[420px] w-[420px] rounded-full bg-gold-500/10 blur-[110px]" />
 
-      <Container className="flex flex-col pb-10 pt-[118px] sm:pt-[132px] lg:min-h-[800px] lg:pb-12 lg:pt-[136px]">
+      <Container className="flex flex-col pb-10 pt-[340px] sm:pt-[470px] lg:min-h-[800px] lg:pb-12 lg:pt-[136px]">
         <div className="max-w-[660px]">
-          <p className="hero-in flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.24em] text-gold-400">
-            <span aria-hidden className="h-px w-10 bg-gold-500" /> Since 2008 · DTCP approved layouts
+          <p className="hero-in flex items-center gap-3 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-gold-400 sm:text-[13px] sm:tracking-[0.24em]">
+            <span aria-hidden className="h-px w-8 bg-gold-500 sm:w-10" /> Since 2008 · DTCP approved layouts
           </p>
-          <h1 className="hero-in mt-6 font-display text-[clamp(42px,6.2vw,84px)] font-semibold leading-[1.02] tracking-[-0.02em]" style={{ animationDelay: 'calc(var(--splash-delay) + 0.08s)' }}>
+          <h1 className="hero-in mt-4 font-display text-[clamp(42px,6.2vw,84px)] sm:mt-6 font-semibold leading-[1.02] tracking-[-0.02em]" style={{ animationDelay: 'calc(var(--splash-delay) + 0.08s)' }}>
             {lineOne}
             {lineTwo && (
               <span className="mt-1 block font-serif font-medium italic tracking-[-0.01em] text-gold-400">{lineTwo}</span>
@@ -88,17 +91,11 @@ export function HeroPremium({
           </div>
         </div>
 
-        {/* render, shown whole on phones and tablets */}
-        <figure className="hero-in relative mt-10 overflow-hidden rounded-2xl ring-1 ring-white/15 lg:hidden" style={{ animationDelay: 'calc(var(--splash-delay) + 0.2s)' }}>
-          <Image src={img.src} alt={img.alt} width={img.w} height={img.h} priority sizes="100vw" className="h-auto w-full" />
-          <span className="absolute bottom-2 right-2 rounded-md bg-navy-950/60 px-2 py-0.5 text-[10px] text-white backdrop-blur">Artist&apos;s impression</span>
-        </figure>
-
         {/* now selling */}
         <div className="hero-in mt-8 lg:mt-auto lg:pt-14" style={{ animationDelay: 'calc(var(--splash-delay) + 0.5s)' }}>
           <div className="grid overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1fr_auto]">
             <Link href={projectHref} className="flex items-center gap-4 bg-white px-5 py-4 sm:col-span-2 lg:col-span-1 lg:px-6" aria-label={`${projectName} project page`}>
-              <Image src={MEDIA.projectLogo.src} alt={projectName} width={MEDIA.projectLogo.w} height={MEDIA.projectLogo.h} className="h-auto w-[150px]" />
+              <Image src={MEDIA.projectLogo.src} alt={projectName} width={MEDIA.projectLogo.w} height={MEDIA.projectLogo.h} sizes="150px" className="h-auto w-[150px]" />
               <span className="hidden border-l border-navy-900/10 pl-4 text-[11px] font-semibold uppercase leading-tight tracking-[0.16em] text-gold-700 xl:block">
                 Now
                 <br />

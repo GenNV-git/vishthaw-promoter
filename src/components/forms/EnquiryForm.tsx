@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Loader2, CheckCircle2, ArrowRight, Lock } from 'lucide-react';
-import { submitEnquiry } from '@/lib/firebase/leads';
+import { prefetchLeads, submitEnquiry } from '@/lib/leads-client';
 import { isValidIndianMobile } from '@/lib/utils/phone';
 import type { EnquirySource } from '@/lib/firebase/types';
 import { cn } from '@/lib/utils/cn';
@@ -98,7 +98,7 @@ export function EnquiryForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={shell}>
+    <form onSubmit={handleSubmit} onFocusCapture={prefetchLeads} noValidate className={shell}>
       <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-300 via-gold-500 to-gold-600" />
       {(title || subtitle) && (
         <div className="mb-7">

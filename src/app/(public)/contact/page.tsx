@@ -92,7 +92,7 @@ export default async function ContactPage() {
                   <li className="flex items-start gap-3.5">
                     <MapPin size={18} className="mt-0.5 shrink-0 text-gold-600" />
                     <span>
-                      <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">Corporate office</span>
+                      <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">Head office</span>
                       {contact.address}
                     </span>
                   </li>
@@ -100,7 +100,7 @@ export default async function ContactPage() {
                 <li className="flex items-start gap-3.5">
                   <MapPin size={18} className="mt-0.5 shrink-0 text-gold-600" />
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">Branch office</span>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">{contact?.address ? 'Branch office' : 'Office'}</span>
                     {BRANCH_OFFICE}
                   </span>
                 </li>

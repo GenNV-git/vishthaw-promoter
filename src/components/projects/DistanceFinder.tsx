@@ -16,7 +16,7 @@ import {
   Search,
   User,
 } from 'lucide-react';
-import { submitEnquiry } from '@/lib/firebase/leads';
+import { prefetchLeads, submitEnquiry } from '@/lib/leads-client';
 import { isValidIndianMobile } from '@/lib/utils/phone';
 import { trackEvent } from '@/lib/analytics';
 import {
@@ -524,7 +524,7 @@ function VisitForm({
   }
 
   return (
-    <form onSubmit={send} noValidate className="mt-5 space-y-3">
+    <form onSubmit={send} onFocusCapture={prefetchLeads} noValidate className="mt-5 space-y-3">
       <p className="text-[13px] font-semibold text-ivory-100">Plan your visit{town ? ` from ${town}` : ''}</p>
       <Field id="df-name" icon={User} label="Your name" value={name} error={errors.name} autoComplete="name" onChange={(v) => {
         setName(v);

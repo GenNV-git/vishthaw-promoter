@@ -14,7 +14,7 @@ import { pageMeta } from '@/lib/seo/root-metadata';
 
 export const metadata = pageMeta(
   `${FOUNDER.name} – Founder of Vishthaw Promoters`,
-  `${FOUNDER.name} founded Vishthaw Promoters in 2008 and has delivered 20+ DTCP approved layouts for 2,000+ families around Chengalpattu. Watch his real estate insights.`,
+  `${FOUNDER.name} founded Vishthaw Promoters in 2008 and has delivered 33+ projects for 2,000+ families around Chengalpattu. Watch his real estate insights.`,
   '/founder',
   FOUNDER.photo
 );

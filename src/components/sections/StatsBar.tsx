@@ -22,7 +22,11 @@ export function StatsBar({ overlap = true }: { overlap?: boolean }) {
                 <div>
                   <dd className="font-display text-3xl font-semibold leading-none text-navy-900 sm:text-4xl">
                     <CountUp to={s.value} />
-                    <span className="text-gold-500">{s.suffix}</span>
+                    {s.suffix === '+' ? (
+                      <span className="text-gold-500">+</span>
+                    ) : (
+                      <span className="ml-1.5 font-sans text-sm font-semibold text-gold-600 sm:text-base">{s.suffix.trim()}</span>
+                    )}
                   </dd>
                   <dt className="mt-1.5 text-xs leading-snug text-charcoal-700 sm:text-sm">{s.label}</dt>
                 </div>

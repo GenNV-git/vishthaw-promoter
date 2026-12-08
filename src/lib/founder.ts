@@ -31,22 +31,22 @@ export const FOUNDER = {
   photo: '/img/founder/portrait.webp',
   portraitAlt: 'S K Karthikeyan, Founder and Managing Director of Vishthaw Promoters',
   intro:
-    'Founder of more than twenty DTCP approved layouts, S K Karthikeyan has spent over seventeen years helping families around Chengalpattu own land that is safe, transparent and worth passing on.',
+    'Founder of more than 33 projects, S K Karthikeyan has spent over eighteen years helping families around Chengalpattu own land that is safe, transparent and worth passing on.',
   quote: 'Land is not just an asset, it is a legacy. My responsibility is to make that legacy strong, secure and meaningful.',
   followers: '9,000+',
 } as const;
 
 export const FOUNDER_STATS = [
   { value: `${STATS[0].value}+`, label: 'Years in real estate', icon: 'years' },
-  { value: '20+', label: 'Layouts delivered', icon: 'layouts' },
+  { value: '33+', label: 'Projects delivered', icon: 'layouts' },
   { value: '2,000+', label: 'Families served', icon: 'families' },
 ] as const;
 
 /** The founder's own words, from the message on the About page. */
 export const FOUNDER_STORY = [
-  'I started Vishthaw Promoters in 2008 with a clear belief: owning land should be safe, transparent and meaningful. Over more than seventeen years in residential layout development, I have seen how the right planning and honest guidance can change a family’s life.',
+  'I started Vishthaw Promoters in 2008 with a clear belief: owning land should be safe, transparent and meaningful. Over more than eighteen years in residential layout development, I have seen how the right planning and honest guidance can change a family’s life.',
   'From choosing the land to securing approvals and building organised layouts, my focus has always been on doing things the right way. Every project we develop reflects that commitment to legal clarity, practical planning and long-term value.',
-  'It has been a privilege to serve more than 2,000 families across Tamil Nadu and to complete over 20 residential developments. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
+  'It has been a privilege to serve more than 2,000 families across Tamil Nadu and to complete more than 33 projects. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
 ];
 
 const biggest = [...COMPLETED_PROJECTS].sort((a, b) => b.units - a.units)[0];
@@ -69,7 +69,7 @@ export const FOUNDER_JOURNEY = [
   },
   {
     year: '2013 – 2019',
-    title: 'Twenty layouts and counting',
+    title: 'A new layout nearly every year',
     text: 'Balaji Nagar, Green Valley, Palm Acres, Royal Gardens, Serene Estates and more. Over 2,000 families now own land through Vishthaw.',
   },
   {
@@ -163,16 +163,17 @@ export interface FounderMoment {
 }
 
 export const FOUNDER_MOMENTS: FounderMoment[] = [
-  { src: '/img/founder/cni-award.webp', w: 1400, h: 886, title: 'CNI construction awards', caption: 'Receiving an award on stage at the CNI construction awards.' },
   { src: '/img/founder/siref-speech.webp', w: 1400, h: 933, title: 'Speaker at SIREF', caption: 'Speaking at the SIREF real estate summit.' },
-  { src: '/img/founder/instagram/post-sri-ramakrishna-nagar-launch.webp', w: 640, h: 640, title: 'Sri Ramakrishna Nagar launch', caption: 'The grand opening of Vishthaw Green Paradise near Thimmavaram.', code: 'DfNGG4fH-bN' },
+  { src: '/img/founder/stage-speech.webp', w: 1066, h: 1600, title: 'On stage at SIREF', caption: 'Addressing the SIREF real estate summit.' },
+  { src: '/img/founder/taekwondo-award.webp', w: 1280, h: 720, title: 'Supporting sport', caption: 'Honoured at the 40th National Senior Taekwondo Championships 2024 in Puducherry.', code: 'Df8-dvYn6v7' },
+  { src: '/img/founder/cni-award.webp', w: 1400, h: 886, title: 'CNI construction awards', caption: 'Receiving an award on stage at the CNI construction awards.' },
+  { src: '/img/founder/cni-stage-award.webp', w: 1280, h: 960, title: 'Recognised by CNI', caption: 'Receiving an award on stage at a CNI event.' },
   { src: '/img/founder/award-ceremony.webp', w: 1400, h: 933, title: 'Industry recognition', caption: 'Receiving an industry recognition.' },
-  { src: '/img/founder/instagram/post-actor-senthil-visit.webp', w: 480, h: 640, title: 'Actor Senthil at our site', caption: 'Welcoming the renowned Tamil actor to a Vishthaw layout.', code: 'DgE24t-n_hS' },
-  { src: '/img/founder/instagram/post-taekwondo-nationals.webp', w: 640, h: 640, title: 'Supporting sport', caption: 'At the 40th National Senior Taekwondo Championships 2024 in Puducherry.', code: 'Df8-dvYn6v7' },
-  { src: '/img/founder/stage-speech.webp', w: 1066, h: 1600, title: 'On stage', caption: 'Addressing a real estate conference.' },
-  { src: '/img/founder/instagram/post-fmc-retreat.webp', w: 640, h: 480, title: 'FMC Retreat, Kolli Hills', caption: 'Learning and growing with fellow entrepreneurs.', code: 'DfXPz3Yn3Yr' },
-  { src: '/img/founder/instagram/post-ibn23-meet.webp', w: 480, h: 640, title: 'IBN 23 Business Meet', caption: 'Connecting with business leaders, January 2025.', code: 'DfKj31-H0yd' },
   { src: '/img/founder/instagram/post-cni-ultimate.webp', w: 481, h: 640, title: 'CNI Ultimate Chapter', caption: 'A proud member of the CNI business community.', code: 'DfPfkwFH1lm' },
+  { src: '/img/founder/instagram/post-sri-ramakrishna-nagar-launch.webp', w: 640, h: 640, title: 'Sri Ramakrishna Nagar launch', caption: 'The grand opening of Vishthaw Green Paradise near Thimmavaram.', code: 'DfNGG4fH-bN' },
+  { src: '/img/founder/instagram/post-actor-senthil-visit.webp', w: 480, h: 640, title: 'Actor Senthil at our site', caption: 'Welcoming the renowned Tamil actor to a Vishthaw layout.', code: 'DgE24t-n_hS' },
+  { src: '/img/founder/instagram/post-ibn23-meet.webp', w: 480, h: 640, title: 'IBN 23 Business Meet', caption: 'Connecting with business leaders, January 2025.', code: 'DfKj31-H0yd' },
+  { src: '/img/founder/instagram/post-fmc-retreat.webp', w: 640, h: 480, title: 'FMC Retreat, Kolli Hills', caption: 'Learning and growing with fellow entrepreneurs.', code: 'DfXPz3Yn3Yr' },
 ];
 
 export const instagramPostUrl = (code: string) => `https://www.instagram.com/p/${code}/`;

@@ -8,7 +8,7 @@ import { DocStack } from '@/components/graphics/animated/DocStack';
 import { CardSkeleton } from '@/components/ui/Skeleton';
 import { BrochureCard } from './BrochureCard';
 import { useBrochureGate } from './useBrochureGate';
-import { deriveCategories } from '@/lib/firebase/content';
+import { deriveCategories } from '@/lib/brochure-categories';
 import type { Brochure } from '@/lib/firebase/types';
 
 /**

@@ -16,14 +16,13 @@ export const FOUNDED_YEAR = 2008;
  * is used until the right numbers are confirmed.
  */
 export const STATS = [
-  { value: 17, suffix: '+', label: 'Years in layout development' },
-  { value: 20, suffix: '+', label: 'Residential layouts delivered' },
+  { value: 18, suffix: '+', label: 'Years of experience' },
+  { value: 33, suffix: '+', label: 'Projects delivered' },
   { value: 2000, suffix: '+', label: 'Families served' },
-  { value: 120, suffix: '+', label: 'Acres developed' },
+  { value: 43, suffix: ' acres', label: 'Our largest project' },
 ] as const;
 
 export const BRANCH_OFFICE = '17/11 Vallal MGR Salai, GST Road, Maraimalai Nagar, Chennai 603204';
-export const CORPORATE_OFFICE = 'Second Floor, Flat #6, W368, East Main Road, Anna Nagar West Extn, Chennai 600101';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/vishthaw_promoter/';
 export const YOUTUBE_URL = 'https://youtube.com/@vishthawbuildersandpromoter';
@@ -39,9 +38,9 @@ export interface Leader {
 }
 
 export const FOUNDER_MESSAGE = [
-  'I started Vishthaw Promoter in 2008 with a clear belief: owning land should be safe, transparent and meaningful. Over more than 17 years in residential layout development, I have seen how the right planning and honest guidance can change a family’s life.',
+  'I started Vishthaw Promoter in 2008 with a clear belief: owning land should be safe, transparent and meaningful. Over more than 18 years in residential layout development, I have seen how the right planning and honest guidance can change a family’s life.',
   'From choosing the land to securing approvals and building organised layouts, my focus has always been on doing things the right way. Every project we develop reflects that commitment to legal clarity, practical planning and long-term value.',
-  'It has been a privilege to serve more than 2,000 families across Tamil Nadu and to complete over 20 residential developments. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
+  'It has been a privilege to serve more than 2,000 families across Tamil Nadu and to complete more than 33 projects. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
 ];
 
 export const LEADERS: Leader[] = [
@@ -51,7 +50,7 @@ export const LEADERS: Leader[] = [
     role: 'Founder & Managing Director',
     photo: '/img/leaders/karthikeyan.webp',
     bio: [
-      'For more than 17 years, Karthikeyan K has helped families across Tamil Nadu turn land into secure, lasting value.',
+      'For more than 18 years, Karthikeyan K has helped families across Tamil Nadu turn land into secure, lasting value.',
       'He founded Vishthaw Promoter in 2008 on a simple belief: real estate should be transparent, trustworthy and within reach of every homebuyer. Since then he has grown Vishthaw from a small layout developer into a brand known for integrity and complete plot-to-home expertise.',
     ],
     quote: 'Land is not just an asset, it is a legacy. My responsibility is to make that legacy strong, secure and meaningful.',
@@ -81,7 +80,7 @@ export const COMPLETED_PROJECTS: CompletedProject[] = [
   { name: 'A P J Abdul Kalam Nagar', year: 2010, acres: 1.5, units: 24, type: 'Villas', soldOut: true },
   { name: 'Maruthi Nagar', year: 2011, acres: 2.5, units: 22, type: 'Villas', soldOut: false },
   { name: 'Sri Nagar', year: 2011, acres: 2.5, units: 22, type: 'Villas', soldOut: false },
-  { name: 'Bharath City', year: 2012, acres: 38, units: 988, type: 'Villas', soldOut: true },
+  { name: 'Bharath City', year: 2012, acres: 43, units: 988, type: 'Villas', soldOut: true },
   { name: 'Balaji Nagar', year: 2013, acres: 5.75, units: 131, type: 'Plots', soldOut: true },
   { name: 'Guru Murthy Nagar', year: 2013, acres: 4.75, units: 75, type: 'Plots', soldOut: true },
   { name: 'Green Valley', year: 2014, acres: 3.2, units: 45, type: 'Plots', soldOut: true },

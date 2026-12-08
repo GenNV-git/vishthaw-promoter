@@ -21,7 +21,7 @@ export const revalidate = 60;
 
 export const metadata = pageMeta(
   'About Us – Our Founder and Story',
-  'Meet Karthikeyan K, founder of Vishthaw Promoters, and see the 20 DTCP approved layouts delivered for 2,000+ families since 2008.',
+  'Meet Karthikeyan K, founder of Vishthaw Promoters, and see the 33+ projects delivered for 2,000+ families since 2008.',
   '/about'
 );
 
@@ -29,7 +29,7 @@ export default async function AboutPage() {
   const settings = await loadSettings();
   const story = paragraphs(settings.aboutText);
   const phones = settings.contact?.phones ?? [];
-  const home = MEDIA.moments[1];
+  const home = MEDIA.moments[3]; // the CNI award; the SIREF photo leads the page header
 
   return (
     <>
@@ -48,7 +48,7 @@ export default async function AboutPage() {
         <Container>
           <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <div>
-              <SectionIntro eyebrow="Our story" title="From one layout in 2008 to twenty today" />
+              <SectionIntro eyebrow="Our story" title="From one layout in 2008 to 33+ projects today" />
               <div className="mt-7 space-y-5">
                 {story.map((t, i) => (
                   <p key={i} data-reveal="up" style={{ ['--d' as string]: `${i * 80}ms` }} className={i === 0 ? 't-lead text-charcoal-900' : 'leading-relaxed text-charcoal-700'}>

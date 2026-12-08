@@ -9,7 +9,7 @@ import { Container } from '@/components/ui/Container';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { layoutForProject } from '@/lib/layouts';
 import { locationForProject } from '@/lib/layouts/locations';
-import { COMPLETED_TOTALS, PROJECT_EXTRAS } from '@/lib/company';
+import { PROJECT_EXTRAS, STATS } from '@/lib/company';
 import { MEDIA } from '@/lib/media';
 import { loadProjects, loadSettings, paragraphs } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
@@ -35,7 +35,7 @@ export default async function ProjectsPage() {
       <PageHeader
         breadcrumb="Projects"
         title="Our projects"
-        description="DTCP approved villa plot layouts with black-top roads, street lights and electricity in place, and twenty projects completed since 2008."
+        description="DTCP approved villa plot layouts with black-top roads, street lights and electricity in place, and 33+ projects completed since 2008."
         image={MEDIA.render.src}
         imageSize={{ w: MEDIA.render.w, h: MEDIA.render.h }}
         imageAlt={MEDIA.render.alt}
@@ -43,8 +43,8 @@ export default async function ProjectsPage() {
         <dl className="mt-8 flex flex-wrap gap-3">
           {[
             { k: 'Open for booking', v: open.length },
-            { k: 'Completed', v: COMPLETED_TOTALS.count },
-            { k: 'Acres developed', v: `${COMPLETED_TOTALS.acres}+` },
+            { k: 'Projects delivered', v: `${STATS[1].value}+` },
+            { k: 'Largest project', v: `${STATS[3].value} ac` },
           ].map((x) => (
             <div key={x.k} className="rounded-2xl bg-white px-5 py-3 shadow-[0_10px_24px_-18px_rgba(13,40,68,0.6)] ring-1 ring-navy-900/10">
               <dd className="font-display text-3xl font-semibold leading-none text-navy-900">{x.v}</dd>

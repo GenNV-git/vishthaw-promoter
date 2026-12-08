@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import { getAuth, type Auth } from 'firebase/auth';
+import { isFirebaseConfigured } from './config';
 
 /**
  * All values come from .env.local — never hardcode keys.
@@ -20,9 +21,7 @@ const firebaseConfig = {
 };
 
 /** True when every required env var is present. Lets the UI degrade gracefully. */
-export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
-);
+export { isFirebaseConfigured };
 
 // Reuse the existing app during Next.js hot reload instead of re-initializing.
 const app: FirebaseApp | null = isFirebaseConfigured

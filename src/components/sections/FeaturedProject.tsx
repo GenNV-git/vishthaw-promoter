@@ -50,7 +50,7 @@ export function FeaturedProject({
             <div className="mt-4 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
               {strip.map((m) => (
                 <figure key={m.src} className="h-24 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/20 sm:h-28">
-                  <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes="240px" className="h-full w-auto" />
+                  <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes={`${Math.round((112 * m.w) / m.h)}px`} className="h-full w-auto" />
                 </figure>
               ))}
             </div>

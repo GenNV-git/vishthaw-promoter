@@ -16,14 +16,13 @@ import type { Amenity, Brochure, Project, ProjectStatus, SiteSettings } from './
 export const DEMO_SETTINGS: SiteSettings = {
   heroHeadline: 'Building Trust. Creating Future.',
   heroSubheadline:
-    'DTCP approved villa plots near GST Road, Chengalpattu, from a developer that has delivered more than 20 layouts and served 2,000+ families since 2008.',
+    'DTCP approved villa plots near GST Road, Chengalpattu, from a developer that has delivered 33+ projects and served 2,000+ families since 2008.',
   aboutTitle: 'About Vishthaw Promoters',
   aboutText: [
     'Vishthaw Promoters is a Chennai-based real estate developer creating legally compliant, well-planned residential layouts that stand the test of time. We turn raw land into organised communities with proper roads, clear documents and strong future value.',
     'From land acquisition to layout approval and development, our approach is rooted in transparency, quality and trust. Every project is planned with purpose: for living, for growth and for generations to come.',
   ].join('\n\n'),
   contact: {
-    address: 'Second Floor, Flat #6, W368, East Main Road, Anna Nagar West Extn, Chennai 600101',
     // Both numbers are printed on the Green Paradise arch and brochure.
     phones: ['+91 77088 56606', '+91 74484 46400'],
     email: 'vishthawbuildersandpromoter@gmail.com',
@@ -100,9 +99,15 @@ export const DEMO_BROCHURES: Brochure[] = [
 
 /* ---------- helpers ---------- */
 
+/** The Anna Nagar corporate office is no longer shown anywhere on the site. */
+const RETIRED_ADDRESS = /Anna Nagar West|\b600101\b|W368/i;
+
 function cleanSettings(s: SiteSettings | null): SiteSettings {
   // Real values win field by field; sample values only fill blanks.
   const real = s ?? {};
+  if (real.contact?.address && RETIRED_ADDRESS.test(real.contact.address)) {
+    real.contact = { ...real.contact, address: undefined };
+  }
   return {
     ...DEMO_SETTINGS,
     ...Object.fromEntries(Object.entries(real).filter(([, v]) => v !== '' && v != null)),

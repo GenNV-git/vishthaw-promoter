@@ -19,7 +19,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { submitEnquiry } from '@/lib/firebase/leads';
+import { prefetchLeads, submitEnquiry } from '@/lib/leads-client';
 import { sfx, soundOn, setSoundOn } from '@/lib/sound/sfx';
 import { isValidIndianMobile } from '@/lib/utils/phone';
 import { cents, sqft, statusOf, type LayoutPlot, type PlotStatus, type SiteLayout } from '@/lib/layouts';
@@ -645,7 +645,7 @@ function BookingPanel({
   }
 
   return (
-    <form onSubmit={submit} noValidate className={shell}>
+    <form onSubmit={submit} onFocusCapture={prefetchLeads} noValidate className={shell}>
       <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
       <p className="text-[11px] font-medium tracking-[0.18em] text-gold-300">YOUR SELECTION</p>
       <p className="mt-1 font-display text-2xl">

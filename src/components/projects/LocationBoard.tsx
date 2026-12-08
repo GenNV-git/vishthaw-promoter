@@ -108,9 +108,9 @@ export function LocationBoard({
           <header className="relative grid items-center gap-6 px-6 pt-9 sm:px-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:pt-10">
             <div className="hidden items-center gap-7 lg:flex">
               {location.logo ? (
-                <Image src={location.logo.src} alt={name} width={location.logo.w} height={location.logo.h} className="h-auto w-[170px] xl:w-[200px]" />
+                <Image src={location.logo.src} alt={name} width={location.logo.w} height={location.logo.h} sizes="200px" className="h-auto w-[170px] xl:w-[200px]" />
               ) : (
-                <Image src="/brand/vishthaw-logo.png" alt="Vishthaw Promoters" width={400} height={87} className="h-auto w-[160px]" />
+                <Image src="/brand/vishthaw-logo.png" alt="Vishthaw Promoters" width={400} height={87} sizes="160px" className="h-auto w-[160px]" />
               )}
               <span aria-hidden className="h-24 w-px bg-gradient-to-b from-transparent via-gold-500/60 to-transparent" />
             </div>

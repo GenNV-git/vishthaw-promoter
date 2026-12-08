@@ -25,10 +25,10 @@ export function SiteIntro() {
           <span className="vs-intro-markwrap">
             <span className="vs-intro-ring" />
             <span className="vs-intro-ring two" />
-            <Image src="/brand/vishthaw-mark.png" alt="" width={211} height={222} priority unoptimized className="vs-intro-mark" />
+            <Image src="/brand/vishthaw-mark.webp" alt="" width={211} height={222} priority unoptimized className="vs-intro-mark" />
           </span>
           <span className="vs-intro-wordwrap">
-            <Image src="/brand/vishthaw-wordmark-light.png" alt="" width={466} height={132} priority unoptimized className="vs-intro-word" />
+            <Image src="/brand/vishthaw-wordmark-light.webp" alt="" width={466} height={132} priority unoptimized className="vs-intro-word" />
           </span>
           <p className="vs-intro-tag">
             Building Trust. <em>Creating Future.</em>

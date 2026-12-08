@@ -5,7 +5,7 @@ import { CheckCircle2, ChevronDown, Home, LandPlot } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { ProjectCover } from '@/components/graphics/ProjectCover';
-import { COMPLETED_PROJECTS, COMPLETED_TOTALS } from '@/lib/company';
+import { COMPLETED_PROJECTS, STATS } from '@/lib/company';
 import { cn } from '@/lib/utils/cn';
 
 const TABS = [
@@ -27,6 +27,8 @@ export function CompletedProjects({ initial = 8, tone = 'white' }: { initial?: n
     [tab]
   );
   const shown = all ? list : list.slice(0, initial);
+  // Phones show at most six cards before "Show all", so the page stays short.
+  const phoneInitial = Math.min(initial, 6);
 
   return (
     <section id="completed" className={cn('relative overflow-hidden py-20 md:py-28', tone === 'light' ? 'bg-ivory-100' : 'bg-white')}>
@@ -34,14 +36,14 @@ export function CompletedProjects({ initial = 8, tone = 'white' }: { initial?: n
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro
             eyebrow="Completed projects"
-            title="Twenty projects delivered since 2008"
-            text="Every one of these layouts was planned, approved and handed over to families who now live and build there."
+            title="33+ projects delivered since 2008"
+            text="A selection of the layouts we have planned, approved and handed over to families who now live and build there."
           />
           <dl data-reveal="up" className="grid shrink-0 grid-cols-3 gap-6 rounded-[20px] bg-sand-100 px-6 py-5 text-center">
             {[
-              { v: COMPLETED_TOTALS.count, k: 'Projects' },
-              { v: `${COMPLETED_TOTALS.acres}+`, k: 'Acres' },
-              { v: COMPLETED_TOTALS.units.toLocaleString('en-IN'), k: 'Units' },
+              { v: `${STATS[1].value}+`, k: 'Projects' },
+              { v: `${STATS[0].value}+`, k: 'Years' },
+              { v: `${STATS[3].value} ac`, k: 'Largest project' },
             ].map((x) => (
               <div key={x.k}>
                 <dd className="font-display text-3xl font-semibold leading-none text-navy-900">{x.v}</dd>
@@ -80,14 +82,17 @@ export function CompletedProjects({ initial = 8, tone = 'white' }: { initial?: n
           {shown.map((p, i) => (
             <li
               key={`${p.name}-${p.year}`}
-              className="group animate-[vs-rise_0.6s_var(--ease-premium)_both] overflow-hidden rounded-2xl sm:rounded-[22px] border border-navy-900/10 bg-white shadow-[0_16px_36px_-28px_rgba(13,40,68,0.7)] transition-all duration-500 ease-premium hover:-translate-y-1 hover:shadow-[0_26px_46px_-28px_rgba(13,40,68,0.6)]"
+              className={cn(
+                !all && i >= phoneInitial && 'hidden sm:block',
+                'group animate-[vs-rise_0.6s_var(--ease-premium)_both] overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-[0_16px_36px_-28px_rgba(13,40,68,0.7)] transition-all duration-500 ease-premium hover:-translate-y-1 hover:shadow-[0_26px_46px_-28px_rgba(13,40,68,0.6)] sm:rounded-[22px]'
+              )}
               style={{ animationDelay: `${(i % 8) * 50}ms` }}
             >
               <div className="relative">
                 <ProjectCover name={p.name} year={p.year} className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                 <span
                   className={cn(
-                    'absolute right-2 top-2 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide sm:right-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]',
+                    'absolute right-2 top-2 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide sm:right-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]',
                     p.soldOut ? 'bg-gold-500 text-navy-950' : 'bg-white/90 text-navy-900'
                   )}
                 >
@@ -95,18 +100,18 @@ export function CompletedProjects({ initial = 8, tone = 'white' }: { initial?: n
                 </span>
               </div>
               <div className="p-3.5 sm:p-5">
-                <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-600 sm:text-xs sm:tracking-[0.14em]">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-600 sm:text-xs sm:tracking-[0.14em]">
                   {p.type === 'Plots' ? <LandPlot size={13} /> : <Home size={13} />}
                   {p.type === 'Plots' ? 'Plot layout' : 'Villa project'}
                 </p>
                 <h3 className="mt-1 font-display text-[15px] font-semibold leading-snug text-navy-900 sm:mt-1.5 sm:text-xl">{p.name}</h3>
                 <dl className="mt-3 grid grid-cols-2 divide-x divide-navy-900/10 rounded-lg bg-sand-100/70 py-2 text-center sm:mt-4 sm:rounded-xl sm:py-2.5">
                   <div>
-                    <dt className="text-[10px] text-charcoal-500 sm:text-[11px]">Area</dt>
+                    <dt className="text-[11px] text-charcoal-500">Area</dt>
                     <dd className="text-[13px] font-semibold text-navy-900 sm:text-sm">{p.acres} ac<span className="hidden sm:inline">res</span></dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] text-charcoal-500 sm:text-[11px]">Units</dt>
+                    <dt className="text-[11px] text-charcoal-500">Units</dt>
                     <dd className="text-[13px] font-semibold text-navy-900 sm:text-sm">{p.units.toLocaleString('en-IN')}</dd>
                   </div>
                 </dl>
@@ -115,8 +120,8 @@ export function CompletedProjects({ initial = 8, tone = 'white' }: { initial?: n
           ))}
         </ul>
 
-        {list.length > initial && (
-          <div className="mt-10 flex justify-center">
+        {list.length > phoneInitial && (
+          <div className={cn('mt-8 flex justify-center sm:mt-10', list.length <= initial && 'sm:hidden')}>
             <button
               type="button"
               onClick={() => setAll((v) => !v)}

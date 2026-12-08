@@ -48,8 +48,8 @@ export default async function HomePage() {
   const pickerLayout = layoutForProject(pickerProject);
   const visit = [
     { k: 'Site', v: 'Green Paradise, Sri Ramakrishna Nagar, Thimmavaram, Chengalpattu' },
-    { k: 'Branch office', v: BRANCH_OFFICE },
-    ...(address ? [{ k: 'Corporate office', v: address }] : []),
+    { k: address ? 'Branch office' : 'Office', v: BRANCH_OFFICE },
+    ...(address ? [{ k: 'Head office', v: address }] : []),
   ];
 
   return (
@@ -104,7 +104,7 @@ export default async function HomePage() {
               All tools <ArrowUpRight size={16} className="transition-transform group-hover:rotate-45" />
             </Link>
           </div>
-          <ToolsGrid />
+          <ToolsGrid dense />
         </Container>
       </section>
 

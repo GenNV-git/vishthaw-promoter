@@ -1,4 +1,5 @@
 import type { SiteSettings } from '@/lib/firebase/types';
+import { BRANCH_OFFICE } from '@/lib/company';
 import { AREA_SERVED, FACEBOOK_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, absoluteUrl } from '@/lib/site-config';
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -17,7 +18,9 @@ export function organizationLd(settings: SiteSettings) {
   const phones = (c.phones ?? []).filter(Boolean).map(e164);
   const social = settings.social ?? {};
   const sameAs = [...new Set([FACEBOOK_URL, social.facebook, social.instagram, social.linkedin, social.youtube].filter(Boolean))] as string[];
-  const pin = c.address?.match(/\b6\d{5}\b/)?.[0];
+  // The office customers visit (GST Road) unless another address is saved in Admin.
+  const street = c.address || BRANCH_OFFICE;
+  const pin = street.match(/\b6\d{5}\b/)?.[0];
 
   return [
     {
@@ -36,7 +39,7 @@ export function organizationLd(settings: SiteSettings) {
       ...(c.email ? { email: c.email } : {}),
       address: {
         '@type': 'PostalAddress',
-        ...(c.address ? { streetAddress: c.address } : {}),
+        streetAddress: street,
         addressLocality: 'Chennai',
         addressRegion: 'Tamil Nadu',
         ...(pin ? { postalCode: pin } : {}),

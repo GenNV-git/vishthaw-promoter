@@ -604,8 +604,8 @@ html:not(.reveal-ready) .draw-path { stroke-dashoffset: 0; }
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.95) 50%, transparent 70%) no-repeat;
   background-size: 60% 100%;
-  -webkit-mask: url('/brand/vishthaw-wordmark-light.png') center / 100% 100% no-repeat;
-  mask: url('/brand/vishthaw-wordmark-light.png') center / 100% 100% no-repeat;
+  -webkit-mask: url('/brand/vishthaw-wordmark-light.webp') center / 100% 100% no-repeat;
+  mask: url('/brand/vishthaw-wordmark-light.webp') center / 100% 100% no-repeat;
   animation: vs-intro-sweep 0.6s ease-in-out 0.5s both;
 }
 .vs-intro-tag { margin-top: 16px; font-family: var(--font-display), Georgia, serif; font-size: 17px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.8); animation: vs-intro-tag 0.5s ease-out 0.42s both; }
@@ -628,3 +628,11 @@ html:not(.reveal-ready) .draw-path { stroke-dashoffset: 0; }
 }
 @keyframes vs-intro-fade { to { opacity: 0; visibility: hidden; } }
 @media print { .vs-intro { display: none; } }
+
+/* ---------- Smooth loading: looping animations rest while their section is off screen ---------- */
+.anim-gate main section:not(.in-view) *,
+.anim-gate main section:not(.in-view)::before,
+.anim-gate main section:not(.in-view)::after,
+.anim-gate footer:not(.in-view) * {
+  animation-play-state: paused !important;
+}

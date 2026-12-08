@@ -55,24 +55,24 @@ function SectionTitle({ eyebrow, title, text, center, onDark }: { eyebrow: strin
 export function FounderHero() {
   const p = FOUNDER.portrait;
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-sand-100 to-white pb-16 pt-[104px] md:pb-20 lg:pt-[118px]">
+    <section className="relative isolate overflow-hidden bg-gradient-to-b from-sand-100 to-white pb-12 pt-[88px] md:pb-20 lg:pt-[118px]">
       <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full border-[30px] border-navy-900/[0.04]" />
       <Container className="relative">
-        <div className="grid items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pt-16">
+        <div className="grid items-center gap-6 pt-4 sm:gap-10 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pt-16">
           <div className="hero-rise max-w-[600px] pb-4 lg:pb-16">
             <Eyebrow>Founder &amp; Managing Director</Eyebrow>
-            <h1 className="mt-6 font-display text-[clamp(2.75rem,1.45rem+4.3vw,5.1rem)] font-medium leading-[1.04] tracking-[-0.012em] text-navy-900">
+            <h1 className="mt-4 font-display text-[clamp(2.6rem,1.45rem+4.3vw,5.1rem)] sm:mt-6 font-medium leading-[1.04] tracking-[-0.012em] text-navy-900">
               <span className="block">{FOUNDER.name}</span>
               <span className="mt-1 block font-serif italic text-gold-600">Building a legacy.</span>
             </h1>
-            <Rule className="mt-7" />
-            <p className="t-lead mt-6 text-charcoal-700">{FOUNDER.intro}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Rule className="mt-6 sm:mt-7" />
+            <p className="t-lead mt-5 text-charcoal-700 sm:mt-6">{FOUNDER.intro}</p>
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center">
               <ReelButton
                 code={FOUNDER_MESSAGE_REEL.code}
                 title={FOUNDER_MESSAGE_REEL.title}
                 ariaLabel="Watch his story"
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(16,108,182,0.8)] transition-all hover:-translate-y-0.5 hover:bg-brand-700"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-3 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(16,108,182,0.8)] transition-all hover:-translate-y-0.5 hover:bg-brand-700 sm:gap-2.5 sm:px-6"
               >
                 <Play size={15} fill="currentColor" /> Watch his story
               </ReelButton>
@@ -80,9 +80,10 @@ export function FounderHero() {
                 href={FOUNDER_INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-lg border-2 border-navy-900/15 bg-white px-6 py-3 text-[15px] font-semibold text-navy-900 transition-colors hover:border-brand-600 hover:text-brand-600"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-navy-900/15 bg-white px-3 py-3 text-[15px] font-semibold text-navy-900 transition-colors hover:border-brand-600 hover:text-brand-600 sm:gap-2.5 sm:px-6"
               >
-                <Instagram size={17} /> Follow on Instagram
+                <Instagram size={17} /> <span className="sm:hidden">Instagram</span>
+                <span className="hidden sm:inline">Follow on Instagram</span>
               </a>
             </div>
             <p className="mt-5 text-sm text-charcoal-500">
@@ -91,35 +92,35 @@ export function FounderHero() {
           </div>
 
           {/* portrait */}
-          <figure className="hero-in relative mx-auto w-full max-w-[540px] self-end lg:mr-0" style={{ animationDelay: 'calc(var(--splash-delay) + 0.1s)' }}>
+          <figure className="hero-in relative order-first mx-auto w-full max-w-[330px] self-end sm:max-w-[460px] lg:order-none lg:mr-0 lg:max-w-[540px]" style={{ animationDelay: 'calc(var(--splash-delay) + 0.1s)' }}>
             <span aria-hidden className="absolute bottom-0 left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-t-full bg-gradient-to-b from-ivory-200 to-sand-200" />
             <span aria-hidden className="absolute bottom-0 left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-t-full border-2 border-b-0 border-gold-500/60 [transform:translate(-50%,-14px)]" />
-            <span aria-hidden className="bg-dots-gold absolute left-0 top-10 h-20 w-20 rounded-lg" />
+            <span aria-hidden className="bg-dots-gold absolute left-0 top-10 hidden h-20 w-20 rounded-lg sm:block" />
             <Image src={p.src} alt={FOUNDER.portraitAlt} width={p.w} height={p.h} priority sizes="(min-width: 1024px) 540px, 92vw" className="relative h-auto w-full" />
-            <figcaption className="absolute bottom-6 right-0 rounded-2xl bg-white/95 px-5 py-3.5 shadow-soft ring-1 ring-navy-900/10 backdrop-blur sm:right-2">
-              <span className="block font-display text-xl font-semibold leading-tight text-navy-900">{FOUNDER.name}</span>
-              <span className="mt-0.5 block text-xs text-charcoal-500">
+            <figcaption className="absolute -right-2 bottom-3 rounded-2xl bg-white/95 px-4 py-2.5 shadow-soft ring-1 ring-navy-900/10 backdrop-blur sm:bottom-6 sm:right-2 sm:px-5 sm:py-3.5">
+              <span className="block font-display text-lg font-semibold leading-tight text-navy-900 sm:text-xl">{FOUNDER.name}</span>
+              <span className="mt-0.5 block text-[11.5px] text-charcoal-500 sm:text-xs">
                 {FOUNDER.role}, {FOUNDER.company}
               </span>
             </figcaption>
           </figure>
         </div>
 
-        <dl className="relative grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-sand-200 shadow-[0_30px_60px_-30px_rgba(13,40,68,0.35)] ring-1 ring-navy-900/10 sm:grid-cols-3">
+        <dl className="relative mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-[20px] bg-sand-200 shadow-[0_30px_60px_-30px_rgba(13,40,68,0.35)] ring-1 ring-navy-900/10 sm:mt-0 sm:rounded-[24px]">
           {FOUNDER_STATS.map((s, i) => {
             const Icon = STAT_ICONS[s.icon];
             return (
-              <div key={s.label} data-reveal="up" style={{ ['--d' as string]: `${i * 80}ms` }} className="flex items-center gap-4 bg-white p-5 sm:p-7">
+              <div key={s.label} data-reveal="up" style={{ ['--d' as string]: `${i * 80}ms` }} className="flex items-center gap-4 bg-white px-3 py-4 sm:p-7">
                 <IconTile size="md" className="hidden sm:inline-grid">
                   <Icon aria-hidden size={22} strokeWidth={1.8} />
                 </IconTile>
                 <div>
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-3xl font-semibold leading-none text-navy-900 sm:text-4xl">
+                  <dd className="font-display text-[26px] font-semibold leading-none text-navy-900 sm:text-4xl">
                     {s.value.replace(/\+$/, '')}
                     {s.value.endsWith('+') && <span className="text-gold-500">+</span>}
                   </dd>
-                  <dd className="mt-1.5 text-xs leading-snug text-charcoal-700 sm:text-sm">{s.label}</dd>
+                  <dd className="mt-1.5 text-[12px] leading-snug text-charcoal-700 sm:text-sm">{s.label}</dd>
                 </div>
               </div>
             );
@@ -186,16 +187,16 @@ export function FounderJourney() {
             eyebrow="The journey"
             title={
               <>
-                From one layout <span className="font-serif italic text-gold-600">to twenty</span>
+                From one layout <span className="font-serif italic text-gold-600">to 33+ projects</span>
               </>
             }
-            text="Seventeen years, more than twenty layouts and over two thousand families, built one honest conversation at a time."
+            text="Eighteen years, 33+ projects and over two thousand families, built one honest conversation at a time."
           />
-          <figure data-reveal="up" className="relative mt-10 hidden max-w-[400px] lg:block">
+          <figure data-reveal="up" className="relative mt-8 max-w-[340px] sm:max-w-[400px] lg:mt-10">
             <div aria-hidden className="absolute -bottom-4 -right-4 left-8 top-8 rounded-[24px] bg-gradient-to-br from-navy-900 to-navy-950" />
             <div aria-hidden className="bg-dots-gold absolute -left-4 -top-4 h-20 w-20 rounded-lg" />
             <div className="relative overflow-hidden rounded-[22px] border-[5px] border-white bg-white shadow-soft">
-              <Image src="/img/founder/stage-speech.webp" alt="S K Karthikeyan speaking at a real estate conference" width={1066} height={1600} sizes="400px" className="h-[420px] w-full rounded-[17px] object-cover object-[50%_25%]" />
+              <Image src="/img/founder/stage-speech.webp" alt="S K Karthikeyan speaking at a real estate conference" width={1066} height={1600} sizes="(min-width: 640px) 400px, 340px" className="h-[300px] w-full rounded-[17px] object-cover object-[50%_25%] sm:h-[420px]" />
             </div>
           </figure>
         </div>
@@ -335,32 +336,37 @@ export function FounderMomentsGallery() {
     <section className="bg-white py-20 md:py-28">
       <Container>
         <SectionTitle center eyebrow="Recognition & moments" title="On stage, on site, among people" />
-        <div className="mt-14 columns-1 gap-6 sm:columns-2 lg:columns-3 [&>*]:mb-8">
+        {/* Justified rows: photos read left to right in the order listed, each keeping its own shape. */}
+        <div className="mt-10 flex flex-wrap gap-x-3 gap-y-6 [--row:118px] sm:mt-14 sm:gap-x-5 sm:gap-y-8 sm:[--row:220px] lg:[--row:250px]">
           {FOUNDER_MOMENTS.map((m) => {
+            const ratio = m.w / m.h;
+            const size = { flexGrow: ratio, flexBasis: `calc(${ratio.toFixed(3)} * var(--row))` };
             const inner = (
               <>
-                <span className="block overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_16px_36px_-26px_rgba(13,40,68,0.7)] ring-1 ring-navy-900/10">
-                  <Image src={m.src} alt={`${m.title}: ${m.caption}`} width={m.w} height={m.h} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-[13px] transition-transform duration-700 ease-premium group-hover:scale-[1.02]" />
+                <span className="block overflow-hidden rounded-[14px] bg-white p-1 shadow-[0_16px_36px_-26px_rgba(13,40,68,0.7)] ring-1 ring-navy-900/10 sm:rounded-[18px] sm:p-1.5">
+                  <Image src={m.src} alt={`${m.title}: ${m.caption}`} width={m.w} height={m.h} sizes="(min-width: 1024px) 33vw, 50vw" className="h-auto w-full rounded-[10px] sm:rounded-[13px] transition-transform duration-700 ease-premium group-hover:scale-[1.02]" />
                 </span>
-                <span className="mt-3.5 flex items-start justify-between gap-3">
+                <span className="mt-2.5 flex items-start justify-between gap-2 sm:mt-3.5 sm:gap-3">
                   <span>
-                    <span className="block font-display text-[20px] font-semibold leading-tight text-navy-900">{m.title}</span>
-                    <span className="mt-1 block text-[14px] leading-snug text-charcoal-500">{m.caption}</span>
+                    <span className="block font-display text-[16px] font-semibold leading-tight text-navy-900 sm:text-[20px]">{m.title}</span>
+                    <span className="mt-1 block text-[12.5px] leading-snug text-charcoal-500 sm:text-[14px]">{m.caption}</span>
                   </span>
-                  {m.code && <Instagram aria-label="On Instagram" size={16} className="mt-1 shrink-0 text-charcoal-500 transition-colors group-hover:text-brand-600" />}
+                  {m.code && <Instagram aria-label="On Instagram" size={16} className="mt-1 hidden shrink-0 sm:block text-charcoal-500 transition-colors group-hover:text-brand-600" />}
                 </span>
               </>
             );
             return m.code ? (
-              <a key={m.src} href={instagramPostUrl(m.code)} target="_blank" rel="noopener noreferrer" data-reveal="up" className="group block break-inside-avoid">
+              <a key={m.src} href={instagramPostUrl(m.code)} target="_blank" rel="noopener noreferrer" data-reveal="up" style={size} className="group block min-w-0">
                 {inner}
               </a>
             ) : (
-              <figure key={m.src} data-reveal="up" className="group block break-inside-avoid">
+              <figure key={m.src} data-reveal="up" style={size} className="group block min-w-0">
                 {inner}
               </figure>
             );
           })}
+          {/* keeps the last row from stretching one photo across the page */}
+          <span aria-hidden className="h-0" style={{ flexGrow: 4, flexBasis: 0 }} />
         </div>
       </Container>
     </section>

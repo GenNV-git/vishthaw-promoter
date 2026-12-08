@@ -65,15 +65,15 @@ export default async function AmenitiesPage() {
         <Container>
           <SectionIntro center eyebrow="On the ground" title="Already built, not on paper" text="Photos from the site: laid black-top roads, plot marker stones and homes families have already built." />
           {/* justified rows: every photo keeps its own shape, rows line up */}
-          <div className="mt-12 flex flex-wrap gap-3 sm:gap-4">
+          <div className="mt-10 flex flex-wrap gap-2.5 [--row:92px] sm:mt-12 sm:gap-4 sm:[--row:200px]">
             {photos.map((p, i) => (
               <figure
                 key={p.src}
                 data-reveal="up"
-                style={{ ['--d' as string]: `${(i % 3) * 80}ms`, flexGrow: p.w / p.h, flexBasis: `${Math.round((p.w / p.h) * 200)}px` }}
-                className="overflow-hidden rounded-2xl bg-white shadow-[0_16px_36px_-26px_rgba(13,40,68,0.7)] ring-4 ring-white"
+                style={{ ['--d' as string]: `${(i % 3) * 80}ms`, flexGrow: p.w / p.h, flexBasis: `calc(${(p.w / p.h).toFixed(3)} * var(--row))` }}
+                className="overflow-hidden rounded-xl bg-white shadow-[0_16px_36px_-26px_rgba(13,40,68,0.7)] ring-2 ring-white sm:rounded-2xl sm:ring-4"
               >
-                <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 1024px) 40vw, 100vw" className="h-auto w-full" />
+                <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 50vw" className="h-auto w-full" />
               </figure>
             ))}
           </div>

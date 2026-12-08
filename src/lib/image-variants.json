@@ -1,0 +1,343 @@
+{
+ "/brand/og-image.jpg": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/brand/vishthaw-icon-192.png": [],
+ "/brand/vishthaw-icon-512.png": [
+  256,
+  384
+ ],
+ "/brand/vishthaw-logo-light.png": [
+  256,
+  384
+ ],
+ "/brand/vishthaw-logo-stacked.png": [
+  256,
+  384
+ ],
+ "/brand/vishthaw-logo.png": [
+  256,
+  384
+ ],
+ "/brand/vishthaw-mark.png": [],
+ "/brand/vishthaw-mark.webp": [],
+ "/brand/vishthaw-wordmark-light.webp": [
+  256,
+  384
+ ],
+ "/brochures/green-paradise-cover.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/founder-karthikeyan.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/founder/award-ceremony.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/founder/cni-award.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/founder/cni-stage-award.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/founder/instagram/post-actor-senthil-visit.webp": [
+  256,
+  384
+ ],
+ "/img/founder/instagram/post-cni-ultimate.webp": [
+  256,
+  384
+ ],
+ "/img/founder/instagram/post-fmc-retreat.webp": [
+  256,
+  384,
+  512
+ ],
+ "/img/founder/instagram/post-ibn23-meet.webp": [
+  256,
+  384
+ ],
+ "/img/founder/instagram/post-sri-ramakrishna-nagar-launch.webp": [
+  256,
+  384,
+  512
+ ],
+ "/img/founder/instagram/post-wait-to-buy-land.webp": [
+  256,
+  384
+ ],
+ "/img/founder/instagram/reel-chennai-expanding.webp": [
+  256
+ ],
+ "/img/founder/instagram/reel-his-story.webp": [
+  256
+ ],
+ "/img/founder/instagram/reel-land-measurement.webp": [
+  256
+ ],
+ "/img/founder/portrait-cutout.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/founder/portrait.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/founder/siref-speech.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/founder/site-visit-guest.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/founder/stage-speech.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/founder/taekwondo-award.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/green-paradise-3d.jpg": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/green-paradise-entrance-popup.jpg": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/green-paradise-entrance.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/green-paradise-map.webp": [
+  256,
+  384,
+  512,
+  640
+ ],
+ "/img/green-paradise-master-layout.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/green-paradise-render.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080,
+  1600
+ ],
+ "/img/green-paradise/green-paradise-logo.png": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/green-paradise/location-map.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080,
+  1600
+ ],
+ "/img/green-paradise/maps-qr.png": [
+  256,
+  384
+ ],
+ "/img/green-paradise/master-layout-hd.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080,
+  1600
+ ],
+ "/img/green-paradise/site-1.webp": [
+  256,
+  384,
+  512
+ ],
+ "/img/green-paradise/site-2.webp": [
+  256
+ ],
+ "/img/green-paradise/site-3.webp": [
+  256
+ ],
+ "/img/green-paradise/site-4.webp": [
+  256,
+  384,
+  512,
+  640
+ ],
+ "/img/green-paradise/site-5.webp": [
+  256
+ ],
+ "/img/green-paradise/site-6.webp": [
+  256,
+  384
+ ],
+ "/img/green-paradise/site-7.webp": [
+  256,
+  384
+ ],
+ "/img/handover/1.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/handover/2.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/handover/3.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/handover/4.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/handover/5.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/handover/6.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/home-hero.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080,
+  1600
+ ],
+ "/img/leaders/award.webp": [
+  256,
+  384,
+  512,
+  640
+ ],
+ "/img/leaders/karthikeyan.webp": [
+  256
+ ]
+}

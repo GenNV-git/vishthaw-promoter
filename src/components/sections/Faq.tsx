@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 export const FAQS = [
   {
     q: 'Who is Vishthaw Promoters?',
-    a: 'Vishthaw Promoters is a Chennai-based real estate developer that has specialised in residential layout development across Tamil Nadu since 2008. We have completed more than 20 layouts and served over 2,000 families.',
+    a: 'Vishthaw Promoters is a Chennai-based real estate developer that has specialised in residential layout development across Tamil Nadu since 2008. We have completed more than 33 projects and served over 2,000 families. Our largest project covers 43 acres.',
   },
   {
     q: 'What does DTCP approval mean for my plot?',

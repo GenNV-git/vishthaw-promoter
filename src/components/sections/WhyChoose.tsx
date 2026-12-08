@@ -5,7 +5,7 @@ import { IconTile } from '@/components/ui/IconTile';
 
 const ITEMS = [
   { Icon: ShieldCheck, t: 'DTCP approved layouts', d: 'Every plot sits in an approved layout with a clear title, so registration and building permission are straightforward.' },
-  { Icon: Handshake, t: 'Experience you can visit', d: 'Twenty layouts delivered since 2008, with more than 2,000 families who now own and build on Vishthaw land.' },
+  { Icon: Handshake, t: 'Experience you can visit', d: '33+ projects delivered since 2008, with more than 2,000 families who now own and build on Vishthaw land.' },
   { Icon: Route, t: 'Planned, not random', d: 'Black-top roads, street lights, a park and security are set out before the first plot is sold.' },
   { Icon: FileCheck, t: 'With you after the sale', d: 'Free layout maintenance and lifetime customer support, long after registration day.' },
 ];
@@ -32,7 +32,7 @@ export function WhyChoose({ phone }: { phone?: string }) {
   return (
     <section className="relative overflow-hidden bg-white py-20 md:py-28">
       <Container>
-        <SectionIntro center eyebrow="Why choose us" title="Why families choose Vishthaw" text="Buying land is often the biggest purchase a family makes. For more than 17 years we have worked to make every step of it feel safe and clear." />
+        <SectionIntro center eyebrow="Why choose us" title="Why families choose Vishthaw" text="Buying land is often the biggest purchase a family makes. For more than 18 years we have worked to make every step of it feel safe and clear." />
 
         <div className="mt-14 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
           <div className="grid gap-6">{[0, 1].map(card)}</div>
@@ -53,7 +53,7 @@ export function WhyChoose({ phone }: { phone?: string }) {
                 <svg viewBox="0 0 40 26" className="mx-auto h-6 w-9" aria-hidden>
                   <path d="M4 4 L20 22 L36 4" fill="none" stroke="#F9C51F" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
                 </svg>
-                <span className="mt-1 block font-display text-4xl font-semibold leading-none">17+</span>
+                <span className="mt-1 block font-display text-4xl font-semibold leading-none">18+</span>
                 <span className="mt-1 block text-xs uppercase tracking-[0.16em] text-white/75">Years of trust</span>
               </span>
             </div>

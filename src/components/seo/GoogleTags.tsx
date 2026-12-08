@@ -15,6 +15,8 @@
  * Only one tag is ever loaded per ID, so nothing is counted twice.
  * Admin pages have their own layout and are never tracked.
  */
+import { LOAD_LATER } from './load-later';
+
 const valid = (id: string | undefined, re: RegExp) => (id && re.test(id.trim()) ? id.trim() : undefined);
 
 const GA_ID = valid(process.env.NEXT_PUBLIC_GA_ID, /^G-[A-Z0-9]+$/i) ?? 'G-62XQPC6VC5';
@@ -33,12 +35,18 @@ window.gtag = gtag;
 gtag('js', new Date());
 ${GTAG_IDS.map((id) => `gtag('config', '${id}');`).join('\n')}${GTM_ID ? "\ndataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});" : ''}`;
 
+const LATER = `\n${LOAD_LATER}\n${[
+  GTAG_IDS[0] && `vsLoadLater('https://www.googletagmanager.com/gtag/js?id=${GTAG_IDS[0]}');`,
+  GTM_ID && `vsLoadLater('https://www.googletagmanager.com/gtm.js?id=${GTM_ID}');`,
+]
+  .filter(Boolean)
+  .join('\n')}`;
+
 export function GoogleTags() {
   return (
     <>
-      {GTAG_IDS[0] && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_IDS[0]}`} />}
-      {GTM_ID && <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />}
-      <script id="google-tag-init" dangerouslySetInnerHTML={{ __html: INIT }} />
+      {/* the queue starts at once; the libraries load after the page (see load-later.ts) */}
+      <script id="google-tag-init" dangerouslySetInnerHTML={{ __html: INIT + LATER }} />
       {GTM_ID && (
         <noscript>
           <iframe

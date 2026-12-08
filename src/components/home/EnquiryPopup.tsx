@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { ArrowRight, Box, FileCheck, Loader2, MapPin, Phone, ShieldCheck, User } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
-import { submitEnquiry } from '@/lib/firebase/leads';
+import { prefetchLeads, submitEnquiry } from '@/lib/leads-client';
 import { isValidIndianMobile } from '@/lib/utils/phone';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils/cn';
@@ -260,7 +260,7 @@ export function EnquiryPopup({
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate>
+              <form onSubmit={handleSubmit} onFocusCapture={prefetchLeads} noValidate>
                 <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.22em] text-gold-600 md:text-[11px]">
                   <span className="relative flex h-1.5 w-1.5">
                     <span className="absolute inset-0 animate-ping rounded-full bg-gold-500/70" />

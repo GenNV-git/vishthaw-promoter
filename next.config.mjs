@@ -2,6 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    // Photos are ready-made static copies (scripts/image-variants.mjs), picked
+    // by src/lib/image-loader.ts, rather than resized by the server per request.
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+    deviceSizes: [640, 750, 828, 1080, 1600],
+    imageSizes: [256, 384, 512],
     // Firebase Cloud Storage serves all project/brochure imagery.
     remotePatterns: [
       { protocol: 'https', hostname: 'firebasestorage.googleapis.com' },
@@ -14,6 +20,15 @@ const nextConfig = {
    * Addresses from the previous vishthawpromoter.com, sent to their new
    * pages so Google results, saved links and ad campaigns keep working.
    */
+  /*
+   * Photos, logos and brochure pages: browsers keep them for a day and keep
+   * using them for a week while checking for a newer copy in the background,
+   * so pages opened again show their photos at once.
+   */
+  async headers() {
+    const cache = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }];
+    return ['/v/:path*', '/img/:path*', '/brand/:path*', '/brochures/:path*'].map((source) => ({ source, headers: cache }));
+  },
   async redirects() {
     return [
       { source: '/green-paradise', destination: '/projects/green-paradise', permanent: true },

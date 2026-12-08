@@ -2,10 +2,9 @@
 
 import { useCallback, useState } from 'react';
 import { MobileGateModal } from './MobileGateModal';
-import { copyBrochureLeadToSheet, resolveLead } from '@/lib/firebase/leads';
-import { isFirebaseConfigured } from '@/lib/firebase/client';
+import { copyBrochureLeadToSheet, resolveLead, startSession, markDownloaded, generateSessionId } from '@/lib/leads-client';
+import { isFirebaseConfigured } from '@/lib/firebase/config';
 import { normalizeIndianMobile } from '@/lib/utils/phone';
-import { startSession, markDownloaded, generateSessionId } from '@/lib/firebase/analytics';
 import { trackEvent } from '@/lib/analytics';
 import type { BrochureListItem } from './BrochureLibrary';
 

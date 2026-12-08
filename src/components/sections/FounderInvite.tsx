@@ -20,17 +20,17 @@ export function FounderInvite() {
           <div aria-hidden className="absolute -bottom-24 right-[18%] -z-10 h-72 w-72 rounded-full bg-gold-500/25 blur-3xl" />
 
           <div className="grid items-end gap-6 lg:grid-cols-[1.25fr_1fr]">
-            <div className="px-6 pt-12 sm:px-12 lg:py-16">
-              <p data-reveal="up" className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-gold-400">
+            <div className="px-6 pt-10 sm:px-12 sm:pt-12 lg:py-16">
+              <p data-reveal="up" className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-gold-400 sm:text-[13px] sm:tracking-[0.22em]">
                 <span aria-hidden className="h-px w-10 bg-gold-500" /> Meet our founder
               </p>
               <h2 data-reveal="up" style={{ ['--d' as string]: '60ms' }} className="h-section mt-5 text-white">
                 {FOUNDER.name}, <span className="font-serif italic text-gold-400">in his own words</span>
               </h2>
               <p data-reveal="up" style={{ ['--d' as string]: '120ms' }} className="t-lead mt-5 max-w-xl text-white/80">
-                Follow his journey from the first layout in 2008 to twenty today, watch his videos on land and approvals, and see the values behind every Vishthaw project.
+                Follow his journey from the first layout in 2008 to 33+ projects today, watch his videos on land and approvals, and see the values behind every Vishthaw project.
               </p>
-              <div data-reveal="up" style={{ ['--d' as string]: '180ms' }} className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div data-reveal="up" style={{ ['--d' as string]: '180ms' }} className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                 <Button href="/founder" variant="gold">
                   Visit the founder page <ArrowRight size={17} />
                 </Button>
@@ -40,7 +40,7 @@ export function FounderInvite() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[400px] self-end px-6 lg:mr-8 lg:px-0">
+            <div className="relative mx-auto mt-8 w-[82%] max-w-[300px] self-end sm:max-w-[360px] lg:mr-8 lg:mt-0 lg:w-full lg:max-w-[400px]">
               <span aria-hidden className="absolute bottom-0 left-1/2 aspect-square w-[86%] -translate-x-1/2 rounded-t-full bg-gradient-to-b from-white/[0.10] to-white/[0.02]" />
               <span aria-hidden className="absolute bottom-0 left-1/2 aspect-square w-[86%] -translate-x-1/2 rounded-t-full border-2 border-b-0 border-gold-500/60 [transform:translate(-50%,-12px)]" />
               <Image

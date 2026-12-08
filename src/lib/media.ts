@@ -37,11 +37,14 @@ export const MEDIA = {
   projectLogo: m('/img/green-paradise/green-paradise-logo.png', 1245, 512, 'Vishthaw Green Paradise'),
   mapsQr: m('/img/green-paradise/maps-qr.png', 396, 396, 'QR code that opens Green Paradise in Google Maps'),
   founderPortrait: m('/img/founder/portrait.webp', 853, 1280, 'Karthikeyan K, Founder and Managing Director of Vishthaw Promoters'),
+  /** In the order the founder asked for: SIREF first, then the Taekwondo honour, then the CNI awards. */
   moments: [
-    m('/img/founder/cni-award.webp', 1400, 886, 'Karthikeyan K receiving an award at the CNI construction awards'),
     m('/img/founder/siref-speech.webp', 1400, 933, 'Karthikeyan K speaking at the SIREF real estate summit'),
+    m('/img/founder/stage-speech.webp', 1066, 1600, 'Karthikeyan K on stage at the SIREF real estate summit'),
+    m('/img/founder/taekwondo-award.webp', 1280, 720, 'Karthikeyan K honoured with a shawl and memento at the 40th National Senior Taekwondo Championships 2024'),
+    m('/img/founder/cni-award.webp', 1400, 886, 'Karthikeyan K receiving an award at the CNI construction awards'),
+    m('/img/founder/cni-stage-award.webp', 1280, 960, 'Karthikeyan K receiving an award on stage at a CNI event'),
     m('/img/founder/award-ceremony.webp', 1400, 933, 'Karthikeyan K receiving an industry recognition'),
-    m('/img/founder/stage-speech.webp', 1066, 1600, 'Karthikeyan K addressing a real estate conference'),
     m('/img/founder/site-visit-guest.webp', 1280, 591, 'Karthikeyan K welcoming guests at a Vishthaw site'),
   ],
   handover: [1, 2, 3, 4, 5, 6].map((n) =>
