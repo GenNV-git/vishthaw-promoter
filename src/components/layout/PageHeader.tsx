@@ -54,7 +54,7 @@ export function PageHeader({
           </div>
           {visual && <div className="hero-in relative mx-auto w-full max-w-[560px] lg:mx-0 lg:justify-self-end">{visual}</div>}
           {!visual && image && (
-            <div className="hero-in relative mx-auto w-full max-w-[520px] lg:mx-0 lg:justify-self-end" style={{ animationDelay: '0.1s' }}>
+            <div className="hero-in relative mx-auto w-full max-w-[520px] lg:mx-0 lg:justify-self-end" style={{ animationDelay: 'calc(var(--splash-delay) + 0.1s)' }}>
               <div aria-hidden className="absolute -bottom-4 -right-4 left-8 top-8 rounded-[28px] bg-gradient-to-br from-navy-900 to-navy-950" />
               <div aria-hidden className="bg-dots-gold absolute -left-4 -top-4 h-20 w-20 rounded-lg" />
               <figure className="relative overflow-hidden rounded-[24px] border-[5px] border-white bg-white shadow-soft">

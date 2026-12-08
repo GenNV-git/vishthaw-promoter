@@ -14,6 +14,8 @@ const m = (src: string, w: number, h: number, alt: string): Media => ({ src, w, 
 export const MEDIA = {
   entrance: m('/img/green-paradise-entrance.webp', 819, 562, 'The Vishthaw Green Paradise entrance arch at Sri Ramakrishna Nagar, Chengalpattu'),
   render: m('/img/green-paradise-render.webp', 1752, 945, "Green Paradise layout, artist's impression from the brochure"),
+  /** Home page hero: aerial view of a Vishthaw layout at sunset (artist's impression). */
+  homeHero: m('/img/home-hero.webp', 1672, 941, "Aerial view of a Vishthaw Promoters villa plot layout at sunset, artist's impression"),
   map: m('/img/green-paradise-map.webp', 645, 543, 'Location map of Green Paradise with GST Road, Chengalpattu railway station and Mahindra World City'),
   masterLayout: m('/img/green-paradise-master-layout.webp', 1241, 1754, 'Green Paradise master layout with plot numbers, roads and the park'),
   brochureCover: m('/brochures/green-paradise-cover.webp', 900, 1273, 'Cover of the Green Paradise brochure'),
@@ -50,6 +52,6 @@ export const MEDIA = {
 /** Looks up a photo's size by its path (for images coming from data). */
 export function mediaFor(src?: string): Media | undefined {
   if (!src) return undefined;
-  const all: Media[] = [MEDIA.entrance, MEDIA.render, MEDIA.map, MEDIA.masterLayout, MEDIA.masterLayoutHd, MEDIA.locationMap, MEDIA.brochureCover, MEDIA.founder, MEDIA.founderPortrait, MEDIA.award, ...MEDIA.site, ...MEDIA.moments, ...MEDIA.handover];
+  const all: Media[] = [MEDIA.entrance, MEDIA.render, MEDIA.homeHero, MEDIA.map, MEDIA.masterLayout, MEDIA.masterLayoutHd, MEDIA.locationMap, MEDIA.brochureCover, MEDIA.founder, MEDIA.founderPortrait, MEDIA.award, ...MEDIA.site, ...MEDIA.moments, ...MEDIA.handover];
   return all.find((m) => m.src === src);
 }

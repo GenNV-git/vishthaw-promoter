@@ -15,7 +15,6 @@ const NAV_LINKS = [
   { href: '/amenities', label: 'Amenities' },
   { href: '/brochures', label: 'Brochures' },
   { href: '/about', label: 'About Us' },
-  { href: '/founder', label: 'Founder' },
   { href: '/tools', label: 'Tools' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -67,7 +66,13 @@ export function Navbar({
   const tel = phone?.replace(/\s/g, '');
   const wa = phone?.replace(/[^0-9]/g, '');
   const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : href === '/tools' ? pathname.startsWith('/tools') || pathname.startsWith('/emi-calculator') : pathname.startsWith(href);
+    href === '/'
+      ? pathname === '/'
+      : href === '/tools'
+        ? pathname.startsWith('/tools') || pathname.startsWith('/emi-calculator')
+        : href === '/about'
+          ? pathname.startsWith('/about') || pathname.startsWith('/founder')
+          : pathname.startsWith(href);
 
   return (
     <>
@@ -81,11 +86,11 @@ export function Navbar({
                 <img src={LOGO} alt="Vishthaw Promoters" width={400} height={87} className="h-9 w-auto sm:h-10 lg:h-11" />
               </Link>
 
-              <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+              <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main">
                 {NAV_LINKS.map((link) => {
                   const active = isActive(link.href);
                   const cls = cn(
-                    'relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[14.5px] font-medium transition-colors xl:px-3.5 xl:text-[15px]',
+                    'relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[14.5px] font-medium transition-colors xl:px-3.5 xl:text-[15px]',
                     active ? 'text-brand-600' : 'text-navy-900 hover:bg-sand-100 hover:text-brand-600'
                   );
                   const dot = <span className={cn('absolute bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold-500 transition-transform duration-300', active ? 'scale-100' : 'scale-0')} />;
@@ -114,9 +119,11 @@ export function Navbar({
               <div className="flex items-center gap-2">
                 <Link
                   href="/enquire"
-                  className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(16,108,182,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 sm:inline-flex"
+                  className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold lg:px-4 xl:px-5 text-white shadow-[0_10px_24px_-10px_rgba(16,108,182,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 sm:inline-flex"
                 >
-                  <CalendarCheck size={16} /> Book a site visit
+                  <CalendarCheck size={16} />
+                  <span className="lg:hidden xl:inline">Book a site visit</span>
+                  <span className="hidden lg:inline xl:hidden">Book a visit</span>
                 </Link>
                 {phone && (
                   <a href={`tel:${tel}`} aria-label={`Call ${phone}`} className="grid h-11 w-11 place-items-center rounded-lg bg-sand-100 text-navy-900 ring-1 ring-navy-900/10 sm:hidden">
@@ -128,7 +135,7 @@ export function Navbar({
                   onClick={() => setMenuOpen((v) => !v)}
                   aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                   aria-expanded={menuOpen}
-                  className="grid h-11 w-11 place-items-center rounded-lg bg-navy-900 text-white xl:hidden"
+                  className="grid h-11 w-11 place-items-center rounded-lg bg-navy-900 text-white lg:hidden"
                 >
                   {menuOpen ? <X size={20} /> : <Menu size={20} />}
                 </button>
@@ -139,7 +146,7 @@ export function Navbar({
       </header>
 
       {/* mobile menu: slides in from the right */}
-      <div className={cn('fixed inset-0 z-[160] xl:hidden', menuOpen ? 'pointer-events-auto' : 'pointer-events-none')} aria-hidden={!menuOpen}>
+      <div className={cn('fixed inset-0 z-[160] lg:hidden', menuOpen ? 'pointer-events-auto' : 'pointer-events-none')} aria-hidden={!menuOpen}>
         <div onClick={() => setMenuOpen(false)} className={cn('absolute inset-0 bg-navy-950/50 backdrop-blur-sm transition-opacity duration-500', menuOpen ? 'opacity-100' : 'opacity-0')} />
         <div className={cn('absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white transition-transform duration-500 ease-premium', menuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full')}>
           <div className="bg-chevrons flex items-center justify-between border-b border-navy-900/10 px-5 py-4">

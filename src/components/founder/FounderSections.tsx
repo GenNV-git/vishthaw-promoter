@@ -91,7 +91,7 @@ export function FounderHero() {
           </div>
 
           {/* portrait */}
-          <figure className="hero-in relative mx-auto w-full max-w-[540px] self-end lg:mr-0" style={{ animationDelay: '0.1s' }}>
+          <figure className="hero-in relative mx-auto w-full max-w-[540px] self-end lg:mr-0" style={{ animationDelay: 'calc(var(--splash-delay) + 0.1s)' }}>
             <span aria-hidden className="absolute bottom-0 left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-t-full bg-gradient-to-b from-ivory-200 to-sand-200" />
             <span aria-hidden className="absolute bottom-0 left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-t-full border-2 border-b-0 border-gold-500/60 [transform:translate(-50%,-14px)]" />
             <span aria-hidden className="bg-dots-gold absolute left-0 top-10 h-20 w-20 rounded-lg" />
@@ -221,7 +221,7 @@ export function FounderJourney() {
 /* ============================== INSIGHTS ============================== */
 export function FounderInsights() {
   return (
-    <section id="insights" className="bg-white py-20 md:py-28">
+    <section id="insights" className="scroll-mt-20 bg-white py-20 md:py-28">
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle

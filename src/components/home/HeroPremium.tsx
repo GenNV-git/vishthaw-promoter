@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/Button';
 import { MEDIA } from '@/lib/media';
 
 /**
- * HOME HERO (premium) - deep navy with the Green Paradise render across the
- * full width on desktops (it is as wide as the screen, so almost nothing is
- * cut) and shown whole under the text on phones. Serif italic for the second
+ * HOME HERO (premium) - deep navy with the aerial sunset view of a Vishthaw
+ * layout across the full width on desktops and shown whole under the text on
+ * phones. Serif italic for the second
  * line, a "now selling" strip with the project logo at the foot.
  */
 export function HeroPremium({
@@ -26,7 +26,7 @@ export function HeroPremium({
   projectName: string;
   plotRange?: string;
 }) {
-  const img = MEDIA.render;
+  const img = MEDIA.homeHero;
   const faces = MEDIA.handover.slice(0, 4);
   const short = projectName.replace(/^Vishthaw\s+/i, '');
 
@@ -49,18 +49,18 @@ export function HeroPremium({
           <p className="hero-in flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.24em] text-gold-400">
             <span aria-hidden className="h-px w-10 bg-gold-500" /> Since 2008 · DTCP approved layouts
           </p>
-          <h1 className="hero-in mt-6 font-display text-[clamp(42px,6.2vw,84px)] font-semibold leading-[1.02] tracking-[-0.02em]" style={{ animationDelay: '0.08s' }}>
+          <h1 className="hero-in mt-6 font-display text-[clamp(42px,6.2vw,84px)] font-semibold leading-[1.02] tracking-[-0.02em]" style={{ animationDelay: 'calc(var(--splash-delay) + 0.08s)' }}>
             {lineOne}
             {lineTwo && (
               <span className="mt-1 block font-serif font-medium italic tracking-[-0.01em] text-gold-400">{lineTwo}</span>
             )}
           </h1>
           {subheadline && (
-            <p className="hero-in mt-7 max-w-xl text-[17px] leading-relaxed text-white/75 sm:text-lg" style={{ animationDelay: '0.2s' }}>
+            <p className="hero-in mt-7 max-w-xl text-[17px] leading-relaxed text-white/75 sm:text-lg" style={{ animationDelay: 'calc(var(--splash-delay) + 0.2s)' }}>
               {subheadline}
             </p>
           )}
-          <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.3s' }}>
+          <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: 'calc(var(--splash-delay) + 0.3s)' }}>
             <Button href={projectHref}>
               Explore {short} <ArrowRight size={17} />
             </Button>
@@ -68,7 +68,7 @@ export function HeroPremium({
               <CalendarCheck size={17} /> Book a site visit
             </Button>
           </div>
-          <div className="hero-in mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: '0.42s' }}>
+          <div className="hero-in mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: 'calc(var(--splash-delay) + 0.42s)' }}>
             <div className="flex -space-x-3">
               {faces.map((f, i) => (
                 <span key={f.src} className="relative h-11 w-11 overflow-hidden rounded-full border-[3px] border-navy-950 bg-navy-800" style={{ zIndex: 10 - i }}>
@@ -89,13 +89,13 @@ export function HeroPremium({
         </div>
 
         {/* render, shown whole on phones and tablets */}
-        <figure className="hero-in relative mt-10 overflow-hidden rounded-2xl ring-1 ring-white/15 lg:hidden" style={{ animationDelay: '0.2s' }}>
+        <figure className="hero-in relative mt-10 overflow-hidden rounded-2xl ring-1 ring-white/15 lg:hidden" style={{ animationDelay: 'calc(var(--splash-delay) + 0.2s)' }}>
           <Image src={img.src} alt={img.alt} width={img.w} height={img.h} priority sizes="100vw" className="h-auto w-full" />
           <span className="absolute bottom-2 right-2 rounded-md bg-navy-950/60 px-2 py-0.5 text-[10px] text-white backdrop-blur">Artist&apos;s impression</span>
         </figure>
 
         {/* now selling */}
-        <div className="hero-in mt-8 lg:mt-auto lg:pt-14" style={{ animationDelay: '0.5s' }}>
+        <div className="hero-in mt-8 lg:mt-auto lg:pt-14" style={{ animationDelay: 'calc(var(--splash-delay) + 0.5s)' }}>
           <div className="grid overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1fr_auto]">
             <Link href={projectHref} className="flex items-center gap-4 bg-white px-5 py-4 sm:col-span-2 lg:col-span-1 lg:px-6" aria-label={`${projectName} project page`}>
               <Image src={MEDIA.projectLogo.src} alt={projectName} width={MEDIA.projectLogo.w} height={MEDIA.projectLogo.h} className="h-auto w-[150px]" />
@@ -127,7 +127,7 @@ export function HeroPremium({
               </Link>
             </div>
           </div>
-          <p className="mt-3 hidden text-right text-[11px] text-white/45 lg:block">Background: artist&apos;s impression of Green Paradise</p>
+          <p className="mt-3 hidden text-right text-[11px] text-white/45 lg:block">Background: artist&apos;s impression</p>
         </div>
       </Container>
     </section>

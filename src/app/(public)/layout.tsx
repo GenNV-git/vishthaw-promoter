@@ -4,6 +4,7 @@ import { EnquiryPopup } from '@/components/home/EnquiryPopup';
 import { MobileActionBar } from '@/components/home/MobileActionBar';
 import { PickerNudge } from '@/components/plots/PickerNudge';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
+import { SiteIntro } from '@/components/layout/SiteIntro';
 import { RevealObserver } from '@/components/motion/RevealObserver';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { GoogleTags } from '@/components/seo/GoogleTags';
@@ -42,6 +43,7 @@ export default async function PublicLayout({ children }: { children: React.React
 
   return (
     <>
+      <SiteIntro />
       <ScrollToTop />
       <GoogleTags />
       <MetaPixel />

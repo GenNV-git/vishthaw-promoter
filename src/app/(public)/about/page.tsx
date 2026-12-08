@@ -7,6 +7,7 @@ import { IconTile } from '@/components/ui/IconTile';
 import { StatsBar } from '@/components/sections/StatsBar';
 import { FounderBlock } from '@/components/sections/FounderBlock';
 import { FounderMoments } from '@/components/sections/FounderMoments';
+import { FounderInvite } from '@/components/sections/FounderInvite';
 import { CompletedProjects } from '@/components/sections/CompletedProjects';
 import { WhyChoose } from '@/components/sections/WhyChoose';
 import { FamiliesGallery } from '@/components/sections/FamiliesGallery';
@@ -86,6 +87,7 @@ export default async function AboutPage() {
 
       <FounderBlock full />
       <FounderMoments />
+      <FounderInvite />
       <CompletedProjects initial={20} />
       <WhyChoose phone={phones[0]} />
       <FamiliesGallery />
