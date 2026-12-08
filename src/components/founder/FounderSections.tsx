@@ -186,7 +186,7 @@ export function FounderJourney() {
             eyebrow="The journey"
             title={
               <>
-                From Cellphone Karthi <span className="font-serif italic text-gold-600">to twenty layouts</span>
+                From one layout <span className="font-serif italic text-gold-600">to twenty</span>
               </>
             }
             text="Seventeen years, more than twenty layouts and over two thousand families, built one honest conversation at a time."

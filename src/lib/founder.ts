@@ -31,10 +31,9 @@ export const FOUNDER = {
   photo: '/img/founder/portrait.webp',
   portraitAlt: 'S K Karthikeyan, Founder and Managing Director of Vishthaw Promoters',
   intro:
-    'From “Cellphone Karthi” to the founder of more than twenty DTCP approved layouts, S K Karthikeyan has spent over seventeen years helping families around Chengalpattu own land that is safe, transparent and worth passing on.',
+    'Founder of more than twenty DTCP approved layouts, S K Karthikeyan has spent over seventeen years helping families around Chengalpattu own land that is safe, transparent and worth passing on.',
   quote: 'Land is not just an asset, it is a legacy. My responsibility is to make that legacy strong, secure and meaningful.',
   followers: '9,000+',
-  /** His most watched video, used in the hero numbers. */
 } as const;
 
 export const FOUNDER_STATS = [
@@ -53,11 +52,6 @@ export const FOUNDER_STORY = [
 const biggest = [...COMPLETED_PROJECTS].sort((a, b) => b.units - a.units)[0];
 
 export const FOUNDER_JOURNEY = [
-  {
-    year: 'Before 2008',
-    title: 'Cellphone Karthi',
-    text: 'Long before property, people knew him as “Cellphone Karthi”. It is where his story starts, and he tells it himself in one of his most loved videos.',
-  },
   {
     year: '2008',
     title: 'Vishthaw Promoters is born',
@@ -138,11 +132,11 @@ export const FOUNDER_REELS: FounderReel[] = [
   },
   {
     code: 'DghmszTJBD2',
-    title: 'From Cellphone Karthi to real estate promoter',
+    title: 'His journey into real estate',
     hook: '“I will tell you the secret”: his journey, in his own words.',
     views: '21K',
     topic: 'His story',
-    cover: '/img/founder/instagram/reel-cellphone-to-promoter.webp',
+    cover: '/img/founder/instagram/reel-his-story.webp',
   },
 ];
 
