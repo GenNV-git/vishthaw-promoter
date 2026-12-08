@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CalendarCheck, ChevronDown, ChevronRight, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Box, CalendarCheck, ChevronDown, ChevronRight, LayoutGrid, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { cn } from '@/lib/utils/cn';
 import { TOOLS } from '@/lib/tools';
@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: '/amenities', label: 'Amenities' },
   { href: '/brochures', label: 'Brochures' },
   { href: '/about', label: 'About Us' },
+  { href: '/founder', label: 'Founder' },
   { href: '/tools', label: 'Tools' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -23,18 +24,21 @@ const LOGO = '/brand/vishthaw-logo.png';
 
 /**
  * Site header: one white bar with the logo, links and the blue
- * "Book a site visit" button. Phones get a call button and a slide-in menu.
+ * "Book a site visit" button. Smaller screens get a call button and a
+ * slide-in menu.
  */
 export function Navbar({
   logoUrl: _logoUrl,
   phone,
   email: _email,
   social: _social,
+  projects = [],
 }: {
   logoUrl?: string;
   phone?: string;
   email?: string;
   social?: { facebook?: string; instagram?: string; youtube?: string };
+  projects?: { id: string; name: string }[];
 }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -52,8 +56,11 @@ export function Navbar({
   useEffect(() => {
     const { overflow } = document.body.style;
     document.body.style.overflow = menuOpen ? 'hidden' : overflow;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    if (menuOpen) window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
 
@@ -74,7 +81,7 @@ export function Navbar({
                 <img src={LOGO} alt="Vishthaw Promoters" width={400} height={87} className="h-9 w-auto sm:h-10 lg:h-11" />
               </Link>
 
-              <nav className="hidden items-center gap-1 lg:flex">
+              <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
                 {NAV_LINKS.map((link) => {
                   const active = isActive(link.href);
                   const cls = cn(
@@ -82,30 +89,15 @@ export function Navbar({
                     active ? 'text-brand-600' : 'text-navy-900 hover:bg-sand-100 hover:text-brand-600'
                   );
                   const dot = <span className={cn('absolute bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold-500 transition-transform duration-300', active ? 'scale-100' : 'scale-0')} />;
-                  if (link.href === '/tools') {
+                  if (link.href === '/tools' || link.href === '/projects') {
                     return (
-                      <div key={link.href} className="group/tools relative">
+                      <div key={link.href} className="group/menu relative">
                         <Link href={link.href} className={cls} aria-haspopup="true">
-                          {link.label} <ChevronDown size={14} className="transition-transform duration-300 group-hover/tools:rotate-180" />
+                          {link.label} <ChevronDown size={14} className="transition-transform duration-300 group-hover/menu:rotate-180" />
                           {dot}
                         </Link>
-                        {/* calculators menu (hover / keyboard focus) */}
-                        <div className="invisible absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/tools:visible group-focus-within/tools:translate-y-0 group-focus-within/tools:opacity-100 group-hover/tools:visible group-hover/tools:translate-y-0 group-hover/tools:opacity-100">
-                          <div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-[0_30px_60px_-24px_rgba(13,40,68,0.45)]">
-                            <p className="border-b border-navy-900/10 bg-sand-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-700">Calculators & tools</p>
-                            <ul className="grid grid-cols-2 gap-1 p-2">
-                              {TOOLS.map((t) => (
-                                <li key={t.slug}>
-                                  <Link href={t.href} className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-sand-100">
-                                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-navy-900 text-gold-400 transition-colors group-hover/item:bg-gold-500 group-hover/item:text-navy-950">
-                                      <ToolIcon icon={t.icon} size={17} />
-                                    </span>
-                                    <span className="text-sm font-medium leading-snug text-navy-900">{t.title}</span>
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                        <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
+                          {link.href === '/tools' ? <ToolsMenu /> : <ProjectsMenu projects={projects} />}
                         </div>
                       </div>
                     );
@@ -136,7 +128,7 @@ export function Navbar({
                   onClick={() => setMenuOpen((v) => !v)}
                   aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                   aria-expanded={menuOpen}
-                  className="grid h-11 w-11 place-items-center rounded-lg bg-navy-900 text-white lg:hidden"
+                  className="grid h-11 w-11 place-items-center rounded-lg bg-navy-900 text-white xl:hidden"
                 >
                   {menuOpen ? <X size={20} /> : <Menu size={20} />}
                 </button>
@@ -147,9 +139,9 @@ export function Navbar({
       </header>
 
       {/* mobile menu: slides in from the right */}
-      <div className={cn('fixed inset-0 z-[160] lg:hidden', menuOpen ? 'pointer-events-auto' : 'pointer-events-none')} aria-hidden={!menuOpen}>
+      <div className={cn('fixed inset-0 z-[160] xl:hidden', menuOpen ? 'pointer-events-auto' : 'pointer-events-none')} aria-hidden={!menuOpen}>
         <div onClick={() => setMenuOpen(false)} className={cn('absolute inset-0 bg-navy-950/50 backdrop-blur-sm transition-opacity duration-500', menuOpen ? 'opacity-100' : 'opacity-0')} />
-        <div className={cn('absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white shadow-2xl transition-transform duration-500 ease-premium', menuOpen ? 'translate-x-0' : 'translate-x-full')}>
+        <div className={cn('absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white transition-transform duration-500 ease-premium', menuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full')}>
           <div className="bg-chevrons flex items-center justify-between border-b border-navy-900/10 px-5 py-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="Vishthaw Promoters" width={400} height={87} className="h-9 w-auto" />
@@ -195,5 +187,66 @@ export function Navbar({
         </div>
       </div>
     </>
+  );
+}
+
+function MenuCard({ title, width, children }: { title: string; width: string; children: React.ReactNode }) {
+  return (
+    <div className={cn('overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-[0_30px_60px_-24px_rgba(13,40,68,0.45)]', width)}>
+      <p className="border-b border-navy-900/10 bg-sand-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-700">{title}</p>
+      {children}
+    </div>
+  );
+}
+
+function ToolsMenu() {
+  return (
+    <MenuCard title="Calculators & tools" width="w-[560px]">
+      <ul className="grid grid-cols-2 gap-1 p-2">
+        {TOOLS.map((t) => (
+          <li key={t.slug}>
+            <Link href={t.href} className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-sand-100">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-navy-900 text-gold-400 transition-colors group-hover/item:bg-gold-500 group-hover/item:text-navy-950">
+                <ToolIcon icon={t.icon} size={17} />
+              </span>
+              <span className="text-sm font-medium leading-snug text-navy-900">{t.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </MenuCard>
+  );
+}
+
+function ProjectsMenu({ projects }: { projects: { id: string; name: string }[] }) {
+  const lead = projects[0];
+  return (
+    <MenuCard title="Our projects" width="w-[320px]">
+      <ul className="p-2">
+        {projects.map((p) => (
+          <li key={p.id}>
+            <Link href={`/projects/${p.id}`} className="group/item flex items-center justify-between gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-sand-100">
+              <span>
+                <span className="block font-display text-lg font-medium leading-tight text-navy-900">{p.name}</span>
+                <span className="text-xs text-charcoal-500">Now selling · Chengalpattu</span>
+              </span>
+              <ArrowUpRight size={16} className="text-brand-600 transition-transform group-hover/item:rotate-45" />
+            </Link>
+          </li>
+        ))}
+        {lead && (
+          <li>
+            <Link href={`/projects/${lead.id}/plots`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-sand-100">
+              <Box size={16} className="text-brand-600" /> Choose a plot in 3D
+            </Link>
+          </li>
+        )}
+        <li>
+          <Link href="/projects#completed" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-sand-100">
+            <LayoutGrid size={16} className="text-brand-600" /> Completed layouts
+          </Link>
+        </li>
+      </ul>
+    </MenuCard>
   );
 }

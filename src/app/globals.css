@@ -54,7 +54,7 @@
 /* Font fallbacks with zero specificity, so the next/font variables set on
    <html> in app/layout.tsx always win over them. */
 :where(:root) {
-  --font-display: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --font-display: 'EB Garamond', Garamond, Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
 
@@ -80,8 +80,9 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
   margin: 0;
 }
 
@@ -101,25 +102,27 @@ h1, h2, h3, h4 {
    growing to full size on desktop. */
 @layer components {
   .h-display, .h-section, .h-card { text-wrap: balance; }
+  /* Headings: EB Garamond, regular weight, like a printed luxury brochure.
+     Garamond runs small, so sizes are a step larger than a sans would need. */
   .h-display {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.125rem, 1.35rem + 3.6vw, 4.75rem);
-    line-height: 1.04;
-    letter-spacing: -0.022em;
+    font-weight: 500;
+    font-size: clamp(2.5rem, 1.55rem + 4vw, 5.25rem);
+    line-height: 1.03;
+    letter-spacing: -0.012em;
   }
   .h-section {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.016em;
+    font-weight: 500;
+    font-size: clamp(2.05rem, 1.5rem + 2.3vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
   }
   .h-card {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.25rem, 1.08rem + 0.7vw, 1.75rem);
-    line-height: 1.2;
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.95rem);
+    line-height: 1.18;
   }
   .t-lead {
     font-size: clamp(0.97rem, 0.9rem + 0.35vw, 1.15rem);

@@ -52,7 +52,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <JsonLd data={organizationLd(settings)} />
       <ScrollProgress />
       <RevealObserver />
-      <Navbar logoUrl={settings.logo} phone={phone} email={settings.contact?.email} social={settings.social} />
+      <Navbar logoUrl={settings.logo} phone={phone} email={settings.contact?.email} social={settings.social} projects={options} />
       <main className="min-h-screen">{children}</main>
       <Footer settings={settings} projects={options} />
       <div aria-hidden className="h-16 bg-navy-950 lg:hidden" />

@@ -11,6 +11,7 @@ const EXPLORE = [
   { href: '/amenities', label: 'Amenities' },
   { href: '/brochures', label: 'Brochures' },
   { href: '/about', label: 'About us' },
+  { href: '/founder', label: 'Our founder' },
   { href: '/contact', label: 'Contact us' },
   { href: '/enquire', label: 'Book a site visit' },
 ];

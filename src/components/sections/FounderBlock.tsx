@@ -1,7 +1,9 @@
 import Image from 'next/image';
-import { Quote } from 'lucide-react';
+import { ArrowRight, Instagram, Quote } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionIntro } from '@/components/sections/SectionIntro';
+import { Button } from '@/components/ui/Button';
+import { FOUNDER_HANDLE, FOUNDER_INSTAGRAM } from '@/lib/founder';
 import { FOUNDER_MESSAGE } from '@/lib/company';
 import { MEDIA } from '@/lib/media';
 
@@ -53,6 +55,14 @@ export function FounderBlock({ full = false }: { full?: boolean }) {
                 </li>
               ))}
             </ul>
+            <div data-reveal="up" className="mt-9 flex flex-wrap gap-3">
+              <Button href="/founder">
+                Read his story <ArrowRight size={17} />
+              </Button>
+              <Button href={FOUNDER_INSTAGRAM} external variant="outlineDark">
+                <Instagram size={17} /> @{FOUNDER_HANDLE}
+              </Button>
+            </div>
           </div>
         </div>
       </Container>

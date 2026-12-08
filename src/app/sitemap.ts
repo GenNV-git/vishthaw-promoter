@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page('/tools', 0.6, 'monthly'),
     ...TOOLS.filter((t) => t.href.startsWith('/tools/')).map((t) => page(t.href, 0.5, 'monthly')),
     page('/about', 0.7, 'monthly'),
+    page('/founder', 0.7, 'weekly'),
     page('/contact', 0.8, 'monthly'),
     page('/enquire', 0.8, 'monthly'),
     page('/privacy', 0.2, 'yearly'),

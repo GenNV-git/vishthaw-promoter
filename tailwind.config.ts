@@ -46,9 +46,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Futura', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Garamond', 'Georgia', 'serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        serif: ['var(--font-display)', 'Garamond', 'Georgia', 'serif'],
       },
       borderRadius: {
         card: '10px',
