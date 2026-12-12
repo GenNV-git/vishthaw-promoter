@@ -12,7 +12,9 @@ export interface Media {
 const m = (src: string, w: number, h: number, alt: string): Media => ({ src, w, h, alt });
 
 export const MEDIA = {
-  entrance: m('/img/green-paradise-entrance.webp', 819, 562, 'The Vishthaw Green Paradise entrance arch at Sri Ramakrishna Nagar, Chengalpattu'),
+  entrance: m('/img/green-paradise-entrance.webp', 1208, 828, 'The Vishthaw Green Paradise entrance arch at Sri Ramakrishna Nagar, Chengalpattu'),
+  /** Still of the site's own 3D layout (the plot picker), every plot numbered as in the master layout. */
+  layout3d: m('/img/green-paradise-3d.jpg', 900, 554, 'Green Paradise master layout in 3D, with every plot numbered'),
   render: m('/img/green-paradise-render.webp', 1752, 945, "Green Paradise layout, artist's impression from the brochure"),
   /** Home page hero: aerial view of a Vishthaw layout at sunset (artist's impression). */
   homeHero: m('/img/home-hero.webp', 1672, 941, "Aerial view of a Vishthaw Promoters villa plot layout at sunset, artist's impression"),
@@ -50,11 +52,15 @@ export const MEDIA = {
   handover: [1, 2, 3, 4, 5, 6].map((n) =>
     m(`/img/handover/${n}.webp`, 1120, 500, 'Vishthaw buyers receiving their plot registration documents')
   ),
+  /** Registration day outside the Integrated Registration Office complex, Chengalpattu (Dec 2026 photos, cropped 16:9). */
+  registration: [7, 8, 9].map((n) =>
+    m(`/img/handover/${n}.webp`, 1600, 900, 'Vishthaw buyers with their plot documents outside the Chengalpattu registration office')
+  ),
 } as const;
 
 /** Looks up a photo's size by its path (for images coming from data). */
 export function mediaFor(src?: string): Media | undefined {
   if (!src) return undefined;
-  const all: Media[] = [MEDIA.entrance, MEDIA.render, MEDIA.homeHero, MEDIA.map, MEDIA.masterLayout, MEDIA.masterLayoutHd, MEDIA.locationMap, MEDIA.brochureCover, MEDIA.founder, MEDIA.founderPortrait, MEDIA.award, ...MEDIA.site, ...MEDIA.moments, ...MEDIA.handover];
+  const all: Media[] = [MEDIA.entrance, MEDIA.layout3d, MEDIA.render, MEDIA.homeHero, MEDIA.map, MEDIA.masterLayout, MEDIA.masterLayoutHd, MEDIA.locationMap, MEDIA.brochureCover, MEDIA.founder, MEDIA.founderPortrait, MEDIA.award, ...MEDIA.site, ...MEDIA.moments, ...MEDIA.handover, ...MEDIA.registration];
   return all.find((m) => m.src === src);
 }

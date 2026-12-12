@@ -201,6 +201,6 @@ export const GREEN_PARADISE_LAYOUT: SiteLayout = {
     'Vishthaw Green Paradise is a DTCP approved layout of villa plots at Sri Ramakrishna Nagar, Thimmavaram, Chengalpattu, with 23, 30 and 40 ft black-top roads, street lights and a park.',
     'Open the 3D plot picker to see every plot’s size and facing and which ones are still available, then send a booking request or call us to fix a site visit.',
   ],
-  heroImage: '/img/green-paradise-render.webp',
+  heroImage: '/img/green-paradise-3d.jpg',
   shot: '/img/green-paradise-3d.jpg',
 };

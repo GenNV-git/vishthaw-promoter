@@ -39,14 +39,14 @@ export const FOUNDER = {
 export const FOUNDER_STATS = [
   { value: `${STATS[0].value}+`, label: 'Years in real estate', icon: 'years' },
   { value: '33+', label: 'Projects delivered', icon: 'layouts' },
-  { value: '2,000+', label: 'Families served', icon: 'families' },
+  { value: '2,500+', label: 'Families served', icon: 'families' },
 ] as const;
 
 /** The founder's own words, from the message on the About page. */
 export const FOUNDER_STORY = [
   'I started Vishthaw Promoters in 2008 with a clear belief: owning land should be safe, transparent and meaningful. Over more than eighteen years in residential layout development, I have seen how the right planning and honest guidance can change a family’s life.',
   'From choosing the land to securing approvals and building organised layouts, my focus has always been on doing things the right way. Every project we develop reflects that commitment to legal clarity, practical planning and long-term value.',
-  'It has been a privilege to serve more than 2,000 families across Tamil Nadu and to complete more than 33 projects. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
+  'It has been a privilege to serve more than 2,500 families across Tamil Nadu and to complete more than 33 projects. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
 ];
 
 const biggest = [...COMPLETED_PROJECTS].sort((a, b) => b.units - a.units)[0];
@@ -70,7 +70,7 @@ export const FOUNDER_JOURNEY = [
   {
     year: '2013 – 2019',
     title: 'A new layout nearly every year',
-    text: 'Balaji Nagar, Green Valley, Palm Acres, Royal Gardens, Serene Estates and more. Over 2,000 families now own land through Vishthaw.',
+    text: 'Balaji Nagar, Green Valley, Palm Acres, Royal Gardens, Serene Estates and more. Over 2,500 families now own land through Vishthaw.',
   },
   {
     year: '2025',

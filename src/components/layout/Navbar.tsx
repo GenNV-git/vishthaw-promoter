@@ -8,6 +8,7 @@ import { Container } from '@/components/ui/Container';
 import { cn } from '@/lib/utils/cn';
 import { TOOLS } from '@/lib/tools';
 import { ToolIcon } from '@/components/tools/ToolIcon';
+import { WHATSAPP_DIGITS } from '@/lib/whatsapp';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -64,7 +65,7 @@ export function Navbar({
   }, [menuOpen]);
 
   const tel = phone?.replace(/\s/g, '');
-  const wa = phone?.replace(/[^0-9]/g, '');
+  const wa = WHATSAPP_DIGITS;
   const isActive = (href: string) =>
     href === '/'
       ? pathname === '/'

@@ -67,7 +67,7 @@ export function Footer({
               <img src="/brand/vishthaw-logo-light.png" alt="Vishthaw Promoters" width={400} height={87} className="h-12 w-auto" />
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-relaxed">
-              DTCP approved residential layouts with clear titles and ready infrastructure. Trusted by 2,000+ families since 2008.
+              DTCP approved residential layouts with clear titles and ready infrastructure. Trusted by 2,500+ families since 2008.
             </p>
             {socials.length > 0 && (
               <div className="mt-6 flex gap-2.5">

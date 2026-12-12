@@ -5,7 +5,7 @@ import { IconTile } from '@/components/ui/IconTile';
 
 const ITEMS = [
   { Icon: ShieldCheck, t: 'DTCP approved layouts', d: 'Every plot sits in an approved layout with a clear title, so registration and building permission are straightforward.' },
-  { Icon: Handshake, t: 'Experience you can visit', d: '33+ projects delivered since 2008, with more than 2,000 families who now own and build on Vishthaw land.' },
+  { Icon: Handshake, t: 'Experience you can visit', d: '33+ projects delivered since 2008, with more than 2,500 families who now own and build on Vishthaw land.' },
   { Icon: Route, t: 'Planned, not random', d: 'Black-top roads, street lights, a park and security are set out before the first plot is sold.' },
   { Icon: FileCheck, t: 'With you after the sale', d: 'Free layout maintenance and lifetime customer support, long after registration day.' },
 ];

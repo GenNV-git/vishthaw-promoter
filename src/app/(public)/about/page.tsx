@@ -21,7 +21,7 @@ export const revalidate = 60;
 
 export const metadata = pageMeta(
   'About Us – Our Founder and Story',
-  'Meet Karthikeyan K, founder of Vishthaw Promoters, and see the 33+ projects delivered for 2,000+ families since 2008.',
+  'Meet Karthikeyan K, founder of Vishthaw Promoters, and see the 33+ projects delivered for 2,500+ families since 2008.',
   '/about'
 );
 

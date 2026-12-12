@@ -73,6 +73,7 @@ export default async function HomePage() {
           location={lead.location}
           intro={paragraphs(lead.description)[0]}
           plotRange={extras?.plotRange ?? '875 – 2,400 sq ft'}
+          phone={phones[0]}
         />
       )}
 

@@ -2,6 +2,7 @@
 
 import { Globe2, Mail, MessageCircle, Phone, Video, FileCheck2, Landmark, CalendarClock } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
+import { WHATSAPP_DIGITS } from '@/lib/whatsapp';
 
 const POINTS = [
   { Icon: Video, t: 'Live video site tour', d: 'Walk the layout with us on a WhatsApp video call, at a time that suits your time zone.' },
@@ -12,8 +13,9 @@ const POINTS = [
 
 /** "NRI support" panel: how we help buyers living abroad, with direct contact. */
 export function NriSupport({ open, onClose, projectName, phone, email }: { open: boolean; onClose: () => void; projectName: string; phone?: string; email?: string }) {
+  const wa = WHATSAPP_DIGITS;
   const digits = (phone ?? '').replace(/\D/g, '');
-  const wa = digits.length === 10 ? `91${digits}` : digits;
+  const call = digits.length === 10 ? `91${digits}` : digits;
   const text = encodeURIComponent(`Hi Vishthaw, I live abroad and I am interested in ${projectName}. Please share details and a time for a video tour.`);
   return (
     <Modal open={open} onClose={onClose} labelledBy="nri-title" sheet className="max-w-[560px] p-0">
@@ -47,7 +49,7 @@ export function NriSupport({ open, onClose, projectName, phone, email }: { open:
           </a>
         )}
         {digits && (
-          <a href={`tel:+${wa}`} className="flex items-center justify-center gap-2 rounded-lg bg-brand-600 py-3 text-sm font-semibold text-white hover:bg-brand-700">
+          <a href={`tel:+${call}`} className="flex items-center justify-center gap-2 rounded-lg bg-brand-600 py-3 text-sm font-semibold text-white hover:bg-brand-700">
             <Phone size={16} /> +91 call
           </a>
         )}

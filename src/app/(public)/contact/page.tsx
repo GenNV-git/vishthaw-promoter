@@ -8,12 +8,13 @@ import { Faq } from '@/components/sections/Faq';
 import { loadProjects, loadSettings, phoneLinks } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
 import { BRANCH_OFFICE, GREEN_PARADISE_DIRECTIONS_URL } from '@/lib/company';
+import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
 export const revalidate = 60;
 
 export const metadata = pageMeta(
   'Contact Us – Chennai and Maraimalai Nagar Offices',
-  'Call, WhatsApp, email or visit the Vishthaw Promoters team in Anna Nagar or Maraimalai Nagar to ask about Green Paradise plots or book a site visit.',
+  'Call, WhatsApp, email or visit the Vishthaw Promoters team in Maraimalai Nagar to ask about Green Paradise plots or book a site visit.',
   '/contact'
 );
 
@@ -26,7 +27,7 @@ export default async function ContactPage() {
 
   const cards = [
     tel && { Icon: Phone, k: 'Call us', v: phones[0], href: tel },
-    wa && { Icon: MessageCircle, k: 'WhatsApp', v: 'Message the team', href: wa, external: true },
+    wa && { Icon: MessageCircle, k: 'WhatsApp', v: WHATSAPP_NUMBER, href: wa, external: true },
     contact?.email && { Icon: Mail, k: 'Email', v: contact.email, href: `mailto:${contact.email}` },
     directions && { Icon: Navigation, k: 'Visit the site', v: 'Directions to Green Paradise', href: directions, external: true },
   ].filter(Boolean) as { Icon: typeof Phone; k: string; v: string; href: string; external?: boolean }[];

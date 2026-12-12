@@ -28,6 +28,7 @@ import {
   type DistanceResult,
 } from '@/lib/distance';
 import { cn } from '@/lib/utils/cn';
+import { WHATSAPP_DIGITS } from '@/lib/whatsapp';
 
 /**
  * DISTANCE-FINDER - "How far is it from me?" on a project's location board.
@@ -307,7 +308,7 @@ function Result({
   const long = !far && r.km > 120;
   const origin = r.method === 'typed' ? `&origin=${encodeURIComponent(typedFrom || r.place)}` : '';
   const directions = `https://www.google.com/maps/dir/?api=1${origin}&destination=${dest.lat},${dest.lng}&travelmode=driving`;
-  const wa = phone?.replace(/[^0-9]/g, '');
+  const wa = WHATSAPP_DIGITS;
   const waText = encodeURIComponent(
     `Hello Vishthaw Promoters, I'm in ${r.town === 'your location' ? 'another city' : r.town} and would like a WhatsApp video tour of ${projectName} plots.`
   );

@@ -36,9 +36,9 @@ export default async function ProjectsPage() {
         breadcrumb="Projects"
         title="Our projects"
         description="DTCP approved villa plot layouts with black-top roads, street lights and electricity in place, and 33+ projects completed since 2008."
-        image={MEDIA.render.src}
-        imageSize={{ w: MEDIA.render.w, h: MEDIA.render.h }}
-        imageAlt={MEDIA.render.alt}
+        image={MEDIA.homeHero.src}
+        imageSize={{ w: MEDIA.homeHero.w, h: MEDIA.homeHero.h }}
+        imageAlt={MEDIA.homeHero.alt}
       >
         <dl className="mt-8 flex flex-wrap gap-3">
           {[
@@ -61,6 +61,7 @@ export default async function ProjectsPage() {
           location={lead.location}
           intro={paragraphs(lead.description)[0]}
           plotRange={PROJECT_EXTRAS[lead.id]?.plotRange ?? 'Ask for plot sizes'}
+          phone={settings.contact?.phones?.[0]}
         />
       )}
 

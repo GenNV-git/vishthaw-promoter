@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Phone, MessageCircle, CalendarCheck } from 'lucide-react';
+import { WHATSAPP_DIGITS } from '@/lib/whatsapp';
 
 /**
- * Bottom action bar on phones and small tablets. The number comes from the
- * first phone in Admin -> Site Settings; without one, only the visit button shows.
+ * Bottom action bar on phones and small tablets. Call uses the first phone in
+ * Admin -> Site Settings; WhatsApp uses the WhatsApp number (src/lib/whatsapp.ts).
  */
 export function MobileActionBar({ phone }: { phone?: string }) {
   const tel = phone?.replace(/\s/g, '');
-  const wa = phone?.replace(/[^0-9]/g, '');
+  const wa = WHATSAPP_DIGITS;
   const pathname = usePathname();
   // A project page has its own bar (enquire, visit, brochure, NRI support).
   if (pathname && /^\/projects\/[^/]+\/?$/.test(pathname)) return null;

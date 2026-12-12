@@ -80,7 +80,7 @@ export function HeroPremium({
               ))}
             </div>
             <div className="leading-tight">
-              <p className="font-display text-xl font-semibold">2,000+ families</p>
+              <p className="font-display text-xl font-semibold">2,500+ families</p>
               <p className="flex items-center gap-1 text-sm text-white/70">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} size={14} className="fill-gold-500 text-gold-500" />

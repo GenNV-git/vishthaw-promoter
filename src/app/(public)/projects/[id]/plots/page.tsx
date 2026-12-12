@@ -12,6 +12,7 @@ import { loadProject, loadProjects, loadSettings } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbLd } from '@/lib/seo/structured-data';
+import { mediaFor } from '@/lib/media';
 
 export const revalidate = 60;
 
@@ -43,6 +44,8 @@ export default async function PlotsPage({ params }: { params: Promise<{ id: stri
   if (!project || !layout) notFound();
 
   const settings = await loadSettings();
+  const hero = mediaFor(layout.heroImage || project.coverImage);
+  const heroSize = hero ? { w: hero.w, h: hero.h } : undefined;
   const available = layout.plots.filter((p) => statusOf(project.plotStatus, p.no, layout) === 'available').length;
   const sizes = layout.plots.map((p) => sqft(p.areaSqm));
   const facts = [
@@ -67,6 +70,8 @@ export default async function PlotsPage({ params }: { params: Promise<{ id: stri
         title="Choose your plot"
         description={`Walk around ${project.name} in 3D, compare plot sizes and facing, and send a booking request in a minute.`}
         image={layout.heroImage || project.coverImage}
+        imageSize={heroSize}
+        imageAlt={`${project.name} master layout in 3D`}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <span className="rounded-md bg-gold-500 px-4 py-2 text-xs font-semibold text-navy-950">

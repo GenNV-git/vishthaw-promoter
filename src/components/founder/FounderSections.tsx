@@ -190,7 +190,7 @@ export function FounderJourney() {
                 From one layout <span className="font-serif italic text-gold-600">to 33+ projects</span>
               </>
             }
-            text="Eighteen years, 33+ projects and over two thousand families, built one honest conversation at a time."
+            text="Eighteen years, 33+ projects and over 2,500 families, built one honest conversation at a time."
           />
           <figure data-reveal="up" className="relative mt-8 max-w-[340px] sm:max-w-[400px] lg:mt-10">
             <div aria-hidden className="absolute -bottom-4 -right-4 left-8 top-8 rounded-[24px] bg-gradient-to-br from-navy-900 to-navy-950" />

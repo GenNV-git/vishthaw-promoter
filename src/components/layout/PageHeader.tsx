@@ -12,9 +12,9 @@ export function PageHeader({
   title,
   description,
   breadcrumb,
-  image = '/img/green-paradise-render.webp',
-  imageSize = { w: 1752, h: 945 },
-  imageAlt = '',
+  image = '/img/home-hero.webp',
+  imageSize = { w: 1672, h: 941 },
+  imageAlt = "Aerial view of a Vishthaw Promoters villa plot layout at sunset, artist's impression",
   visual,
   children,
 }: {

@@ -554,7 +554,7 @@ function columnTextures(field = false) {
       g.fillRect(14, 330, 100, 34);
       g.fillStyle = '#fff';
       g.font = '700 15px system-ui, sans-serif';
-      g.fillText('77088 56606', 64, 352);
+      g.fillText('93616 34916', 64, 352);
       g.fillStyle = '#f4f6fa';
       g.fillRect(0, 500, 128, 12);
       return;

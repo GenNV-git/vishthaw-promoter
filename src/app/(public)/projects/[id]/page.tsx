@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         breadcrumb={project.name}
         title={project.name}
         description={project.location}
-        image={project.coverImage || MEDIA.render.src}
+        image={project.coverImage || MEDIA.entrance.src}
         imageSize={cover ? { w: cover.w, h: cover.h } : { w: 1600, h: 1000 }}
         imageAlt={isRender(project.coverImage) ? `${project.name}, artist's impression` : project.name}
       >

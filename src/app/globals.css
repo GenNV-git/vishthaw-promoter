@@ -193,6 +193,14 @@ h1, h2, h3, h4 {
 .marquee-track { animation: vs-marquee 38s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
+/* ---------- Families slideshow ----------
+   The gold bar under the photos times each slide; the photo in front zooms slowly. */
+@keyframes vs-slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.slide-progress { transform-origin: left; animation: vs-slide-progress var(--slide-ms, 4500ms) linear both; }
+@keyframes vs-slide-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+.slide-zoom { animation: vs-slide-zoom 9s cubic-bezier(.25,.1,.25,1) both; }
+.slide-progress.is-paused, .slide-zoom.is-paused { animation-play-state: paused; }
+
 /* ---------- Layout-plan graphic ----------
    Roads and plot outlines draw themselves when the graphic scrolls in,
    then plots fill one after another. */

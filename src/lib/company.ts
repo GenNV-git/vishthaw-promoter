@@ -10,15 +10,11 @@
 export const FOUNDED_YEAR = 2008;
 
 /** Headline numbers (used on Home, About and the hero). */
-/*
- * The old website said 2,000+ families and 200+ acres; the Dec 2025
- * brochure says 2,500+ customers and 120+ acres. The lower figure of each
- * is used until the right numbers are confirmed.
- */
+/* Confirmed by Vishthaw (Dec 2026): 18+ years, 33+ projects, 2,500+ families, largest project 43 acres. */
 export const STATS = [
   { value: 18, suffix: '+', label: 'Years of experience' },
   { value: 33, suffix: '+', label: 'Projects delivered' },
-  { value: 2000, suffix: '+', label: 'Families served' },
+  { value: 2500, suffix: '+', label: 'Families served' },
   { value: 43, suffix: ' acres', label: 'Our largest project' },
 ] as const;
 
@@ -40,7 +36,7 @@ export interface Leader {
 export const FOUNDER_MESSAGE = [
   'I started Vishthaw Promoter in 2008 with a clear belief: owning land should be safe, transparent and meaningful. Over more than 18 years in residential layout development, I have seen how the right planning and honest guidance can change a family’s life.',
   'From choosing the land to securing approvals and building organised layouts, my focus has always been on doing things the right way. Every project we develop reflects that commitment to legal clarity, practical planning and long-term value.',
-  'It has been a privilege to serve more than 2,000 families across Tamil Nadu and to complete more than 33 projects. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
+  'It has been a privilege to serve more than 2,500 families across Tamil Nadu and to complete more than 33 projects. At Vishthaw we do not just develop land. We build trust, relationships and futures.',
 ];
 
 export const LEADERS: Leader[] = [

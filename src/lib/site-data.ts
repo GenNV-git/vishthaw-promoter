@@ -3,6 +3,7 @@ import { FACEBOOK_URL } from '@/lib/site-config';
 import { getProjects, getProject, getAmenities, getSiteSettings } from './firebase/content';
 import { isFirebaseConfigured } from './firebase/client';
 import type { Amenity, Brochure, Project, ProjectStatus, SiteSettings } from './firebase/types';
+import { whatsappUrl } from '@/lib/whatsapp';
 
 /* ============================================================
    STARTING CONTENT
@@ -16,7 +17,7 @@ import type { Amenity, Brochure, Project, ProjectStatus, SiteSettings } from './
 export const DEMO_SETTINGS: SiteSettings = {
   heroHeadline: 'Building Trust. Creating Future.',
   heroSubheadline:
-    'DTCP approved villa plots near GST Road, Chengalpattu, from a developer that has delivered 33+ projects and served 2,000+ families since 2008.',
+    'DTCP approved villa plots near GST Road, Chengalpattu, from a developer that has delivered 33+ projects and served 2,500+ families since 2008.',
   aboutTitle: 'About Vishthaw Promoters',
   aboutText: [
     'Vishthaw Promoters is a Chennai-based real estate developer creating legally compliant, well-planned residential layouts that stand the test of time. We turn raw land into organised communities with proper roads, clear documents and strong future value.',
@@ -24,7 +25,8 @@ export const DEMO_SETTINGS: SiteSettings = {
   ].join('\n\n'),
   contact: {
     // Both numbers are printed on the Green Paradise arch and brochure.
-    phones: ['+91 77088 56606', '+91 74484 46400'],
+    // The first number is the one every Call button dials (same as WhatsApp).
+    phones: ['+91 93616 34916', '+91 74484 46400'],
     email: 'vishthawbuildersandpromoter@gmail.com',
     // Office hours are left out on purpose: add the real ones in
     // Admin -> Site Settings and they appear on Home, Contact and Enquire.
@@ -44,11 +46,11 @@ export const DEMO_PROJECTS: Project[] = [
     location: 'Sri Ramakrishna Nagar, Thimmavaram, Chengalpattu',
     category: 'Villa plots',
     status: 'ongoing',
-    // Artist's impression from the brochure; the real entrance photo leads the gallery.
-    coverImage: '/img/green-paradise-render.webp',
+    // The real entrance-arch photo; the gallery follows with the 3D layout and site photos.
+    coverImage: '/img/green-paradise-entrance.webp',
     galleryImages: [
       '/img/green-paradise-entrance.webp',
-      '/img/green-paradise-render.webp',
+      '/img/green-paradise-3d.jpg',
       '/img/green-paradise/site-1.webp',
       '/img/green-paradise/site-2.webp',
       '/img/green-paradise/site-3.webp',
@@ -86,12 +88,12 @@ export const DEMO_BROCHURES: Brochure[] = [
     projectId: 'green-paradise',
     projectName: 'Vishthaw Green Paradise',
     title: 'Green Paradise brochure',
-    description: 'Master layout with every plot size, location advantages and the route map.',
+    description: 'Master layout, plot areas, amenities, location advantages and the route map.',
     pdfUrl: '/brochures/green-paradise-brochure.pdf',
     coverImage: '/brochures/green-paradise-cover.webp',
     coverFromPdf: true,
     category: 'Villa plots',
-    fileSize: '4.2 MB',
+    fileSize: '1.9 MB',
     published: true,
     order: 0,
   },
@@ -172,7 +174,8 @@ export async function loadAmenities(): Promise<Amenity[]> {
 export function phoneLinks(phone?: string) {
   return {
     tel: phone ? `tel:${phone.replace(/\s/g, '')}` : undefined,
-    wa: phone ? `https://wa.me/${phone.replace(/[^0-9]/g, '')}` : undefined,
+    // WhatsApp always goes to the WhatsApp number (src/lib/whatsapp.ts), whichever phone is shown.
+    wa: whatsappUrl(),
   };
 }
 

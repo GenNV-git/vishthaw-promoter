@@ -1,6 +1,7 @@
 import { ArrowRight, FileText, MessageCircle, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
+import { WHATSAPP_DIGITS } from '@/lib/whatsapp';
 
 /** Closing call to action on a blue chevron panel, with every phone number from Site Settings. */
 export function CtaBand({
@@ -12,7 +13,7 @@ export function CtaBand({
   title?: string;
   text?: string;
 }) {
-  const wa = phones[0]?.replace(/[^0-9]/g, '');
+  const wa = WHATSAPP_DIGITS;
   return (
     <section className="relative bg-white py-16 md:py-24">
       <Container>
