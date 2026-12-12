@@ -77,7 +77,6 @@ export function FamiliesSlideshow({ slides }: { slides: Slide[] }) {
     }
   };
 
-  const pad = (v: number) => String(v).padStart(2, '0');
   const width = 'w-[86%] sm:w-[78%] lg:w-[68%] max-w-[940px]';
 
   return (
@@ -166,10 +165,6 @@ export function FamiliesSlideshow({ slides }: { slides: Slide[] }) {
 
       {/* ----------------------------- controls ----------------------------- */}
       <div className={`mx-auto mt-6 flex items-center gap-3 sm:mt-8 sm:gap-5 ${width}`}>
-        <p className="shrink-0 font-display text-lg tabular-nums text-navy-900 sm:text-xl" aria-live="polite">
-          {pad(index + 1)}
-          <span className="text-navy-900/30"> / {pad(n)}</span>
-        </p>
 
         <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5">
           {slides.map((s, k) => (

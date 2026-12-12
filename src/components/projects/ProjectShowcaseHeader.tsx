@@ -1,0 +1,89 @@
+import Link from 'next/link';
+import { ChevronRight, MapPin } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { AutoSwiper, type SwipeSlide } from '@/components/ui/AutoSwiper';
+import { GreenParadiseLogo } from '@/components/brand/GreenParadiseLogo';
+
+/**
+ * PROJECT SHOWCASE HEADER - the top of a flagship project's own page:
+ * the project banners (3 s each, hover to hold), then a navy band with the
+ * animated logo (transparent, light colours), the name, location,
+ * status chips and the main actions.
+ */
+export function ProjectShowcaseHeader({
+  name,
+  location,
+  banners,
+  chips,
+  children,
+}: {
+  name: string;
+  location?: string;
+  banners: SwipeSlide[];
+  chips: string[];
+  children?: React.ReactNode;
+}) {
+  return (
+    <>
+      <section aria-label={`${name} highlights`} className="bg-navy-950 pt-[72px] lg:pt-[78px]">
+        <div className="mx-auto max-w-[1560px] lg:px-8 lg:pt-6">
+          <AutoSwiper
+            slides={banners}
+            stayMs={3000}
+            swipeMs={700}
+            sizes="(min-width: 1560px) 1496px, (min-width: 1024px) calc(100vw - 64px), 100vw"
+            frameClassName="lg:rounded-[22px] lg:ring-1 lg:ring-white/10 lg:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
+            priority
+            label={`${name} banners`}
+            variant="banner"
+          />
+        </div>
+      </section>
+
+      <section className="relative isolate overflow-hidden bg-navy-950 pb-20 pt-10 text-white md:pb-24 md:pt-14">
+        <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_70%_80%_at_80%_0%,#000_10%,transparent_70%)]" />
+        <div aria-hidden className="absolute -left-40 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-emerald-500/10 blur-3xl" />
+        <div aria-hidden className="absolute -right-32 top-10 -z-10 h-[26rem] w-[26rem] rounded-full bg-gold-500/[0.12] blur-3xl" />
+        <Container>
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-white/55">
+            <Link href="/" className="transition-colors hover:text-white">Home</Link>
+            <ChevronRight size={14} aria-hidden />
+            <Link href="/projects" className="transition-colors hover:text-white">Projects</Link>
+            <ChevronRight size={14} aria-hidden />
+            <span className="font-medium text-gold-300">{name}</span>
+          </nav>
+
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,470px)_1fr] lg:gap-16">
+            <div className="mx-auto w-full max-w-[420px] lg:mx-0 lg:max-w-none">
+              <GreenParadiseLogo id="gpl-page" tone="light" animated title={name} />
+            </div>
+            <div className="min-w-0">
+              <h1 className="font-display text-[clamp(34px,4.6vw,56px)] font-semibold leading-[1.05] tracking-[-0.01em]">{name}</h1>
+              {location && (
+                <p className="mt-4 flex items-start gap-2 text-white/75">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-gold-400" /> {location}
+                </p>
+              )}
+              <div className="mt-6 flex flex-wrap gap-2">
+                {chips.map((c, i) => (
+                  <span
+                    key={c}
+                    className={
+                      i === 0
+                        ? 'inline-flex items-center gap-2 rounded-full bg-gold-500 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-950'
+                        : 'glass-dark rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/85'
+                    }
+                  >
+                    {i === 0 && <span className="h-1.5 w-1.5 rounded-full bg-navy-950" />}
+                    {c}
+                  </span>
+                ))}
+              </div>
+              {children}
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}

@@ -6,7 +6,7 @@ const nextConfig = {
     // by src/lib/image-loader.ts, rather than resized by the server per request.
     loader: 'custom',
     loaderFile: './src/lib/image-loader.ts',
-    deviceSizes: [640, 750, 828, 1080, 1600],
+    deviceSizes: [640, 750, 828, 1080, 1600, 2400],
     imageSizes: [256, 384, 512],
     // Firebase Cloud Storage serves all project/brochure imagery.
     remotePatterns: [

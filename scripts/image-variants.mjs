@@ -15,6 +15,8 @@ const ROOT = path.resolve('public');
 const SOURCES = ['img', 'brochures', 'brand'];
 const OUT = path.join(ROOT, 'v');
 const WIDTHS = [256, 384, 512, 640, 750, 828, 1080, 1600];
+/* Banners carry text, so their copies are saved a little sharper. */
+const qualityFor = (rel) => (rel.startsWith('img/banners/') ? 90 : 80);
 const MANIFEST = path.resolve('src/lib/image-variants.json');
 const EXT = /\.(webp|jpe?g|png)$/i;
 
@@ -38,7 +40,7 @@ for (const file of SOURCES.flatMap((s) => walk(path.join(ROOT, s))).sort()) {
     const out = path.join(OUT, rel.replace(EXT, '')) + `-${w}.webp`;
     if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= srcTime) continue;
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    await sharp(file).resize({ width: w }).webp({ quality: 80 }).toFile(out);
+    await sharp(file).resize({ width: w }).webp({ quality: qualityFor(rel) }).toFile(out);
     made++;
   }
   manifest[`/${rel}`] = widths;

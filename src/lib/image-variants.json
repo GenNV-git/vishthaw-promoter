@@ -39,6 +39,36 @@
   750,
   828
  ],
+ "/img/banners/gp-amenities.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080,
+  1600
+ ],
+ "/img/banners/gp-premium-plots.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080,
+  1600
+ ],
+ "/img/banners/gp-upcoming-development.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080,
+  1600
+ ],
  "/img/founder-karthikeyan.webp": [
   256,
   384,
@@ -268,6 +298,46 @@
  "/img/green-paradise/site-7.webp": [
   256,
   384
+ ],
+ "/img/green-paradise/slides/entrance.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/green-paradise/slides/plot-marker.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/green-paradise/slides/plots.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/green-paradise/slides/road-car.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
+ ],
+ "/img/green-paradise/slides/road-flags.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828
  ],
  "/img/handover/1.webp": [
   256,

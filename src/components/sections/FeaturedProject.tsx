@@ -1,17 +1,24 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Box, FileText, MapPin, Phone, Route, Ruler, ShieldCheck, Trees } from 'lucide-react';
+import { ArrowRight, FileText, MapPin, Phone, Route, Ruler, ShieldCheck, Trees } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { MEDIA, mediaFor } from '@/lib/media';
-import { layoutForProject } from '@/lib/layouts';
+import { AutoSwiper, type SwipeSlide } from '@/components/ui/AutoSwiper';
+import { GreenParadiseLogo } from '@/components/brand/GreenParadiseLogo';
+
+/** Real Green Paradise photos, each saved as an exact 4:3 frame (960 x 720). */
+const PHOTOS: SwipeSlide[] = [
+  { src: '/img/green-paradise/slides/entrance.webp', w: 960, h: 720, alt: 'The Vishthaw Green Paradise entrance arch at Sri Ramakrishna Nagar, Chengalpattu', caption: 'Entrance arch, Sri Ramakrishna Nagar' },
+  { src: '/img/green-paradise/slides/road-car.webp', w: 960, h: 720, alt: 'A car on the black-top road inside Green Paradise', caption: 'Black-top roads inside the layout' },
+  { src: '/img/green-paradise/slides/plots.webp', w: 960, h: 720, alt: 'Roads and marked plot boundaries at Green Paradise', caption: 'Plots marked out and ready' },
+  { src: '/img/green-paradise/slides/road-flags.webp', w: 960, h: 720, alt: 'Freshly laid black-top road lined with plot flags at Green Paradise', caption: 'Freshly laid roads' },
+  { src: '/img/green-paradise/slides/plot-marker.webp', w: 960, h: 720, alt: 'Numbered plot marker stone beside the road at Green Paradise', caption: 'Every plot numbered on site' },
+];
 
 /**
- * FEATURED-PROJECT - the layout open for booking, as a corporate showcase on
- * deep navy: the real entrance-arch photo leads, a floating card opens the 3D
- * layout, three site photos sit underneath, and the key facts are set out in a
- * ruled two-column list beside the two main actions.
+ * FEATURED-PROJECT - the layout open for booking, on deep navy: the Green
+ * Paradise logo (transparent, light colours), real site photos swiping by on their
+ * own (one second each, hover to hold), and the key facts in a ruled
+ * two-column list beside the two main actions.
  */
 export function FeaturedProject({
   id,
@@ -29,14 +36,6 @@ export function FeaturedProject({
   /** Main call number from site settings. */
   phone?: string;
 }) {
-  const photo = MEDIA.entrance;
-  const layout = layoutForProject({ id, name });
-  const shot = layout ? mediaFor(layout.shot) ?? MEDIA.layout3d : undefined;
-  const thumbs = [
-    { m: MEDIA.site[3], label: 'Black-top roads' },
-    { m: MEDIA.site[2], label: 'Plots marked out' },
-    { m: MEDIA.site[5], label: 'Ready to build' },
-  ];
   const specs = [
     { Icon: Ruler, k: 'Plot sizes', v: plotRange },
     { Icon: Route, k: 'Roads', v: '23, 30 & 40 ft black\u2011top' },
@@ -51,94 +50,43 @@ export function FeaturedProject({
       <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-50 [mask-image:radial-gradient(ellipse_80%_70%_at_85%_10%,#000_10%,transparent_70%)]" />
       <div aria-hidden className="absolute -right-40 -top-48 -z-10 h-[30rem] w-[30rem] rounded-full bg-gold-500/[0.14] blur-3xl" />
       <div aria-hidden className="absolute -bottom-56 -left-48 -z-10 h-[32rem] w-[32rem] rounded-full bg-brand-500/20 blur-3xl" />
+      <div aria-hidden className="absolute left-[8%] top-[18%] -z-10 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent" />
 
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
           {/* ------------------------------ visuals ------------------------------ */}
-          <div className="min-w-0">
-            <div className={shot ? 'relative pb-16 sm:pb-20' : 'relative'}>
-              <div aria-hidden className="bg-dots-gold absolute -left-5 -top-5 hidden h-24 w-24 rounded-lg opacity-70 sm:block" />
-              <figure
-                data-reveal="scale"
-                className="group relative overflow-hidden rounded-[26px] bg-navy-900 shadow-[0_40px_80px_-32px_rgba(0,0,0,0.85)] ring-1 ring-white/15"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.w}
-                  height={photo.h}
-                  sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw"
-                  className="h-auto w-full transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
-                />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/5 to-transparent" />
-                <figcaption className={`absolute bottom-4 left-4 sm:bottom-6 sm:left-6 ${shot ? 'max-w-[50%]' : ''}`}>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-3 py-1 text-[11px] font-semibold text-navy-950 shadow-lg sm:px-3.5 sm:py-1.5 sm:text-xs">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-navy-950/50 motion-reduce:hidden" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-navy-950" />
-                    </span>
-                    Open for booking
-                  </span>
-                  <span className="mt-3 block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-300 sm:text-[11px]">Site entrance</span>
-                  <span className="mt-1 block text-[12.5px] leading-snug text-white/90 sm:text-sm">
-                    Sri Ramakrishna Nagar<span className="hidden sm:inline">, Thimmavaram</span>
-                  </span>
-                </figcaption>
-              </figure>
-
-              {shot && (
-                <Link
-                  href={`/projects/${id}/plots`}
-                  data-reveal="up"
-                  style={{ ['--d' as string]: '220ms' }}
-                  className="group/card absolute bottom-0 right-3 w-[44%] max-w-[250px] rounded-2xl bg-navy-900/95 p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-gold-400/40 backdrop-blur transition-transform duration-300 hover:-translate-y-1 sm:right-6 lg:-right-8"
-                >
-                  <span className="relative block overflow-hidden rounded-xl">
-                    <Image
-                      src={shot.src}
-                      alt="Green Paradise master layout in 3D, with every plot numbered"
-                      width={shot.w}
-                      height={shot.h}
-                      sizes="250px"
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover/card:scale-105"
-                    />
-                    <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-navy-950/75 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-300 backdrop-blur">
-                      <Box size={11} /> 3D
-                    </span>
-                  </span>
-                  <span className="flex items-center justify-between gap-2 px-2 pb-1 pt-2 text-[12px] font-semibold sm:text-[13px]">
-                    <span className="sm:hidden">View layout</span>
-                    <span className="hidden sm:inline">Explore the layout</span>
-                    <ArrowUpRight size={15} className="shrink-0 text-gold-400 transition-transform group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5" />
-                  </span>
-                </Link>
-              )}
+          <div className="relative min-w-0">
+            <div aria-hidden className="bg-dots-gold absolute -left-5 top-10 hidden h-24 w-24 rounded-lg opacity-70 sm:block" />
+            {/* the logo, transparent, above the photos */}
+            <div data-reveal="up" className="relative mx-auto mb-7 w-[84%] max-w-[400px] sm:mb-9">
+              <GreenParadiseLogo id="gpl-featured" tone="light" animated title={name} />
             </div>
-
-            <ul className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
-              {thumbs.map(({ m, label }, i) => (
-                <li key={m.src} data-reveal="up" style={{ ['--d' as string]: `${120 + i * 80}ms` }}>
-                  <Link href={`/projects/${id}`} className="group/t relative block overflow-hidden rounded-xl ring-1 ring-white/15">
-                    <Image
-                      src={m.src}
-                      alt={m.alt}
-                      width={m.w}
-                      height={m.h}
-                      sizes="(min-width: 1024px) 200px, 33vw"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover/t:scale-105"
-                    />
-                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent" />
-                    <span className="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-medium text-white sm:bottom-2 sm:left-2.5 sm:text-xs">{label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div data-reveal="up" style={{ ['--d' as string]: '120ms' }}>
+              <AutoSwiper
+                variant="card"
+                slides={PHOTOS}
+                stayMs={1000}
+                swipeMs={600}
+                aspect={4 / 3}
+                sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw"
+                label={`${name} site photos`}
+              />
+            </div>
           </div>
 
           {/* ------------------------------ details ------------------------------ */}
           <div className="min-w-0">
-            <Eyebrow onDark>Ongoing project</Eyebrow>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <Eyebrow onDark>Ongoing project</Eyebrow>
+              <span className="glass-dark inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold text-gold-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400/60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-400" />
+                </span>
+                Open for booking
+              </span>
+            </div>
             <h2 data-reveal="up" className="h-section mt-4 text-white">
               {name}
             </h2>

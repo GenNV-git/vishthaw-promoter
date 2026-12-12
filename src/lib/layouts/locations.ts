@@ -108,7 +108,7 @@ const GREEN_PARADISE: ProjectLocation = {
       alt: 'Illustrated location map of Green Paradise: GST Road, the Chennai–Trichy highway, Chengalpattu town, railway stations, Paranur toll gate and Mahindra World City (not to scale)',
     },
   ],
-  logo: { src: '/img/green-paradise/green-paradise-logo.png', w: 1245, h: 512 },
+  logo: { src: '/img/green-paradise/logo.svg', w: 728, h: 160 },
   qrImage: '/img/green-paradise/maps-qr.png',
   highlights: ['Brindhavan Public School', 'JSP Hospital, Chengalpattu', 'Mahindra World City'],
   footnote:

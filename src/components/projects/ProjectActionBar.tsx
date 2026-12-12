@@ -104,7 +104,7 @@ export function ProjectActionBar({
             <div className="relative mx-6 flex h-full w-[210px] items-end justify-center">
               <span className="absolute -top-7 left-1/2 flex h-[92px] w-[230px] -translate-x-1/2 items-center justify-center rounded-t-[22px] border border-b-0 border-navy-900/10 bg-white px-5 shadow-[0_-14px_30px_-22px_rgba(13,40,68,0.6)]">
                 {logo ? (
-                  <Image src={logo.src} alt={projectName} width={logo.w} height={logo.h} sizes="180px" className="h-auto w-[180px]" />
+                  <Image src={logo.src} alt={projectName} width={logo.w} height={logo.h} sizes="190px" unoptimized={logo.src.endsWith('.svg')} className="h-auto w-[190px]" />
                 ) : (
                   <span className="font-serif text-xl font-semibold text-navy-900">{projectName}</span>
                 )}
@@ -144,8 +144,8 @@ export function ProjectActionBar({
           <MobileItem onClick={enquire} label="Enquire" Icon={MessageSquareText} />
           <MobileItem onClick={visit} label="Site visit" Icon={CalendarCheck} />
           <div className="relative flex items-end justify-center">
-            <span className="absolute -top-5 flex h-[66px] w-[86px] items-center justify-center rounded-t-2xl border border-b-0 border-navy-900/10 bg-white px-2 shadow-[0_-10px_20px_-14px_rgba(13,40,68,0.6)]">
-              {logo ? <Image src={logo.src} alt={projectName} width={logo.w} height={logo.h} sizes="78px" className="h-auto w-[78px]" /> : null}
+            <span className="absolute -top-5 flex h-[66px] w-[108px] items-center justify-center rounded-t-2xl border border-b-0 border-navy-900/10 bg-white px-2 shadow-[0_-10px_20px_-14px_rgba(13,40,68,0.6)]">
+              {logo ? <Image src={logo.src} alt={projectName} width={logo.w} height={logo.h} sizes="98px" unoptimized={logo.src.endsWith('.svg')} className="h-auto w-[98px]" /> : null}
             </span>
           </div>
           <MobileItem onClick={download} label="Brochure" Icon={Download} />

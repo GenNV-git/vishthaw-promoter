@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, CalendarCheck, Compass, MapPin, MessageCircle, Phone, Route, Ruler } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
+import { ProjectShowcaseHeader } from '@/components/projects/ProjectShowcaseHeader';
+import { bannersForProject } from '@/lib/banners';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import { SectionIntro } from '@/components/sections/SectionIntro';
@@ -104,6 +106,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     { Icon: BadgeCheck, k: 'Approval', v: 'DTCP approved' },
   ].filter(Boolean) as { Icon: typeof MapPin; k: string; v: string }[];
   const cover = mediaFor(project.coverImage);
+  const banners = bannersForProject(project, plotLayout?.projectId);
 
   return (
     <>
@@ -117,36 +120,60 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           ]),
         ]}
       />
-      <PageHeader
-        breadcrumb={project.name}
-        title={project.name}
-        description={project.location}
-        image={project.coverImage || MEDIA.entrance.src}
-        imageSize={cover ? { w: cover.w, h: cover.h } : { w: 1600, h: 1000 }}
-        imageAlt={isRender(project.coverImage) ? `${project.name}, artist's impression` : project.name}
-      >
-        <div className="mt-6 flex flex-wrap gap-2">
-          <span className="inline-flex items-center gap-2 rounded-md bg-gold-500 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-950">
-            <span className="h-1.5 w-1.5 rounded-full bg-navy-950" /> {status}
-          </span>
-          {project.category && <span className="rounded-md bg-navy-900/[0.06] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-900">{project.category}</span>}
-          <span className="rounded-md bg-navy-900/[0.06] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-900">DTCP approved</span>
-        </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button href="#enquire">
-            <CalendarCheck size={17} /> Book a site visit
-          </Button>
-          {plotLayout ? (
-            <Button href={`/projects/${project.id}/plots`} variant="outlineDark">
-              Choose a plot in 3D <ArrowRight size={17} />
+      {banners ? (
+        <ProjectShowcaseHeader
+          name={project.name}
+          location={project.location}
+          banners={banners}
+          chips={[status, ...(project.category ? [project.category] : []), 'DTCP approved']}
+        >
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="#enquire">
+              <CalendarCheck size={17} /> Book a site visit
             </Button>
-          ) : (
-            <Button href="#brochure" variant="outlineDark">
-              Get the brochure <ArrowRight size={17} />
+            {plotLayout ? (
+              <Button href={`/projects/${project.id}/plots`} variant="outlineLight">
+                Choose a plot in 3D <ArrowRight size={17} />
+              </Button>
+            ) : (
+              <Button href="#brochure" variant="outlineLight">
+                Get the brochure <ArrowRight size={17} />
+              </Button>
+            )}
+          </div>
+        </ProjectShowcaseHeader>
+      ) : (
+        <PageHeader
+          breadcrumb={project.name}
+          title={project.name}
+          description={project.location}
+          image={project.coverImage || MEDIA.entrance.src}
+          imageSize={cover ? { w: cover.w, h: cover.h } : { w: 1600, h: 1000 }}
+          imageAlt={isRender(project.coverImage) ? `${project.name}, artist's impression` : project.name}
+        >
+          <div className="mt-6 flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-2 rounded-md bg-gold-500 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-950">
+              <span className="h-1.5 w-1.5 rounded-full bg-navy-950" /> {status}
+            </span>
+            {project.category && <span className="rounded-md bg-navy-900/[0.06] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-900">{project.category}</span>}
+            <span className="rounded-md bg-navy-900/[0.06] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-900">DTCP approved</span>
+          </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="#enquire">
+              <CalendarCheck size={17} /> Book a site visit
             </Button>
-          )}
-        </div>
-      </PageHeader>
+            {plotLayout ? (
+              <Button href={`/projects/${project.id}/plots`} variant="outlineDark">
+                Choose a plot in 3D <ArrowRight size={17} />
+              </Button>
+            ) : (
+              <Button href="#brochure" variant="outlineDark">
+                Get the brochure <ArrowRight size={17} />
+              </Button>
+            )}
+          </div>
+        </PageHeader>
+      )}
 
       {/* facts */}
       <div className="relative z-10 -mt-6">

@@ -36,7 +36,7 @@ export const MEDIA = {
   /** Brochure pages, rendered sharp from the PDF (Dec 2025 brochure). */
   locationMap: m('/img/green-paradise/location-map.webp', 1771, 1830, 'Illustrated location map of Green Paradise with GST Road, Chengalpattu town, railway stations and Mahindra World City (not to scale)'),
   masterLayoutHd: m('/img/green-paradise/master-layout-hd.webp', 1774, 2354, 'Green Paradise master layout: plot numbers, plot sizes in sq ft, 23, 30 and 40 ft roads and the park'),
-  projectLogo: m('/img/green-paradise/green-paradise-logo.png', 1245, 512, 'Vishthaw Green Paradise'),
+  projectLogo: m('/img/green-paradise/logo.svg', 728, 160, 'Vishthaw Green Paradise'),
   mapsQr: m('/img/green-paradise/maps-qr.png', 396, 396, 'QR code that opens Green Paradise in Google Maps'),
   founderPortrait: m('/img/founder/portrait.webp', 853, 1280, 'Karthikeyan K, Founder and Managing Director of Vishthaw Promoters'),
   /** In the order the founder asked for: SIREF first, then the Taekwondo honour, then the CNI awards. */

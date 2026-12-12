@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { HeroPremium } from '@/components/home/HeroPremium';
+import { HomeBanner } from '@/components/home/HomeBanner';
 import { ToolsGrid } from '@/components/tools/ToolsGrid';
 import { StatsBar } from '@/components/sections/StatsBar';
 import { AboutSplit } from '@/components/sections/AboutSplit';
@@ -54,6 +55,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <HomeBanner projectHref={lead ? `/projects/${lead.id}` : '/projects'} />
       <HeroPremium
         lineOne={lineOne}
         lineTwo={lineTwo}
