@@ -32,7 +32,7 @@ export function VideoCard({
       className={cn(
         'group relative block w-full overflow-hidden rounded-xl bg-sand-100 ring-1 ring-navy-900/10 transition-shadow duration-300 hover:shadow-[0_18px_36px_-24px_rgba(13,40,68,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
         wide ? 'aspect-video' : 'aspect-[9/16]',
-        className
+        className,
       )}
     >
       <Image
@@ -49,7 +49,7 @@ export function VideoCard({
         aria-hidden
         className={cn(
           'absolute left-1/2 top-1/2 grid aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-brand-600 shadow-[0_10px_24px_-8px_rgba(13,40,68,0.55)] transition-transform duration-300 motion-safe:group-hover:scale-105',
-          wide ? 'w-14 sm:w-16' : 'w-[30%] min-w-11 max-w-16'
+          wide ? 'w-14 sm:w-16' : 'w-[30%] min-w-11 max-w-16',
         )}
       >
         <svg viewBox="0 0 24 24" className="ml-[8%] h-[42%] w-[42%]" fill="currentColor">

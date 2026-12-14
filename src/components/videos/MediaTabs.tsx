@@ -46,7 +46,7 @@ export function MediaTabs({ photos, videos }: { photos: React.ReactNode; videos:
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
               'min-h-11 min-w-[7.5rem] rounded-full px-6 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
-              tab === t.key ? 'bg-brand-600 text-white shadow-sm' : 'text-charcoal-700 hover:text-navy-900'
+              tab === t.key ? 'bg-brand-600 text-white shadow-sm' : 'text-charcoal-700 hover:text-navy-900',
             )}
           >
             {t.label}

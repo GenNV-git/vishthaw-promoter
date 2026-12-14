@@ -12,7 +12,7 @@ const POINTS = [
   'Support that continues after registration',
 ];
 
-/** Company introduction: award photo on the left (shown whole), story and checklist on the right. */
+/** Company introduction: the founder speaking at SIREF on the left (shown whole), story and checklist on the right. */
 export function AboutSplit({ title, text }: { title: string; text?: string }) {
   const big = MEDIA.moments[0];
   return (
@@ -25,7 +25,7 @@ export function AboutSplit({ title, text }: { title: string; text?: string }) {
             <span aria-hidden className="absolute bottom-0 left-0 h-[78%] w-[78%] rounded-[26px] border-2 border-gold-500/50" />
             <figure data-reveal="scale" className="relative overflow-hidden rounded-[26px] bg-white p-2 shadow-soft">
               <Image src={big.src} alt={big.alt} width={big.w} height={big.h} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full rounded-[20px]" />
-              <figcaption className="px-3 pb-2 pt-3 text-xs text-charcoal-500">Receiving an industry award for residential layout development</figcaption>
+              <figcaption className="px-3 pb-2 pt-3 text-xs text-charcoal-500">Our founder sharing what makes a well-planned plotted community at the SIREF real estate summit</figcaption>
             </figure>
           </div>
 

@@ -1,11 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { platformName, type VideoItem } from '@/lib/videos';
 import { cn } from '@/lib/utils/cn';
+import { canPreload, soon } from './preload';
 
 declare global {
   interface Window {
@@ -13,7 +14,7 @@ declare global {
   }
 }
 
-/** Loads Instagram's official embed script once. */
+/** Loads Instagram's official embed script once (only for reels that have no video file of their own yet). */
 let igScript: Promise<void> | null = null;
 function loadInstagram(): Promise<void> {
   if (window.instgrm) return Promise.resolve();
@@ -33,109 +34,70 @@ function loadInstagram(): Promise<void> {
   return igScript;
 }
 
-/** Background loading is skipped when the visitor has asked to save data or is on a very slow connection. */
-function canPreload(): boolean {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !(c?.saveData || (c?.effectiveType && /(^|-)2g$/.test(c.effectiveType)));
-}
-
-/** Runs once the page has finished loading and the browser is idle, so the videos never slow the page down. */
-function whenSettled(cb: () => void): () => void {
-  let cancelled = false;
-  let idle = 0;
-  const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (n: number) => void };
-  const go = () => {
-    if (cancelled) return;
-    if (w.requestIdleCallback) idle = w.requestIdleCallback(() => !cancelled && cb(), { timeout: 2500 });
-    else idle = window.setTimeout(() => !cancelled && cb(), 800);
-  };
-  if (document.readyState === 'complete') go();
-  else window.addEventListener('load', go, { once: true });
-  return () => {
-    cancelled = true;
-    window.removeEventListener('load', go);
-    if (w.cancelIdleCallback) w.cancelIdleCallback(idle);
-    else window.clearTimeout(idle);
-  };
-}
-
-const ytCommand = (frame: HTMLIFrameElement | null, func: string, args: unknown[] = []) =>
-  frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
-
 /**
- * VIDEO STAGE - the player window for a set of videos.
+ * REEL STAGE - the player window for the short reels.
  *
- * Once the page has finished loading, every player is loaded quietly in the
- * background (hidden), so a tap shows it at once: the film starts straight
- * away and the reels are already on screen. (Skipped for data-saver and very
- * slow connections: then a player loads when it is opened.)
+ * A reel with its own video file (videoSrc) plays from this site: the video is
+ * on the page from the start and begins loading straight after the page opens,
+ * and the tap that opens the window also starts it (VideoShowcase calls play()
+ * inside the tap), so it plays at once with sound on any phone - no second
+ * tap. A reel without a file falls back to Instagram's own embed.
  *
- * Open: the video's own shape, fitted to the screen, with a close button,
- * Escape and click-outside to close; Tab stays inside and focus returns to the
- * card that opened it. Close: the film pauses and goes back to its start
- * point; a reel is reloaded, which stops it.
+ * The window fits the screen at 9:16, closes with the button, Escape or a tap
+ * outside, keeps Tab inside, and stops the reel on close.
  */
-export function VideoStage({ videos, activeId, placement, onClose }: { videos: VideoItem[]; activeId: string | null; placement: string; onClose: () => void }) {
+export function VideoStage({
+  videos,
+  activeId,
+  placement,
+  onClose,
+  players,
+}: {
+  videos: VideoItem[];
+  activeId: string | null;
+  placement: string;
+  onClose: () => void;
+  /** Filled with each reel's <video>, so the tap can start it directly. */
+  players: React.MutableRefObject<Map<string, HTMLVideoElement>>;
+}) {
   const [mounted, setMounted] = useState(false);
   const [warm, setWarm] = useState(false);
-  const [opened, setOpened] = useState<Set<string>>(new Set());
   const [ig, setIg] = useState<Record<string, 'loading' | 'ready' | 'failed'>>({});
   const panels = useRef<Record<string, HTMLDivElement | null>>({});
-  const ytFrame = useRef<HTMLIFrameElement | null>(null);
-  const ytPlaying = useRef(false);
   const lastActive = useRef<string | null>(null);
   const active = videos.find((v) => v.id === activeId) ?? null;
+  const embeds = videos.filter((v) => !v.videoSrc);
 
-  // background loading once the page has settled
   useEffect(() => {
     setMounted(true);
     if (!canPreload()) return;
-    return whenSettled(() => setWarm(true));
+    return soon(() => setWarm(true));
   }, []);
 
-  // a player opened before the background loading started is put on the page now
+  // Instagram embeds (reels without a file): load after the page opens, or when tapped
+  const igWanted = embeds.length > 0 && (warm || embeds.some((v) => v.id === activeId));
   useEffect(() => {
-    if (activeId && !opened.has(activeId)) setOpened((s) => new Set(s).add(activeId));
-  }, [activeId, opened]);
-
-  const shown = (v: VideoItem) => warm || opened.has(v.id);
-
-  // the film's player address is fixed when it is first created (autoplay only when a tap created it),
-  // so the background loading starting later never reloads a film that is playing
-  const film = videos.find((v) => v.platform === 'youtube' && v.embedUrl);
-  const [filmSrc, setFilmSrc] = useState<string | null>(null);
-  useEffect(() => {
-    if (!film?.embedUrl || filmSrc || !(warm || opened.has(film.id))) return;
-    const auto = !warm && activeId === film.id ? '&autoplay=1' : '';
-    setFilmSrc(
-      `${film.embedUrl}${film.embedUrl.includes('?') ? '&' : '?'}enablejsapi=1&rel=0&playsinline=1${auto}&origin=${encodeURIComponent(window.location.origin)}`,
-    );
-  }, [film, filmSrc, warm, opened, activeId]);
-  const anyInstagramShown = videos.some((v) => v.platform === 'instagram' && shown(v));
-
-  // Instagram's official embed for the reels on the page
-  useEffect(() => {
-    if (!anyInstagramShown) return;
+    if (!igWanted) return;
     let alive = true;
-    const pending = videos.filter((v) => v.platform === 'instagram' && shown(v) && !ig[v.id]);
+    const pending = embeds.filter((v) => !ig[v.id]);
     if (!pending.length) return;
     setIg((s) => ({ ...s, ...Object.fromEntries(pending.map((v) => [v.id, 'loading' as const])) }));
-    const markFailed = () =>
+    const fail = () =>
       alive && setIg((s) => ({ ...s, ...Object.fromEntries(pending.filter((v) => s[v.id] !== 'ready').map((v) => [v.id, 'failed' as const])) }));
     const watch = window.setInterval(() => {
-      const ready = pending.filter((v) => panels.current[v.id]?.querySelector('iframe'));
-      if (ready.length) setIg((s) => ({ ...s, ...Object.fromEntries(ready.map((v) => [v.id, 'ready' as const])) }));
-      if (ready.length === pending.length) window.clearInterval(watch);
+      const done = pending.filter((v) => panels.current[v.id]?.querySelector('iframe'));
+      if (done.length) setIg((s) => ({ ...s, ...Object.fromEntries(done.map((v) => [v.id, 'ready' as const])) }));
+      if (done.length === pending.length) window.clearInterval(watch);
     }, 300);
     const giveUp = window.setTimeout(() => {
       window.clearInterval(watch);
-      markFailed();
+      fail();
     }, 12000);
     loadInstagram()
       .then(() => alive && window.instgrm?.Embeds.process())
       .catch(() => {
         window.clearInterval(watch);
-        markFailed();
+        fail();
       });
     return () => {
       alive = false;
@@ -143,62 +105,30 @@ export function VideoStage({ videos, activeId, placement, onClose }: { videos: V
       window.clearTimeout(giveUp);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [anyInstagramShown, warm, opened]);
-
-  // YouTube: listen for the player's state, so "play" can be repeated until it starts
-  useEffect(() => {
-    const onMsg = (e: MessageEvent) => {
-      if (typeof e.origin !== 'string' || !/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin)) return;
-      try {
-        const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-        if (d?.info && typeof d.info.playerState === 'number') ytPlaying.current = d.info.playerState === 1;
-      } catch {
-        /* not a player message */
-      }
-    };
-    window.addEventListener('message', onMsg);
-    return () => window.removeEventListener('message', onMsg);
-  }, []);
-  const ytListen = useCallback(() => {
-    ytFrame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'vs-film', channel: 'widget' }), '*');
-  }, []);
+  }, [igWanted]);
 
   // open / close
   useEffect(() => {
     const prev = lastActive.current;
     lastActive.current = activeId;
-    // closing: stop what was playing
     if (prev && prev !== activeId) {
-      const pv = videos.find((v) => v.id === prev);
-      if (pv?.platform === 'youtube') {
-        ytCommand(ytFrame.current, 'pauseVideo');
-        ytCommand(ytFrame.current, 'seekTo', [pv.startSeconds ?? 0, true]);
-      } else if (pv?.platform === 'instagram') {
+      const el = players.current.get(prev);
+      if (el) {
+        el.pause();
+        el.currentTime = 0;
+      } else {
         const f = panels.current[prev]?.querySelector('iframe');
-        if (f) f.src = f.src; // reload = stop, and it is ready again for next time
+        if (f) f.src = f.src; // an Instagram embed: reload = stop
       }
     }
     if (!active) return;
-    // opening
-    if (active.platform === 'instagram' && ig[active.id] === 'failed') {
+    if (!active.videoSrc && ig[active.id] === 'failed') {
       trackEvent('video_fallback', { video_id: active.id, platform: active.platform, reason: 'embed_unavailable', placement });
-    }
-    let tries = 0;
-    let timer = 0;
-    if (active.platform === 'youtube') {
-      ytPlaying.current = false;
-      const kick = () => {
-        if (ytPlaying.current || tries++ > 16) return;
-        ytListen();
-        ytCommand(ytFrame.current, 'playVideo');
-        timer = window.setTimeout(kick, 400);
-      };
-      kick();
     }
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = 'hidden';
-    window.setTimeout(() => panels.current[active.id]?.querySelector<HTMLElement>('[data-close]')?.focus(), 30);
+    window.setTimeout(() => panels.current[active.id]?.querySelector<HTMLElement>('[data-close]')?.focus({ preventScroll: true }), 30);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -207,7 +137,9 @@ export function VideoStage({ videos, activeId, placement, onClose }: { videos: V
       }
       const panel = panels.current[active.id];
       if (e.key !== 'Tab' || !panel) return;
-      const items = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), iframe')).filter((el) => el.getClientRects().length > 0);
+      const items = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), video, iframe')).filter(
+        (el) => el.getClientRects().length > 0,
+      );
       if (!items.length) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -221,7 +153,6 @@ export function VideoStage({ videos, activeId, placement, onClose }: { videos: V
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      window.clearTimeout(timer);
       document.removeEventListener('keydown', onKey);
       html.style.overflow = prevOverflow;
     };
@@ -240,12 +171,12 @@ export function VideoStage({ videos, activeId, placement, onClose }: { videos: V
       <div
         aria-hidden
         onClick={onClose}
-        className={cn('absolute inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')}
+        className={cn('absolute inset-0 bg-navy-950/85 backdrop-blur-sm transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')}
       />
-      {videos.filter(shown).map((v) => {
+      {videos.map((v) => {
         const isActive = v.id === activeId;
-        const wide = v.aspectRatio === '16:9';
         const titleId = `video-title-${v.id}`;
+        const showEmbed = !v.videoSrc && (warm || isActive || !!ig[v.id]);
         return (
           <div
             key={v.id}
@@ -258,9 +189,9 @@ export function VideoStage({ videos, activeId, placement, onClose }: { videos: V
             aria-hidden={!isActive}
             className={cn(
               'relative col-start-1 row-start-1 flex max-h-full w-full flex-col items-center transition-[opacity,transform] duration-300',
-              isActive ? 'opacity-100 motion-safe:translate-y-0' : 'pointer-events-none invisible opacity-0 motion-safe:translate-y-3',
+              isActive ? 'opacity-100' : 'pointer-events-none invisible opacity-0 motion-safe:translate-y-3',
             )}
-            style={{ maxWidth: wide ? 'min(1100px, calc((100vh - 9rem) * 16 / 9))' : '420px' }}
+            style={{ maxWidth: v.videoSrc ? 'min(420px, calc((100vh - 8.5rem) * 9 / 16))' : '420px' }}
           >
             <div className="mb-2 flex w-full items-center justify-between gap-3">
               <p id={titleId} className="line-clamp-1 text-sm font-medium text-white/90">
@@ -277,41 +208,42 @@ export function VideoStage({ videos, activeId, placement, onClose }: { videos: V
               </button>
             </div>
 
-            {v.platform === 'youtube' && v.embedUrl && (
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-2xl">
-                {filmSrc && (
-                  <iframe
-                    ref={ytFrame}
-                    src={filmSrc}
-                    title={`${v.title} (YouTube video player)`}
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    onLoad={ytListen}
-                    className="absolute inset-0 h-full w-full"
-                  />
-                )}
+            {v.videoSrc ? (
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-black shadow-2xl">
+                <video
+                  ref={(el) => {
+                    if (el) players.current.set(v.id, el);
+                    else players.current.delete(v.id);
+                  }}
+                  src={v.videoSrc}
+                  poster={v.poster}
+                  playsInline
+                  controls
+                  preload={warm ? 'auto' : 'none'}
+                  aria-label={v.title}
+                  className="absolute inset-0 h-full w-full object-contain"
+                />
               </div>
-            )}
-
-            {v.platform === 'instagram' && (
+            ) : (
               <div className="w-full overflow-y-auto rounded-xl bg-white" style={{ maxHeight: 'calc(100vh - 9rem)' }}>
                 {ig[v.id] !== 'failed' ? (
-                  <div className={cn('relative', ig[v.id] !== 'ready' && 'min-h-[60vh]')}>
-                    {ig[v.id] !== 'ready' && (
-                      <p className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-charcoal-500">Loading the reel from Instagram…</p>
-                    )}
-                    <blockquote
-                      className="instagram-media"
-                      data-instgrm-permalink={`${v.sourceUrl}?utm_source=ig_embed`}
-                      data-instgrm-version="14"
-                      style={{ margin: 0, width: '100%', minWidth: 0, maxWidth: '100%', border: 0, background: '#fff' }}
-                    >
-                      <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer">
-                        {v.title}
-                      </a>
-                    </blockquote>
-                  </div>
+                  showEmbed && (
+                    <div className={cn('relative', ig[v.id] !== 'ready' && 'min-h-[60vh]')}>
+                      {ig[v.id] !== 'ready' && (
+                        <p className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-charcoal-500">Loading the reel from Instagram…</p>
+                      )}
+                      <blockquote
+                        className="instagram-media"
+                        data-instgrm-permalink={`${v.sourceUrl}?utm_source=ig_embed`}
+                        data-instgrm-version="14"
+                        style={{ margin: 0, width: '100%', minWidth: 0, maxWidth: '100%', border: 0, background: '#fff' }}
+                      >
+                        <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          {v.title}
+                        </a>
+                      </blockquote>
+                    </div>
+                  )
                 ) : (
                   <div className="p-8 text-center">
                     <p className="font-display text-xl text-navy-900">This reel opens on Instagram</p>

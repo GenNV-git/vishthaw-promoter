@@ -20,8 +20,14 @@ export type VideoItem = {
   platform: VideoPlatform;
   /** The page on YouTube / Instagram: also the "Watch on ..." fallback link. */
   sourceUrl: string;
-  /** Player address (YouTube, privacy-enhanced domain). Instagram uses its official embed.js instead. */
+  /** Player address (YouTube, privacy-enhanced domain). */
   embedUrl?: string;
+  /**
+   * The reel's own video file on this site (public/videos/...). With it the reel
+   * plays right here on one tap, on every phone; without it the reel falls back
+   * to Instagram's embed, which on phones only offers "Watch on Instagram".
+   */
+  videoSrc?: string;
   title: string;
   poster: string;
   posterAlt: string;
