@@ -147,7 +147,7 @@ export function FileUploadField({
               href={currentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-brand-700 underline"
+              className="text-sm text-brand-600 underline"
             >
               View current file
             </a>

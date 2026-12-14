@@ -39,6 +39,50 @@
   750,
   828
  ],
+ "/img/amenities/cctv.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/docs.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/highway.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/layout.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/park.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/power.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/road.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/security.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/street.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/support.webp": [
+  256,
+  384
+ ],
+ "/img/amenities/water.webp": [
+  256,
+  384
+ ],
  "/img/banners/gp-amenities.webp": [
   256,
   384,
@@ -68,6 +112,69 @@
   828,
   1080,
   1600
+ ],
+ "/img/banners/panels/gp-amenities-1.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-amenities-2.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-amenities-3.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-premium-plots-1.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-premium-plots-2.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-premium-plots-3.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-upcoming-development-1.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-upcoming-development-2.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/banners/panels/gp-upcoming-development-3.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
  ],
  "/img/founder-karthikeyan.webp": [
   256,

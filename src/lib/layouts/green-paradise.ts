@@ -177,7 +177,7 @@ export const GREEN_PARADISE_LAYOUT: SiteLayout = {
       { route: 'visit', kind: 'car', color: '#f2f0ea', phase: 0.04, rest: 2.5 },
       { route: 'bike', kind: 'bike', color: '#7d2b33', phase: 0.5, rest: 3, rider: '#e4c989' },
       { route: 'park', kind: 'car', color: '#c9a24b', phase: 0.62, rest: 2 },
-      { route: 'passIn', kind: 'auto', color: '#e8b923', phase: 0.3, rest: 4 },
+      { route: 'passIn', kind: 'auto', color: '#f9c51f', phase: 0.3, rest: 4 },
     ],
   },
   camera: {

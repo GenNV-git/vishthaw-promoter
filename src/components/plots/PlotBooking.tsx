@@ -38,7 +38,7 @@ const PlotScene = dynamic(() => import('./PlotScene'), {
 const MAX_PLOTS = 4;
 
 const STATUS_STYLE: Record<PlotStatus | 'selected', { label: string; swatch: string }> = {
-  available: { label: 'Available', swatch: 'bg-[#e9f2fb]' },
+  available: { label: 'Available', swatch: 'bg-[#eaf2f9]' },
   selected: { label: 'Your pick', swatch: 'bg-gold-500' },
   reserved: { label: 'Reserved', swatch: 'bg-[#5f6f86]' },
   sold: { label: 'Booked', swatch: 'bg-[#3a4559] ring-1 ring-ivory-100/20' },
@@ -510,8 +510,8 @@ function SeatChart({
         aria-label={`Plot ${no}, ${on ? 'selected' : s}`}
         className={cn(
           'flex h-9 flex-1 items-center justify-center rounded-md text-xs font-semibold transition-all duration-200 sm:h-10',
-          on && 'bg-gold-500 text-navy-950 shadow-[0_0_0_2px_rgba(253,226,143,0.6),0_8px_18px_-8px_rgba(249,197,31,0.9)]',
-          !on && s === 'available' && 'bg-[#e9f2fb] text-navy-900 hover:-translate-y-0.5 hover:bg-white',
+          on && 'bg-gold-500 text-navy-950 shadow-[0_0_0_2px_rgba(249,197,31,0.6),0_8px_18px_-8px_rgba(249,197,31,0.9)]',
+          !on && s === 'available' && 'bg-[#eaf2f9] text-navy-900 hover:-translate-y-0.5 hover:bg-white',
           !on && s === 'reserved' && 'cursor-not-allowed bg-[#5f6f86] text-ivory-100/80',
           !on && s === 'sold' && 'cursor-not-allowed bg-[#3a4559] text-ivory-100/45 line-through'
         )}

@@ -21,8 +21,8 @@ export function VastuHeroArt({ className }: { className?: string }) {
           <stop offset="1" stopColor="#d9783f" stopOpacity="0.75" />
         </linearGradient>
         <linearGradient id="vg-door" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6dc9a" />
-          <stop offset="1" stopColor="#c99a45" />
+          <stop offset="0" stopColor="#f9c51f" />
+          <stop offset="1" stopColor="#f9c51f" />
         </linearGradient>
       </defs>
 
@@ -36,9 +36,9 @@ export function VastuHeroArt({ className }: { className?: string }) {
       <circle cx="-330" cy="-30" r="1.2" fill="#ffffff" className="vg-twinkle" style={{ animationDelay: '1.9s' }} />
       <path d="M-244.4 107.1 L28.0 264.4 L-30.9 298.4 L-303.3 141.1Z" fill="#0a2038" stroke="rgba(255,255,255,0.28)" strokeWidth="1.2" className="vg-fade" />
       <path d="M-273.8 124.1 L-1.5 281.4" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.6" strokeDasharray="10 9" className="vg-fade" style={{ ['--d' as string]: '0.4s' }} />
-      <path d="M0.0 0.0 L206.1 119.0 L0.0 238.0 L-206.1 119.0Z" fill="rgba(214,176,106,0.07)" className="vg-fade" />
-      <path d="M0.0 0.0 L206.1 119.0 L0.0 238.0 L-206.1 119.0Z" fill="none" stroke="#d6b06a" strokeWidth="1.6" pathLength={1} className="vg-draw" />
-      <path d="M-39.8 147.1 L-98.6 181.1M-25.0 155.6 L-83.9 189.6" fill="none" stroke="rgba(214,176,106,0.6)" strokeWidth="1.2" strokeDasharray="3 5" className="vg-fade" style={{ ['--d' as string]: '1.4s' }} />
+      <path d="M0.0 0.0 L206.1 119.0 L0.0 238.0 L-206.1 119.0Z" fill="rgba(249,197,31,0.07)" className="vg-fade" />
+      <path d="M0.0 0.0 L206.1 119.0 L0.0 238.0 L-206.1 119.0Z" fill="none" stroke="#f9c51f" strokeWidth="1.6" pathLength={1} className="vg-draw" />
+      <path d="M-39.8 147.1 L-98.6 181.1M-25.0 155.6 L-83.9 189.6" fill="none" stroke="rgba(249,197,31,0.6)" strokeWidth="1.2" strokeDasharray="3 5" className="vg-fade" style={{ ['--d' as string]: '1.4s' }} />
       <g className="vg-pop" style={{ ['--d' as string]: '1.2s' }}>
         <path d="M151.6 121.6 L151.6 88.0" stroke="#7a5532" strokeWidth="2.4" strokeLinecap="round" />
         <circle cx="151.6" cy="75.2" r="21.2" fill="#1f5a3a" stroke="#4f9e63" strokeWidth="1.2" />
@@ -47,23 +47,23 @@ export function VastuHeroArt({ className }: { className?: string }) {
       <path d="M-206.1 119.0 L-206.1 106.2 L-108.9 162.4 L-108.9 175.1" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="1.3" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.5s' }} />
       <path d="M-73.6 195.5 L-73.6 182.8 L0.0 225.2 L0.0 238.0" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="1.3" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.5s' }} />
       <path d="M0.0 225.2 L206.1 106.2 L206.1 119.0" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="1.3" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.5s' }} />
-      <path d="M-108.9 175.1 L-108.9 153.0 L-73.6 173.4 L-73.6 195.5" fill="none" stroke="#d6b06a" strokeWidth="1.8" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.8s' }} />
+      <path d="M-108.9 175.1 L-108.9 153.0 L-73.6 173.4 L-73.6 195.5" fill="none" stroke="#f9c51f" strokeWidth="1.8" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.8s' }} />
       <path d="M7.4 174.2 L95.7 123.2 L95.7 21.2 L7.4 72.2Z" fill="#0d2a48" className="vg-fade" style={{ ['--d' as string]: '1.1s' }} />
       <path d="M-95.7 114.8 L7.4 174.2 L7.4 72.2 L-95.7 12.8Z" fill="#173a60" className="vg-fade" style={{ ['--d' as string]: '1.1s' }} />
       <path d="M-95.7 114.8 L7.4 174.2 L7.4 72.2 L-95.7 12.8Z" fill="url(#vg-warm)" className="vg-lit" style={{ ['--d' as string]: '2s' }} />
       <path d="M7.4 78.2 L106.0 21.2 L106.0 13.6 L7.4 70.5Z" fill="#0f3152" className="vg-fade" style={{ ['--d' as string]: '1.3s' }} />
       <path d="M-106.0 12.8 L7.4 78.2 L7.4 70.5 L-106.0 5.1Z" fill="#1d4a73" className="vg-fade" style={{ ['--d' as string]: '1.3s' }} />
       <path d="M-7.4 -51.9 L106.0 13.6 L7.4 70.5 L-106.0 5.1Z" fill="#1a4670" className="vg-fade" style={{ ['--d' as string]: '1.3s' }} />
-      <path d="M81.0 116.5 L54.5 131.8 L54.5 108.0 L81.0 92.7Z" fill="rgba(143,179,217,0.35)" className="vg-fade" style={{ ['--d' as string]: '1.6s' }} />
-      <path d="M42.7 138.6 L17.7 153.0 L17.7 129.2 L42.7 114.8Z" fill="rgba(143,179,217,0.35)" className="vg-fade" style={{ ['--d' as string]: '1.7s' }} />
-      <path d="M81.0 63.8 L17.7 100.3 L17.7 76.5 L81.0 39.9Z" fill="rgba(143,179,217,0.35)" className="vg-fade" style={{ ['--d' as string]: '1.8s' }} />
+      <path d="M81.0 116.5 L54.5 131.8 L54.5 108.0 L81.0 92.7Z" fill="rgba(16,108,182,0.35)" className="vg-fade" style={{ ['--d' as string]: '1.6s' }} />
+      <path d="M42.7 138.6 L17.7 153.0 L17.7 129.2 L42.7 114.8Z" fill="rgba(16,108,182,0.35)" className="vg-fade" style={{ ['--d' as string]: '1.7s' }} />
+      <path d="M81.0 63.8 L17.7 100.3 L17.7 76.5 L81.0 39.9Z" fill="rgba(16,108,182,0.35)" className="vg-fade" style={{ ['--d' as string]: '1.8s' }} />
       <path d="M-83.9 106.3 L-57.4 121.6 L-57.4 97.8 L-83.9 82.5Z" fill="#ffe0a3" className="vg-win" style={{ ['--d' as string]: '2.4s' }} />
       <path d="M-14.7 146.2 L-1.5 153.8 L-1.5 130.0 L-14.7 122.4Z" fill="#ffe0a3" className="vg-win" style={{ ['--d' as string]: '2.65s' }} />
       <path d="M-83.9 53.6 L-53.0 71.4 L-53.0 47.6 L-83.9 29.8Z" fill="#ffe0a3" className="vg-win" style={{ ['--d' as string]: '2.9s' }} />
       <path d="M-41.2 78.2 L-1.5 101.1 L-1.5 77.3 L-41.2 54.4Z" fill="#ffe0a3" className="vg-win" style={{ ['--d' as string]: '3.15s' }} />
       <path d="M-39.8 147.1 L-25.0 155.6 L-25.0 114.8 L-39.8 106.3Z" fill="url(#vg-door)" className="vg-fade" style={{ ['--d' as string]: '1.9s' }} />
       <path d="M-39.8 147.1 L-25.0 155.6 L-25.0 114.8 L-39.8 106.3Z" fill="none" stroke="#fff3c9" strokeWidth="1.6" className="vg-glow" style={{ ['--d' as string]: '3s' }} />
-      <path d="M-57.4 152.1 L-33.9 165.8 L-20.6 158.1" fill="none" stroke="#d6b06a" strokeWidth="1.4" className="vg-fade" style={{ ['--d' as string]: '1.9s' }} />
+      <path d="M-57.4 152.1 L-33.9 165.8 L-20.6 158.1" fill="none" stroke="#f9c51f" strokeWidth="1.4" className="vg-fade" style={{ ['--d' as string]: '1.9s' }} />
       <path d="M7.4 174.2 L95.7 123.2 L95.7 21.2 L7.4 72.2Z" fill="none" stroke="rgba(233,238,245,0.9)" strokeWidth="1.3" strokeLinejoin="round" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.7s' }} />
       <path d="M-95.7 114.8 L7.4 174.2 L7.4 72.2 L-95.7 12.8Z" fill="none" stroke="rgba(233,238,245,0.9)" strokeWidth="1.3" strokeLinejoin="round" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.7s' }} />
       <path d="M-7.4 -51.9 L106.0 13.6 L7.4 70.5 L-106.0 5.1Z" fill="none" stroke="rgba(233,238,245,0.9)" strokeWidth="1.3" strokeLinejoin="round" pathLength={1} className="vg-draw" style={{ ['--d' as string]: '0.7s' }} />
@@ -89,15 +89,15 @@ export function VastuHeroArt({ className }: { className?: string }) {
         <circle cx="89.4" cy="115.0" r="7.2" fill="#3f8f5a" opacity="0.6" />
       </g>
       <g className="vg-fade" style={{ ['--d' as string]: '0.6s' }}>
-        <ellipse cx="-1.5" cy="204.9" rx="28.1" ry="16.2" fill="rgba(7,26,48,0.75)" stroke="#d6b06a" strokeWidth="1.2" />
+        <ellipse cx="-1.5" cy="204.9" rx="28.1" ry="16.2" fill="rgba(7,26,48,0.75)" stroke="#f9c51f" strokeWidth="1.2" />
         <text x="-32.3" y="187.1" textAnchor="middle" dominantBaseline="middle" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.7)">N</text>
         <text x="29.3" y="187.1" textAnchor="middle" dominantBaseline="middle" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.7)">E</text>
         <text x="29.3" y="222.6" textAnchor="middle" dominantBaseline="middle" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.7)">S</text>
-        <text x="-32.3" y="222.6" textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight="800" fill="#f1d78f">W</text>
+        <text x="-32.3" y="222.6" textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight="800" fill="#f9c51f">W</text>
         <g className="vg-needle" style={{ transformOrigin: '-1.5px 204.9px' }}>
-          <path d="M-1.5 204.9 L-21.3 216.3" stroke="#f1d78f" strokeWidth="3" strokeLinecap="round" />
+          <path d="M-1.5 204.9 L-21.3 216.3" stroke="#f9c51f" strokeWidth="3" strokeLinecap="round" />
           <path d="M-1.5 204.9 L18.4 193.4" stroke="rgba(255,255,255,0.55)" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="-1.5" cy="204.9" r="2.6" fill="#f1d78f" />
+          <circle cx="-1.5" cy="204.9" r="2.6" fill="#f9c51f" />
         </g>
       </g>
       <path d="M-323.9 59.5 L-88.3 34.0" stroke="#ffcf7a" strokeOpacity="0.4" strokeWidth="1.4" className="vg-ray" style={{ animationDelay: '0.0s' }} />
@@ -109,9 +109,9 @@ export function VastuHeroArt({ className }: { className?: string }) {
         <circle cx="-323.9" cy="59.5" r="34" fill="url(#vg-sun)" className="vg-pop" style={{ ['--d' as string]: '1.6s' }} />
       </g>
       <g className="vg-fade" style={{ ['--d' as string]: '3.2s' }}>
-        <path d="M-32.4 110.5 l-30 -80 h-62" fill="none" stroke="#f1d78f" strokeWidth="1.1" />
-        <circle cx="-32.4" cy="110.5" r="3" fill="#f1d78f" />
-        <text x="-128.4" y="26.5" textAnchor="end" fontSize="12.5" fontWeight="700" fill="#f1d78f">Main door</text>
+        <path d="M-32.4 110.5 l-30 -80 h-62" fill="none" stroke="#f9c51f" strokeWidth="1.1" />
+        <circle cx="-32.4" cy="110.5" r="3" fill="#f9c51f" />
+        <text x="-128.4" y="26.5" textAnchor="end" fontSize="12.5" fontWeight="700" fill="#f9c51f">Main door</text>
         <text x="-128.4" y="40.5" textAnchor="end" fontSize="10.5" fill="rgba(255,255,255,0.75)">Pushpadanta pada</text>
       </g>
       <text x="-45.6" y="259.9" fontSize="11" fontWeight="600" letterSpacing="2" fill="rgba(255,255,255,0.6)" transform="rotate(30 -45.6 255.9)" textAnchor="middle" className="vg-fade" style={{ ['--d' as string]: '1s' }}>WEST · ROAD</text>

@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils/cn';
  */
 const PALETTES = [
   { a: '#12385F', b: '#071A30', plot: '#ffffff', mark: '#F9C51F' },
-  { a: '#1C2B3A', b: '#0B141E', plot: '#F3EFE6', mark: '#FDE28F' },
+  { a: '#1C2B3A', b: '#0B141E', plot: '#F3EFE6', mark: '#F9C51F' },
   { a: '#0D2844', b: '#050F1C', plot: '#ffffff', mark: '#F9C51F' },
-  { a: '#2A3B4C', b: '#111B26', plot: '#EEEAE1', mark: '#FBD24F' },
+  { a: '#2A3B4C', b: '#111B26', plot: '#EEEAE1', mark: '#F9C51F' },
 ];
 
 function hash(s: string) {

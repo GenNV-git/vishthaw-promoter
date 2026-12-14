@@ -42,13 +42,13 @@ export function PadaDiagram({ className }: { className?: string }) {
 
       {/* plot / house outline */}
       <rect x={wallX} y={top} width="300" height={h} rx="4" fill="#f7f3ea" stroke="#0d2844" strokeWidth="2" />
-      <text x={wallX} y={top - 10} textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="1.5" fill="#8a6a2c">NW</text>
-      <text x={wallX} y={top + h + 20} textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="1.5" fill="#8a6a2c">SW</text>
+      <text x={wallX} y={top - 10} textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="1.5" fill="#7a5900">NW</text>
+      <text x={wallX} y={top + h + 20} textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="1.5" fill="#7a5900">SW</text>
 
       {/* the nine padas */}
       {WEST_PADAS.map((p, i) => {
         const y = yOf(p.n);
-        const fill = p.kind === 'best' ? '#d6a94a' : p.kind === 'avoid' ? '#c9584a' : '#b9c3cf';
+        const fill = p.kind === 'best' ? '#f9c51f' : p.kind === 'avoid' ? '#c9584a' : '#b9c3cf';
         return (
           <g key={p.n} className="vg-pop" style={vd(0.15 + i * 0.12)}>
             <rect x={wallX - 9} y={y + 1.5} width="18" height={seg - 3} rx="3" fill={fill} className={p.kind === 'best' ? 'vg-glow' : undefined} />
@@ -56,7 +56,7 @@ export function PadaDiagram({ className }: { className?: string }) {
               {p.n} · {p.name}
             </text>
             {p.kind === 'best' && (
-              <text x="408" y={y + seg / 2 + 4} textAnchor="end" fontSize="10.5" fontWeight="700" letterSpacing="1" fill="#a87b22">
+              <text x="408" y={y + seg / 2 + 4} textAnchor="end" fontSize="10.5" fontWeight="700" letterSpacing="1" fill="#7a5900">
                 RECOMMENDED
               </text>
             )}
@@ -78,7 +78,7 @@ export function PadaDiagram({ className }: { className?: string }) {
       {/* north arrow */}
       <g transform="translate(452 66)" className="vg-fade" style={vd(0.4)}>
         <circle r="17" fill="#0d2844" />
-        <path d="M0 -11 L6 6 L0 2 L-6 6 Z" fill="#f1d78f" />
+        <path d="M0 -11 L6 6 L0 2 L-6 6 Z" fill="#f9c51f" />
         <text y="-22" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0d2844">N</text>
       </g>
     </svg>
@@ -90,12 +90,12 @@ export function PadaDiagram({ className }: { className?: string }) {
 /* ------------------------------------------------------------------ */
 
 const ZONES = [
-  { dir: 'North-west', short: 'NW', rooms: ['Guest room', "Children's room", 'Toilet'], tone: 'bg-sky-50 ring-sky-200/70' },
+  { dir: 'North-west', short: 'NW', rooms: ['Guest room', "Children's room", 'Toilet'], tone: 'bg-[#eef5fa] ring-brand-600/20' },
   { dir: 'North', short: 'N', rooms: ['Living room'], tone: 'bg-emerald-50 ring-emerald-200/70' },
-  { dir: 'North-east', short: 'NE', rooms: ['Pooja room', 'Sump / borewell'], tone: 'bg-cyan-50 ring-cyan-200/70', note: 'Keep light & open' },
-  { dir: 'West', short: 'W', rooms: ['Main door', 'Dining', "Children's room"], tone: 'bg-[#fbf3df] ring-gold-300/70', entrance: true },
+  { dir: 'North-east', short: 'NE', rooms: ['Pooja room', 'Sump / borewell'], tone: 'bg-[#e2edf6] ring-brand-600/25', note: 'Keep light & open' },
+  { dir: 'West', short: 'W', rooms: ['Main door', 'Dining', "Children's room"], tone: 'bg-[#fef3d2] ring-gold-500/60', entrance: true },
   { dir: 'Centre', short: 'C', rooms: ['Open centre'], tone: 'bg-white ring-navy-900/10', note: 'Brahmasthan' },
-  { dir: 'East', short: 'E', rooms: ['Family room', 'Big windows'], tone: 'bg-amber-50 ring-amber-200/70' },
+  { dir: 'East', short: 'E', rooms: ['Family room', 'Big windows'], tone: 'bg-[#fef8e4] ring-gold-500/40' },
   { dir: 'South-west', short: 'SW', rooms: ['Master bedroom', 'Overhead tank'], tone: 'bg-stone-100 ring-stone-300/70', note: 'Heaviest zone' },
   { dir: 'South', short: 'S', rooms: ['Staircase', 'Store room'], tone: 'bg-rose-50 ring-rose-200/70' },
   { dir: 'South-east', short: 'SE', rooms: ['Kitchen'], tone: 'bg-orange-50 ring-orange-200/70', note: 'Cook facing east' },
@@ -110,7 +110,7 @@ export function ZoneGrid({ className }: { className?: string }) {
     <figure className={cn('relative', className)} aria-label="Vastu room plan for a west-facing home">
       <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-charcoal-500">
         <span>Plan view</span>
-        <span className="inline-flex items-center gap-1.5 text-brand-700">
+        <span className="inline-flex items-center gap-1.5 text-brand-600">
           <svg viewBox="0 0 12 14" className="h-3.5 w-3" aria-hidden>
             <path d="M6 0 L12 14 L6 10 L0 14 Z" fill="currentColor" />
           </svg>
@@ -173,8 +173,8 @@ export function SunPath({ className }: { className?: string }) {
     <svg viewBox="0 0 600 270" className={className} role="img" aria-label="Sun path: morning sun reaches the back of a west-facing house, evening sun reaches its front">
       <defs>
         <linearGradient id="sp-sky" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#dbeafe" />
-          <stop offset="0.5" stopColor="#eef4fb" />
+          <stop offset="0" stopColor="#deebf5" />
+          <stop offset="0.5" stopColor="#eef5fa" />
           <stop offset="1" stopColor="#fde7c7" />
         </linearGradient>
         <radialGradient id="sp-sun" cx="0.4" cy="0.4" r="0.7">
@@ -183,19 +183,19 @@ export function SunPath({ className }: { className?: string }) {
         </radialGradient>
       </defs>
       <rect x="0" y="0" width="600" height="222" rx="18" fill="url(#sp-sky)" />
-      <path d="M70 216 A 230 175 0 0 1 530 216" fill="none" stroke="#c9a55d" strokeWidth="1.5" strokeDasharray="5 7" />
+      <path d="M70 216 A 230 175 0 0 1 530 216" fill="none" stroke="#f9c51f" strokeWidth="1.5" strokeDasharray="5 7" />
       {/* ground */}
       <rect x="0" y="216" width="600" height="54" fill="#0d2844" />
       <text x="40" y="250" fontSize="12" fontWeight="800" letterSpacing="2" fill="rgba(255,255,255,0.8)">EAST</text>
-      <text x="560" y="250" textAnchor="end" fontSize="12" fontWeight="800" letterSpacing="2" fill="#f1d78f">WEST</text>
+      <text x="560" y="250" textAnchor="end" fontSize="12" fontWeight="800" letterSpacing="2" fill="#f9c51f">WEST</text>
 
       {/* house: back wall on the east (left), front with door on the west (right) */}
       <g>
         <rect x="245" y="140" width="110" height="76" fill="#ffffff" stroke="#0d2844" strokeWidth="2" />
         <path d="M235 142 L300 104 L365 142 Z" fill="#163a5f" />
-        <rect x="333" y="176" width="16" height="40" fill="#d6a94a" />
-        <rect x="262" y="160" width="22" height="18" fill="#bfd5ea" />
-        <rect x="300" y="160" width="22" height="18" fill="#bfd5ea" />
+        <rect x="333" y="176" width="16" height="40" fill="#f9c51f" />
+        <rect x="262" y="160" width="22" height="18" fill="#bcd6ea" />
+        <rect x="300" y="160" width="22" height="18" fill="#bcd6ea" />
         <rect x="241" y="140" width="6" height="76" fill="#ffc25e" className="sp-back" />
         <rect x="353" y="140" width="6" height="76" fill="#ff9f43" className="sp-front" />
         <text x="300" y="236" textAnchor="middle" fontSize="11" fontWeight="600" fill="rgba(255,255,255,0.85)">Main door faces west</text>
@@ -230,23 +230,23 @@ export function VastuCompass({ className }: { className?: string }) {
           <stop offset="1" stopColor="#071a30" />
         </radialGradient>
       </defs>
-      <circle r="104" fill="none" stroke="rgba(241,215,143,0.25)" strokeWidth="1" />
-      <circle r="96" fill="url(#vc-face)" stroke="#c9a55d" strokeWidth="2" />
+      <circle r="104" fill="none" stroke="rgba(249,197,31,0.25)" strokeWidth="1" />
+      <circle r="96" fill="url(#vc-face)" stroke="#f9c51f" strokeWidth="2" />
       <g className="vc-dial">
         {ticks.map((t) => (
-          <line key={t} x1="0" y1={t % 90 === 0 ? -92 : -92} x2="0" y2={t % 90 === 0 ? -80 : t % 30 === 0 ? -84 : -88} stroke={t % 90 === 0 ? '#f1d78f' : 'rgba(255,255,255,0.35)'} strokeWidth={t % 90 === 0 ? 2.4 : 1} transform={`rotate(${t})`} />
+          <line key={t} x1="0" y1={t % 90 === 0 ? -92 : -92} x2="0" y2={t % 90 === 0 ? -80 : t % 30 === 0 ? -84 : -88} stroke={t % 90 === 0 ? '#f9c51f' : 'rgba(255,255,255,0.35)'} strokeWidth={t % 90 === 0 ? 2.4 : 1} transform={`rotate(${t})`} />
         ))}
       </g>
       <text y="-58" textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="700" fill="rgba(255,255,255,0.8)">N</text>
       <text x="60" textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="700" fill="rgba(255,255,255,0.8)">E</text>
       <text y="60" textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="700" fill="rgba(255,255,255,0.8)">S</text>
-      <circle cx="-60" r="17" fill="rgba(241,215,143,0.14)" className="vg-glow" />
-      <text x="-60" textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="800" fill="#f1d78f">W</text>
+      <circle cx="-60" r="17" fill="rgba(249,197,31,0.14)" className="vg-glow" />
+      <text x="-60" textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="800" fill="#f9c51f">W</text>
       {/* needle drawn pointing west; the animation swings it in */}
       <g className="vc-needle">
-        <path d="M-44 0 L0 -7 L14 0 L0 7 Z" fill="#f1d78f" />
+        <path d="M-44 0 L0 -7 L14 0 L0 7 Z" fill="#f9c51f" />
         <path d="M14 0 L44 0" stroke="rgba(255,255,255,0.55)" strokeWidth="3" strokeLinecap="round" />
-        <circle r="6" fill="#071a30" stroke="#f1d78f" strokeWidth="2" />
+        <circle r="6" fill="#071a30" stroke="#f9c51f" strokeWidth="2" />
       </g>
     </svg>
   );

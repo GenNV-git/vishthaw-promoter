@@ -1,8 +1,10 @@
 import { cn } from '@/lib/utils/cn';
+import { LeafMark } from '@/components/brand/Leaf';
 
 /**
  * Small yellow label above a heading, with a thin yellow rule on each side
- * when centred (one rule when left-aligned) - the Vishthaw section marker.
+ * when centred (one rule when left-aligned) ending in a small green leaf -
+ * the Vishthaw section marker.
  */
 export function Eyebrow({
   children,
@@ -20,14 +22,22 @@ export function Eyebrow({
       data-reveal="up"
       className={cn(
         'flex items-center gap-3 text-[15px] font-medium tracking-wide sm:text-base',
-        onDark ? 'text-gold-400' : 'text-gold-500',
+        onDark ? 'text-gold-400' : 'text-gold-600',
         center && 'justify-center',
         className
       )}
     >
-      <span aria-hidden className={cn('h-px w-10 sm:w-16', onDark ? 'bg-gold-400' : 'bg-gold-500')} />
+      <span aria-hidden className="flex items-center gap-1">
+        <span className={cn('h-px w-8 sm:w-14', onDark ? 'bg-gold-400' : 'bg-gold-500')} />
+        <LeafMark className={onDark ? 'text-[#7fd38a]' : 'text-[#3a9a4f]'} />
+      </span>
       {children}
-      {center && <span aria-hidden className={cn('h-px w-10 sm:w-16', onDark ? 'bg-gold-400' : 'bg-gold-500')} />}
+      {center && (
+        <span aria-hidden className="flex items-center gap-1">
+          <LeafMark className={cn('-scale-x-100', onDark ? 'text-[#7fd38a]' : 'text-[#3a9a4f]')} />
+          <span className={cn('h-px w-8 sm:w-14', onDark ? 'bg-gold-400' : 'bg-gold-500')} />
+        </span>
+      )}
     </p>
   );
 }

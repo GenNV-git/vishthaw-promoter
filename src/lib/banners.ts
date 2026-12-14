@@ -30,9 +30,38 @@ export const GP_BANNERS: SwipeSlide[] = [
   },
 ];
 
-/** Banners for a project page, or null when the project has none. */
-export function bannersForProject(p: { id: string; name?: string }, layoutProjectId?: string | null): SwipeSlide[] | null {
+/**
+ * The same three banners cut into their nine panels (each banner is a
+ * three-panel carousel design, 800 x 1057 per panel) for phones, where a
+ * whole banner would be too small to read. Every word and price sits inside
+ * one panel, so nothing is cut.
+ */
+const PANEL_ALTS: Record<string, string[]> = {
+  'gp-premium-plots': [
+    'Vishthaw Green Paradise premium plots: market price ₹42 lakh onwards',
+    'Vishthaw Green Paradise, Chengalpattu: our price ₹25 lakh onwards',
+    'Save up to ₹17 lakh; plot sizes 1650 to 3450 sq ft',
+  ],
+  'gp-upcoming-development': [
+    'Major upcoming development: BRTS from Kilambakkam to Mahindra World City',
+    'Upcoming: a 2000-acre global city at Maduranthakam, Chengalpattu',
+    'Upcoming: metro expansion from Kilambakkam to Chengalpattu',
+  ],
+  'gp-amenities': [
+    'Green Paradise amenities: lifetime customer support, 24x7 CCTV, 40 ft and 30 ft black-top roads',
+    'Green Paradise amenities: ground water, smart street lighting, clear documentation',
+    'Green Paradise amenities: EB connection, children’s park, gated community',
+  ],
+};
+export const GP_BANNER_PANELS: SwipeSlide[] = Object.entries(PANEL_ALTS).flatMap(([name, alts]) =>
+  alts.map((alt, k) => ({ src: `/img/banners/panels/${name}-${k + 1}.webp`, w: 800, h: 1057, alt, href: '/projects/green-paradise' }))
+);
+
+/** Banners (computers) and banner panels (phones) for a project page, or null. */
+export function bannersForProject(p: { id: string; name?: string }, layoutProjectId?: string | null): { banners: SwipeSlide[]; panels: SwipeSlide[] } | null {
   const isGP = layoutProjectId === 'green-paradise' || p.id === 'green-paradise' || /green\s*paradise/i.test(p.name ?? '');
+  if (!isGP) return null;
   // On the project's own page a tap shouldn't reload the same page.
-  return isGP ? GP_BANNERS.map(({ href: _href, ...b }) => b) : null;
+  const strip = ({ href: _href, ...b }: SwipeSlide) => b;
+  return { banners: GP_BANNERS.map(strip), panels: GP_BANNER_PANELS.map(strip) };
 }

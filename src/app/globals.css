@@ -24,18 +24,18 @@
   --navy-700: 22 76 128;       /* #164C80 */
 
   /* Vishthaw blue - the "VISHTHAW" lettering in the logo */
-  --brand-700: 13 90 151;      /* #0D5A97  text on light backgrounds */
-  --brand-600: 16 108 182;     /* #106CB6  logo blue */
-  --brand-500: 44 131 204;     /* #2C83CC */
+  --brand-700: 13 90 152;      /* #0D5A98  hover / pressed shade of the logo blue only */
+  --brand-600: 16 108 182;     /* #106CB6  Vishthaw logo blue - buttons, text, icons */
+  --brand-500: 16 108 182;     /* #106CB6  (same blue; gradients now read as solid logo blue) */
   --brand-100: 231 227 218;    /* #E7E3DA  (neutral; blue tints removed) */
   --brand-50: 247 245 240;     /* #F7F5F0  (neutral) */
 
   /* Vishthaw yellow - the "V" and "PROMOTERS" in the logo */
-  --gold-700: 122 89 0;        /* #7A5900  readable gold text on light */
-  --gold-600: 224 168 0;       /* #E0A800 */
-  --gold-500: 249 197 31;      /* #F9C51F  logo yellow */
-  --gold-400: 251 210 79;      /* #FBD24F */
-  --gold-300: 253 226 143;     /* #FDE28F */
+  --gold-700: 122 89 0;        /* #7A5900  dark gold, only for small text on white (yellow is unreadable there) */
+  --gold-600: 249 197 31;      /* #F9C51F  Vishthaw logo yellow */
+  --gold-500: 249 197 31;      /* #F9C51F  Vishthaw logo yellow */
+  --gold-400: 249 197 31;      /* #F9C51F */
+  --gold-300: 249 197 31;      /* #F9C51F */
 
   --ivory-100: 250 249 246;    /* #FAF9F6  warm page white */
   --ivory-200: 242 239 232;    /* #F2EFE8 */
@@ -233,6 +233,12 @@ h1, h2, h3, h4 {
 .vc-needle { transform-box: view-box; transform-origin: 0 0; animation: vc-needle 2.6s cubic-bezier(.34,1.3,.64,1) 0.4s both, vc-wobble 5s ease-in-out 3s infinite; }
 @keyframes vc-needle { 0% { transform: rotate(200deg); } 70% { transform: rotate(-12deg); } 85% { transform: rotate(5deg); } 100% { transform: rotate(0deg); } }
 @keyframes vc-wobble { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+
+/* ---------- Leaves (Green Paradise accent) ---------- */
+.leaf-sway { transform-origin: 50% 100%; animation: leaf-sway 7s ease-in-out infinite alternate; }
+@keyframes leaf-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ---------- Glass ----------
    Frosted controls and panels for photos and navy backgrounds. */
@@ -634,8 +640,8 @@ html { scrollbar-gutter: stable; }
   background-size: 44px 44px;
 }
 .text-gradient-brand {
-  background: linear-gradient(100deg, rgb(var(--brand-600)) 0%, rgb(var(--brand-500)) 55%, rgb(var(--brand-700)) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: rgb(var(--brand-600)); /* solid #106CB6 */
 }
 @keyframes vs-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes vs-float-x { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }

@@ -113,18 +113,18 @@ function routesFor(layout: SiteLayout): Record<string, { pts: P3[]; dwellAt?: Pt
 
 const FLEET: Spec[] = [
   { route: 'ebCar', kind: 'car', color: '#eef3f9', phase: 0.02, rest: 0 },
-  { route: 'ebCar', kind: 'auto', color: '#e8b923', phase: 0.36, rest: 0 },
-  { route: 'ebCar', kind: 'car', color: '#1a5a96', phase: 0.7, rest: 0 },
+  { route: 'ebCar', kind: 'auto', color: '#f9c51f', phase: 0.36, rest: 0 },
+  { route: 'ebCar', kind: 'car', color: '#106cb6', phase: 0.7, rest: 0 },
   { route: 'ebBike', kind: 'bike', color: '#9aa3b2', phase: 0.22, rest: 0, rider: '#c0392b' },
   { route: 'ebBike', kind: 'bike', color: '#1a1e26', phase: 0.64, rest: 0, rider: '#e9f2fb' },
   { route: 'wbCar', kind: 'car', color: '#b8c0cc', phase: 0.12, rest: 0 },
-  { route: 'wbCar', kind: 'auto', color: '#e8b923', phase: 0.48, rest: 0 },
+  { route: 'wbCar', kind: 'auto', color: '#f9c51f', phase: 0.48, rest: 0 },
   { route: 'wbCar', kind: 'car', color: '#7d2b33', phase: 0.8, rest: 0 },
-  { route: 'wbBike', kind: 'bike', color: '#f9c51f', phase: 0.4, rest: 0, rider: '#1a5a96' },
+  { route: 'wbBike', kind: 'bike', color: '#f9c51f', phase: 0.4, rest: 0, rider: '#106cb6' },
   { route: 'visitIn', kind: 'car', color: '#f9c51f', phase: 0.05, rest: 2 },
   { route: 'visitOut', kind: 'car', color: '#e9e4d6', phase: 0.55, rest: 3 },
-  { route: 'bikeIn', kind: 'bike', color: '#7d2b33', phase: 0.3, rest: 2.5, rider: '#fde28f' },
-  { route: 'bikeOut', kind: 'bike', color: '#1a5a96', phase: 0.72, rest: 2, rider: '#eef3f9' },
+  { route: 'bikeIn', kind: 'bike', color: '#7d2b33', phase: 0.3, rest: 2.5, rider: '#f9c51f' },
+  { route: 'bikeOut', kind: 'bike', color: '#106cb6', phase: 0.72, rest: 2, rider: '#eef3f9' },
 ];
 
 /* ------------------------------ paths ------------------------------ */

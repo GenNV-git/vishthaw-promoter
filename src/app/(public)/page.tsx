@@ -57,17 +57,6 @@ export default async function HomePage() {
   return (
     <>
       <HomeBanner projectHref={lead ? `/projects/${lead.id}` : '/projects'} />
-      <HeroPremium
-        lineOne={lineOne}
-        lineTwo={lineTwo}
-        subheadline={settings.heroSubheadline}
-        projectHref={lead ? `/projects/${lead.id}` : '/projects'}
-        projectName={lead?.name ?? 'Vishthaw Green Paradise'}
-        plotRange={extras?.plotRange}
-      />
-      <StatsBar />
-
-      <AboutSplit title={settings.aboutTitle || 'About Vishthaw Promoters'} text={aboutIntro} />
 
       {lead && (
         <FeaturedProject
@@ -79,6 +68,20 @@ export default async function HomePage() {
           phone={phones[0]}
         />
       )}
+
+      <AboutSplit title={settings.aboutTitle || 'About Vishthaw Promoters'} text={aboutIntro} />
+
+      <GuidesBand />
+
+      <HeroPremium
+        lineOne={lineOne}
+        lineTwo={lineTwo}
+        subheadline={settings.heroSubheadline}
+        projectHref={lead ? `/projects/${lead.id}` : '/projects'}
+        projectName={lead?.name ?? 'Vishthaw Green Paradise'}
+        plotRange={extras?.plotRange}
+      />
+      <StatsBar />
 
       {pickerProject && pickerLayout && (
         <PlotPickerShowcase projectId={pickerProject.id} layout={pickerLayout} plotStatus={pickerProject.plotStatus} />
@@ -112,7 +115,6 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <GuidesBand />
       <ProcessTimeline />
       <FaqBlock phone={phones[0]} />
 

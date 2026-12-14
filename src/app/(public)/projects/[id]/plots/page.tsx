@@ -88,7 +88,7 @@ export default async function PlotsPage({ params }: { params: Promise<{ id: stri
       <section id="PLOT-BOOKING" className="relative isolate overflow-hidden bg-navy-950 py-10 md:py-16">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="orb absolute -left-40 top-20 h-[460px] w-[460px] rounded-full bg-gold-500/15 blur-[120px]" />
-          <div className="orb slow absolute -right-32 bottom-10 h-[500px] w-[500px] rounded-full bg-[#2f5aa8]/20 blur-[130px]" />
+          <div className="orb slow absolute -right-32 bottom-10 h-[500px] w-[500px] rounded-full bg-[#106cb6]/20 blur-[130px]" />
           <GridPattern className="text-ivory-100/[0.03]" id="plots-grid" />
         </div>
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">

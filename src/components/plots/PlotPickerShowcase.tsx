@@ -267,7 +267,7 @@ export function PlotPickerShowcase({
             )}
             {picked && plot && (
               <motion.div key={`tag-${cycle}`} className="absolute left-0 top-0" exit={{ opacity: 0, y: -6, transition: { duration: 0.25 } }}>
-                <span className="absolute -left-[7px] -top-[7px] h-[14px] w-[14px] rounded-full bg-gold-300 shadow-[0_0_18px_rgba(253,226,143,0.9)]" />
+                <span className="absolute -left-[7px] -top-[7px] h-[14px] w-[14px] rounded-full bg-gold-300 shadow-[0_0_18px_rgba(249,197,31,0.9)]" />
                 <span className="absolute -left-4 -top-4 h-8 w-8 animate-ping rounded-full border border-gold-300/70" />
                 <motion.span
                   className="absolute -top-[58px] left-[-0.5px] h-[58px] w-px origin-bottom bg-gradient-to-t from-gold-300 to-gold-300/0"
@@ -282,7 +282,7 @@ export function PlotPickerShowcase({
                   transition={{ duration: 0.5, delay: 0.25, ease: MOTION_GLOBAL.ease }}
                 >
                   <div className="relative whitespace-nowrap rounded-xl border border-gold-300/60 bg-ivory-100 px-3.5 py-2 text-navy-900 shadow-[0_18px_30px_-12px_rgba(0,0,0,0.7)]">
-                    <p className="text-[10px] font-semibold tracking-[0.18em] text-brand-700">PLOT</p>
+                    <p className="text-[10px] font-semibold tracking-[0.18em] text-brand-600">PLOT</p>
                     <p className="font-display text-[22px] leading-none">{plotLabel(plot)}</p>
                     <p className="mt-1 text-[11.5px] text-charcoal-700">
                       {sqft(plot.areaSqm).toLocaleString('en-IN')} sq ft · {plot.facing[0]}
@@ -376,7 +376,7 @@ export function PlotPickerShowcase({
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
               href={href}
-              className="group/cta inline-flex items-center gap-2 rounded bg-gradient-to-b from-gold-400 to-gold-600 px-7 py-3.5 text-sm font-semibold tracking-wide text-navy-950 shadow-[0_12px_24px_-10px_rgba(224,168,0,0.55)] transition-transform duration-300 ease-premium hover:-translate-y-0.5"
+              className="group/cta inline-flex items-center gap-2 rounded bg-gradient-to-b from-gold-400 to-gold-600 px-7 py-3.5 text-sm font-semibold tracking-wide text-navy-950 shadow-[0_12px_24px_-10px_rgba(249,197,31,0.55)] transition-transform duration-300 ease-premium hover:-translate-y-0.5"
             >
               Open the 3D plot picker
               <ArrowUpRight size={16} className="transition-transform duration-300 group-hover/cta:rotate-45" />
@@ -506,7 +506,7 @@ function DetailCard({
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[12px] text-ivory-100/70 sm:mt-4">
               {(
                 [
-                  ['available', 'Available', 'bg-[#e9f2fb]'],
+                  ['available', 'Available', 'bg-[#eaf2f9]'],
                   ['reserved', 'Reserved', 'bg-[#5f6f86]'],
                   ['sold', 'Booked', 'bg-[#3a4559]'],
                 ] as const

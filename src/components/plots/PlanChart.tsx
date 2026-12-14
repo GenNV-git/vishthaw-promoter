@@ -16,14 +16,14 @@ const MARGIN = { left: 17, right: 5, top: 6, bottom: 15 };
 
 const PLOT_FILL: Record<Theme, Record<PlotStatus | 'selected', string>> = {
   dark: {
-    available: 'fill-[#e9f2fb] group-hover:fill-white',
+    available: 'fill-[#eaf2f9] group-hover:fill-white',
     selected: 'fill-gold-500',
     reserved: 'fill-[#5f6f86]',
     sold: 'fill-[#3a4559]',
   },
   light: {
-    available: 'fill-[#e9f2fb] group-hover:fill-[#fbf6ea]',
-    selected: 'fill-[#e9f2fb]',
+    available: 'fill-[#eaf2f9] group-hover:fill-[#fbf6ea]',
+    selected: 'fill-[#eaf2f9]',
     reserved: 'fill-amber-200',
     sold: 'fill-slate-600',
   },
@@ -33,11 +33,11 @@ const PLOT_FILL: Record<Theme, Record<PlotStatus | 'selected', string>> = {
 };
 
 const COLORS: Record<Theme, { site: string; edge: string; road: string; roadEdge: string; text: string; around: string; area: string }> = {
-  dark: { site: '#0e1c33', edge: 'rgba(249,197,31,0.75)', road: '#1b2638', roadEdge: 'rgba(253,226,143,0.35)', text: 'rgba(253,226,143,0.75)', around: '#141d2c', area: 'rgba(79,122,85,0.12)' },
+  dark: { site: '#0e1c33', edge: 'rgba(249,197,31,0.75)', road: '#1b2638', roadEdge: 'rgba(249,197,31,0.35)', text: 'rgba(249,197,31,0.75)', around: '#141d2c', area: 'rgba(79,122,85,0.12)' },
   light: { site: '#fffdf8', edge: 'rgba(13,40,68,0.45)', road: '#e6e1d5', roadEdge: 'rgba(13,40,68,0.18)', text: 'rgba(13,40,68,0.55)', around: '#efebe2', area: 'rgba(79,122,85,0.1)' },
-  mini: { site: 'transparent', edge: 'rgba(253,226,143,0.5)', road: 'transparent', roadEdge: 'transparent', text: 'transparent', around: 'transparent', area: 'transparent' },
-  ghost: { site: 'transparent', edge: 'rgba(233,242,251,0.12)', road: 'transparent', roadEdge: 'transparent', text: 'transparent', around: 'transparent', area: 'transparent' },
-  gold: { site: 'rgba(249,197,31,0.05)', edge: '#fde28f', road: 'rgba(7,26,48,0.55)', roadEdge: 'transparent', text: 'transparent', around: 'transparent', area: 'transparent' },
+  mini: { site: 'transparent', edge: 'rgba(249,197,31,0.5)', road: 'transparent', roadEdge: 'transparent', text: 'transparent', around: 'transparent', area: 'transparent' },
+  ghost: { site: 'transparent', edge: 'rgba(234,242,249,0.12)', road: 'transparent', roadEdge: 'transparent', text: 'transparent', around: 'transparent', area: 'transparent' },
+  gold: { site: 'rgba(249,197,31,0.05)', edge: '#f9c51f', road: 'rgba(7,26,48,0.55)', roadEdge: 'transparent', text: 'transparent', around: 'transparent', area: 'transparent' },
 };
 
 const pts = (poly: Pt[]) => poly.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
@@ -98,7 +98,7 @@ export function PlanChart({
     const b = bbox(p.poly);
     const [cx, cy] = vertexCentre(p.poly);
     const dark = s === 'sold' || (s === 'reserved' && theme === 'dark');
-    const fill = theme === 'light' ? (s === 'sold' ? '#fff' : '#0d2844') : dark ? 'rgba(233,242,251,0.6)' : '#0d2844';
+    const fill = theme === 'light' ? (s === 'sold' ? '#fff' : '#0d2844') : dark ? 'rgba(234,242,249,0.6)' : '#0d2844';
     const small = Math.min(b.x1 - b.x0, b.y1 - b.y0) < 12;
     // shallow plots (9 and 10 at Kangai Nagar): lift the number so the area fits under it
     const lift = b.y1 - b.y0 < 13 ? 1.3 : 0.6;
@@ -219,7 +219,7 @@ export function PlanChart({
         const s = plotState(p.no);
         const interactive = Boolean(onPick) && (s === 'available' || s === 'selected' || theme === 'light');
         const pulse = theme === 'mini' && p.no % 7 === 3;
-        const goldStroke = gold ? { stroke: '#fde28f', strokeOpacity: 0.9, strokeWidth: bold ? 0.6 : 0.32 } : null;
+        const goldStroke = gold ? { stroke: '#f9c51f', strokeOpacity: 0.9, strokeWidth: bold ? 0.6 : 0.32 } : null;
         return (
           <g
             key={p.no}
@@ -242,7 +242,7 @@ export function PlanChart({
               stroke={theme === 'light' && selected.includes(p.no) ? '#f9c51f' : s === 'selected' ? '#fff3d0' : 'transparent'}
               strokeWidth={theme === 'light' && selected.includes(p.no) ? 0.8 : s === 'selected' ? 0.55 : 0.4}
               strokeLinejoin="round"
-              style={s === 'selected' && theme === 'dark' ? { filter: 'drop-shadow(0 0 1.2px rgba(253,226,143,0.9))' } : undefined}
+              style={s === 'selected' && theme === 'dark' ? { filter: 'drop-shadow(0 0 1.2px rgba(249,197,31,0.9))' } : undefined}
               {...goldStroke}
             />
             {!deco && plotLabel(p)}
@@ -256,7 +256,7 @@ export function PlanChart({
           {/* entrance */}
           <g transform={`translate(${gate[0].toFixed(2)} ${gate[1].toFixed(2)})`}>
             <rect x={-6.4} y={-1.6} width={12.8} height={3.2} rx={1.6} fill={theme === 'dark' ? 'rgba(249,197,31,0.18)' : 'rgba(249,197,31,0.22)'} stroke="rgba(249,197,31,0.7)" strokeWidth={0.15} />
-            <text textAnchor="middle" dominantBaseline="middle" y={0.1} fontSize={1.5} fontWeight={700} letterSpacing={0.35} fill={theme === 'dark' ? '#fde28f' : '#7a5900'}>
+            <text textAnchor="middle" dominantBaseline="middle" y={0.1} fontSize={1.5} fontWeight={700} letterSpacing={0.35} fill={theme === 'dark' ? '#f9c51f' : '#7a5900'}>
               ENTRANCE
             </text>
           </g>

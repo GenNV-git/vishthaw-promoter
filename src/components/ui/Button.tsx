@@ -16,9 +16,9 @@ const variants = {
   primary,
   // kept for older call sites: "navy" now means the brand-blue primary
   navy: primary,
-  gold: 'bg-gold-500 text-navy-950 shadow-[0_10px_24px_-10px_rgba(224,168,0,0.7)] hover:-translate-y-0.5 hover:bg-gold-400',
+  gold: 'bg-gold-500 text-navy-950 shadow-[0_10px_24px_-10px_rgba(249,197,31,0.7)] hover:-translate-y-0.5 hover:bg-gold-400',
   outlineLight: 'border border-white/50 bg-white/5 text-white backdrop-blur hover:bg-white hover:text-brand-700',
-  outlineDark: 'border-2 border-brand-600 text-brand-600 hover:bg-brand-600 hover:text-white',
+  outlineDark: 'border-2 border-brand-600 bg-white text-brand-600 hover:bg-brand-600 hover:text-white',
   white: 'bg-white text-navy-900 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 hover:bg-sand-100',
   ghost: 'px-2 text-brand-600 hover:text-brand-700',
 } as const;

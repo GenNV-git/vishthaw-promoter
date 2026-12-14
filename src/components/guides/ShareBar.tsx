@@ -10,7 +10,7 @@ export function ShareBar({ url, title, tone = 'dark', className }: { url: string
   const dark = tone === 'dark';
   const btn = cn(
     'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors',
-    dark ? 'glass-dark text-white hover:bg-white/15' : 'bg-white text-brand-700 ring-1 ring-brand-600/25 hover:bg-brand-600 hover:text-white'
+    dark ? 'glass-dark text-white hover:bg-white/15' : 'bg-white text-brand-600 ring-1 ring-brand-600/35 hover:bg-brand-600 hover:text-white'
   );
   const copy = async () => {
     try {

@@ -54,7 +54,7 @@ export function PrepaymentCalculator() {
           <LineChart
             labels={Array.from({ length: len }, (_, i) => (i === 0 ? 'Today' : `Yr ${i}`))}
             series={[
-              { name: 'Loan left, as it is', color: '#9FB4CC', values: pad(r.before.yearly) },
+              { name: 'Loan left, as it is', color: '#106CB6', values: pad(r.before.yearly) },
               { name: 'With part-payment', color: '#F9C51F', values: pad(r.after.yearly) },
             ]}
           />

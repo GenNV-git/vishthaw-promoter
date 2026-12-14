@@ -51,10 +51,10 @@ const COLORS = {
   slab: '#15253f',
   road: '#262f3f',
   kerb: '#b9a77a',
-  centre: '#fde28f',
-  available: '#e9f2fb',
+  centre: '#f9c51f',
+  available: '#eaf2f9',
   hover: '#fff6df',
-  selected: '#d4ae57',
+  selected: '#f9c51f',
   reserved: '#5f6f86',
   sold: '#3a4559',
   canal: '#1c4a66',
@@ -214,7 +214,7 @@ function PlotMesh({
 
   const dark = state === 'sold' || state === 'reserved';
   const tex = useMemo(
-    () => textTexture(plotLabel(plot), { color: dark ? 'rgba(233,242,251,0.85)' : '#0d2844', size: plotLabel(plot).length > 2 ? 112 : 132 }),
+    () => textTexture(plotLabel(plot), { color: dark ? 'rgba(234,242,249,0.85)' : '#0d2844', size: plotLabel(plot).length > 2 ? 112 : 132 }),
     [plot, dark]
   );
   useEffect(() => () => tex.dispose(), [tex]);
@@ -300,7 +300,7 @@ function Site({ layout, map }: { layout: SiteLayout; map: Mapper }) {
   }, [layout, map]);
 
   // Road names laid on the asphalt
-  const labels = useMemo(() => roadTags(layout.roads, map, 0.43, 'rgba(253,226,143,0.72)'), [layout, map]);
+  const labels = useMemo(() => roadTags(layout.roads, map, 0.43, 'rgba(249,197,31,0.72)'), [layout, map]);
   useEffect(() => () => labels.forEach((l) => l.tex.dispose()), [labels]);
 
   return (
@@ -368,13 +368,13 @@ function Surroundings({ layout, map }: { layout: SiteLayout; map: Mapper }) {
     const areas = sur.areas.map((a) => ({ key: a.key, g: extrude(a.poly, map, 0.05) }));
     const lines = new THREE.Group();
     sur.roads.forEach((r) => {
-      lines.add(lineObject([...r.poly, r.poly[0]].map((p) => toV3(map, p, 0.16)), '#fde28f', { opacity: 0.35 }));
-      if (r.centreline) lines.add(lineObject(r.centreline.map((p) => toV3(map, p, 0.15)), '#e9f2fb', { dashed: true, opacity: 0.32 }));
+      lines.add(lineObject([...r.poly, r.poly[0]].map((p) => toV3(map, p, 0.16)), '#f9c51f', { opacity: 0.35 }));
+      if (r.centreline) lines.add(lineObject(r.centreline.map((p) => toV3(map, p, 0.15)), '#eaf2f9', { dashed: true, opacity: 0.32 }));
     });
     sur.areas.forEach((a) => lines.add(lineObject([...a.poly, a.poly[0]].map((p) => toV3(map, p, 0.08)), '#4f6b5a', { opacity: 0.5 })));
     const tags = [
-      ...roadTags(sur.roads, map, 0.17, 'rgba(233,242,251,0.62)'),
-      ...sur.areas.filter((a) => a.tag).map((a) => makeTag(a.label, a.tag!, map, 0.09, 'rgba(233,242,251,0.5)')),
+      ...roadTags(sur.roads, map, 0.17, 'rgba(234,242,249,0.62)'),
+      ...sur.areas.filter((a) => a.tag).map((a) => makeTag(a.label, a.tag!, map, 0.09, 'rgba(234,242,249,0.5)')),
     ];
     return { roads, areas, lines, tags };
   }, [sur, map]);
@@ -437,16 +437,16 @@ function FrontRoadBody({ front, map }: { front: NonNullable<SiteLayout['frontRoa
 
   const lines = useMemo(() => {
     const g = new THREE.Group();
-    g.add(lineObject(parts.edgeA, '#fde28f', { opacity: 0.55 }));
-    g.add(lineObject(parts.edgeB, '#fde28f', { opacity: 0.55 }));
-    g.add(lineObject(parts.centre, '#e9f2fb', { dashed: true, opacity: 0.35 }));
+    g.add(lineObject(parts.edgeA, '#f9c51f', { opacity: 0.55 }));
+    g.add(lineObject(parts.edgeB, '#f9c51f', { opacity: 0.55 }));
+    g.add(lineObject(parts.centre, '#eaf2f9', { dashed: true, opacity: 0.35 }));
     return g;
   }, [parts]);
 
   const names = useMemo(
     () => [
-      { tex: textTexture(`← ${front.westTo.toUpperCase()}`, { color: 'rgba(233,242,251,0.8)', size: 60, width: 1024, height: 128, weight: 600, letter: 5 }), p: parts.west },
-      { tex: textTexture(`${front.eastTo.toUpperCase()} →`, { color: 'rgba(233,242,251,0.8)', size: 60, width: 1024, height: 128, weight: 600, letter: 5 }), p: parts.east },
+      { tex: textTexture(`← ${front.westTo.toUpperCase()}`, { color: 'rgba(234,242,249,0.8)', size: 60, width: 1024, height: 128, weight: 600, letter: 5 }), p: parts.west },
+      { tex: textTexture(`${front.eastTo.toUpperCase()} →`, { color: 'rgba(234,242,249,0.8)', size: 60, width: 1024, height: 128, weight: 600, letter: 5 }), p: parts.east },
     ],
     [front, parts]
   );
@@ -479,7 +479,7 @@ function FrontRoadBody({ front, map }: { front: NonNullable<SiteLayout['frontRoa
 
 /* ------------------------------ entrance ------------------------------ */
 
-const ARCH_BLUE = '#223f8c'; // the arch panels at the site
+const ARCH_BLUE = '#106cb6'; // the arch panels at the site
 const GATE_BLUE = '#1c2d66';
 
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, srgb = true) {
@@ -550,7 +550,7 @@ function columnTextures(field = false) {
       g.font = '700 26px system-ui, sans-serif';
       g.textAlign = 'center';
       'WELCOME'.split('').forEach((ch, i) => g.fillText(ch, 64, 40 + i * 28));
-      g.fillStyle = '#1a3f86';
+      g.fillStyle = '#106cb6';
       g.fillRect(14, 330, 100, 34);
       g.fillStyle = '#fff';
       g.font = '700 15px system-ui, sans-serif';
@@ -598,7 +598,7 @@ function signTextures(width: number, height: number, name?: NameOutline, lines?:
     // round emblem
     g.beginPath();
     g.arc(px - H * 0.02, H / 2, H * 0.17, 0, Math.PI * 2);
-    g.fillStyle = glow ? '#888' : '#fde28f';
+    g.fillStyle = glow ? '#888' : '#f9c51f';
     g.fill();
     g.lineWidth = H * 0.025;
     g.strokeStyle = white;
@@ -624,7 +624,7 @@ function signTextures(width: number, height: number, name?: NameOutline, lines?:
       }
       g.fillText(a, cx, H * 0.4);
       g.font = `700 ${Math.round(fs * 0.62)}px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
-      g.fillStyle = glow ? '#fff' : '#fde28f';
+      g.fillStyle = glow ? '#fff' : '#f9c51f';
       g.fillText(b, cx, H * 0.74);
       return;
     }
@@ -1396,7 +1396,7 @@ function PickPin({ plot, map, motion }: { plot: LayoutPlot; map: Mapper; motion:
       </group>
       <mesh ref={ring} position={[0, 0.3 + 1.06 * HEIGHT.selected + 0.08, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
         <ringGeometry args={[2.2, 2.7, 48]} />
-        <meshBasicMaterial color="#fde28f" transparent opacity={0} depthWrite={false} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#f9c51f" transparent opacity={0} depthWrite={false} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );

@@ -304,7 +304,7 @@ export function LocationBoard({
                       viewport={{ once: true, amount: 0.4 }}
                     >
                       <motion.span
-                        className="relative z-10 grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold-400 via-gold-500 to-gold-700 text-white shadow-[0_10px_20px_-10px_rgba(224,168,0,0.9)] ring-4 ring-[#fdfbf6] sm:h-11 sm:w-11"
+                        className="relative z-10 grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold-400 via-gold-500 to-gold-700 text-white shadow-[0_10px_20px_-10px_rgba(249,197,31,0.9)] ring-4 ring-[#fdfbf6] sm:h-11 sm:w-11"
                         variants={{
                           hidden: { opacity: 0, scale: reduce ? 1 : 0.6 },
                           show: { opacity: 1, scale: 1, transition: { duration: 0.5, delay: gi * 0.04, ease: MOTION_GLOBAL.ease } },

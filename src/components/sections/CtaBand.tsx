@@ -17,7 +17,7 @@ export function CtaBand({
   return (
     <section className="relative bg-white py-16 md:py-24">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 px-6 py-12 text-white shadow-[0_40px_80px_-40px_rgba(16,108,182,0.85)] sm:px-12 sm:py-16">
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-500 via-brand-600 to-brand-600 px-6 py-12 text-white shadow-[0_40px_80px_-40px_rgba(16,108,182,0.85)] sm:px-12 sm:py-16">
           <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10" />
           <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full border-[36px] border-white/[0.06]" />
           <div aria-hidden className="absolute -bottom-28 left-1/3 -z-10 h-64 w-64 rounded-full bg-gold-400/20 blur-3xl" />

@@ -110,7 +110,7 @@ function PlotSketch({ l, w, unit }: { l: number; w: number; unit: string }) {
   const y = (H - ph) / 2;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[320px]" aria-hidden>
-      <rect x={x} y={y} width={pw} height={ph} rx="4" fill="rgb(249 197 31 / 0.18)" stroke="#E0A800" strokeWidth="2" />
+      <rect x={x} y={y} width={pw} height={ph} rx="4" fill="rgb(249 197 31 / 0.18)" stroke="#F9C51F" strokeWidth="2" />
       <text x={W / 2} y={y - 6} textAnchor="middle" fontSize="11" fill="#0D2844" fontWeight="600">
         {l} {unit}
       </text>

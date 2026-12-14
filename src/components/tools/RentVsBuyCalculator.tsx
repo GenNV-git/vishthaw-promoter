@@ -60,7 +60,7 @@ export function RentVsBuyCalculator() {
             labels={r.buyNw.map((_, i) => (i === 0 ? 'Today' : `Yr ${i}`))}
             series={[
               { name: 'If you buy', color: '#F9C51F', values: r.buyNw },
-              { name: 'If you rent and invest', color: '#9FB4CC', values: r.rentNw },
+              { name: 'If you rent and invest', color: '#106CB6', values: r.rentNw },
             ]}
           />
           <Rows

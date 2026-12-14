@@ -107,7 +107,7 @@ export function RouteMap({ className }: { className?: string }) {
           <text x="470" y="619" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="var(--font-body)">
             Green Paradise
           </text>
-          <text x="470" y="638" textAnchor="middle" fontSize="12" fill="#FDE28F" fontFamily="var(--font-body)">
+          <text x="470" y="638" textAnchor="middle" fontSize="12" fill="#F9C51F" fontFamily="var(--font-body)">
             Thimmavaram, Chengalpattu
           </text>
         </g>

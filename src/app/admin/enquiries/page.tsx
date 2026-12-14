@@ -24,7 +24,7 @@ import type { Enquiry, EnquiryStatus, Project } from '@/lib/firebase/types';
 const STATUSES: EnquiryStatus[] = ['new', 'contacted', 'closed'];
 
 const STATUS_STYLE: Record<EnquiryStatus, string> = {
-  new: 'bg-gold-500/20 text-brand-700',
+  new: 'bg-gold-500/20 text-brand-600',
   contacted: 'bg-blue-100 text-blue-800',
   closed: 'bg-navy-900/5 text-charcoal-700',
 };
@@ -145,12 +145,12 @@ export default function AdminEnquiriesPage() {
                   <div className="mt-2 flex flex-wrap gap-4 text-sm">
                     <a
                       href={`tel:${e.mobileNumber}`}
-                      className="text-brand-700 hover:underline"
+                      className="text-brand-600 hover:underline"
                     >
                       {formatIndianMobile(e.mobileNumber)}
                     </a>
                     {e.email && (
-                      <a href={`mailto:${e.email}`} className="text-brand-700 hover:underline">
+                      <a href={`mailto:${e.email}`} className="text-brand-600 hover:underline">
                         {e.email}
                       </a>
                     )}
@@ -164,7 +164,7 @@ export default function AdminEnquiriesPage() {
                   {e.visitor && (
                     <div className="mt-2.5 rounded-lg border border-navy-900/10 bg-ivory-200/60 px-3 py-2 text-[13px] leading-relaxed text-charcoal-700">
                       <p className="flex flex-wrap items-center gap-x-1.5 text-navy-900">
-                        <Globe2 size={13} className="text-brand-700" />
+                        <Globe2 size={13} className="text-brand-600" />
                         <strong className="font-semibold">{placeLine(e.visitor)}</strong>
                         <span className="text-charcoal-500">(approx., from IP{e.visitor.ip ? ` ${e.visitor.ip}` : ''})</span>
                       </p>
@@ -179,7 +179,7 @@ export default function AdminEnquiriesPage() {
 
                   {e.distanceCheck && (
                     <p className="mt-2.5 inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-gold-500/15 px-3 py-1 text-[13px] text-navy-900">
-                      <MapPin size={13} className="text-brand-700" />
+                      <MapPin size={13} className="text-brand-600" />
                       Coming from <strong className="font-semibold">{e.distanceCheck.place}</strong>
                       <span className="text-charcoal-700">
                         · {e.distanceCheck.mode === 'straight' ? '≈' : ''}

@@ -8,7 +8,7 @@ import { layoutForProject } from '@/lib/layouts';
 const STATUS: Record<string, { label: string; dot: string }> = {
   ongoing: { label: 'Ongoing', dot: 'bg-emerald-400' },
   completed: { label: 'Completed', dot: 'bg-gold-400' },
-  upcoming: { label: 'Upcoming', dot: 'bg-sky-300' },
+  upcoming: { label: 'Upcoming', dot: 'bg-brand-600' },
 };
 
 type CardProject = Pick<Project, 'id' | 'name' | 'location' | 'coverImage' | 'status' | 'category' | 'description'>;

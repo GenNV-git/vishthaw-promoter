@@ -49,8 +49,8 @@ export function LayoutIllustration({ className, tilt = true }: { className?: str
               const marked = (r + c) % 4 === 1;
               return (
                 <g key={`${r}-${c}`}>
-                  <rect x={x} y={y} width="60" height="92" rx="5" fill={marked ? '#FDE28F' : 'url(#li-plot)'} stroke={marked ? '#E0A800' : '#CFC5B3'} strokeWidth="1.5" />
-                  <rect x={x + 4} y={y + 4} width="52" height="84" rx="3" fill="none" stroke={marked ? '#E0A800' : '#E5DED1'} strokeDasharray="3 3" />
+                  <rect x={x} y={y} width="60" height="92" rx="5" fill={marked ? '#F9C51F' : 'url(#li-plot)'} stroke={marked ? '#F9C51F' : '#CFC5B3'} strokeWidth="1.5" />
+                  <rect x={x + 4} y={y + 4} width="52" height="84" rx="3" fill="none" stroke={marked ? '#F9C51F' : '#E5DED1'} strokeDasharray="3 3" />
                 </g>
               );
             })

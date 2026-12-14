@@ -20,7 +20,7 @@ import type { Project } from '@/lib/firebase/types';
 import { PlanChart } from '@/components/plots/PlanChart';
 
 const STYLE: Record<PlotStatus, string> = {
-  available: 'border-navy-900/15 bg-[#e9f2fb] text-navy-900',
+  available: 'border-navy-900/15 bg-[#eaf2f9] text-navy-900',
   reserved: 'border-amber-500 bg-amber-200 text-amber-900',
   sold: 'border-slate-700 bg-slate-600 text-white',
 };

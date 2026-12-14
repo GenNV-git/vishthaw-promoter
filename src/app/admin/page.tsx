@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
       <p className="mt-6 text-sm text-charcoal-500">
         Reading time counts only while a brochure is actually visible on screen —
         time in a background tab is excluded. See{' '}
-        <Link href="/admin/leads" className="text-brand-700 underline">
+        <Link href="/admin/leads" className="text-brand-600 underline">
           Leads
         </Link>{' '}
         for per-person activity.

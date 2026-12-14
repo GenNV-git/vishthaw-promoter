@@ -98,7 +98,7 @@ export function BrochureLibrary({
         {/* ambient glass backdrop */}
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="orb absolute -left-32 top-10 h-[420px] w-[420px] rounded-full bg-gold-500/20 blur-[110px]" />
-          <div className="orb slow absolute -right-24 bottom-0 h-[460px] w-[460px] rounded-full bg-[#2f5aa8]/25 blur-[120px]" />
+          <div className="orb slow absolute -right-24 bottom-0 h-[460px] w-[460px] rounded-full bg-[#106cb6]/25 blur-[120px]" />
           <GridPattern className="text-ivory-100/[0.035]" id="brochure-grid" />
         </div>
 

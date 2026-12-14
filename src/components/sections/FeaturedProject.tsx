@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { AutoSwiper, type SwipeSlide } from '@/components/ui/AutoSwiper';
 import { GreenParadiseLogo } from '@/components/brand/GreenParadiseLogo';
+import { LeafSprig } from '@/components/brand/Leaf';
 
 /** Real Green Paradise photos, each saved as an exact 4:3 frame (960 x 720). */
 const PHOTOS: SwipeSlide[] = [
@@ -46,12 +47,14 @@ export function FeaturedProject({
   const tel = phone ? `tel:${phone.replace(/\s/g, '')}` : undefined;
 
   return (
-    <section id="featured-project" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#f2f7fc] to-white py-20 md:py-28">
+    <section id="featured-project" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#eff5fa] to-white py-14 md:py-24">
       {/* light backdrop: masked chevrons and soft logo-blue and gold glows */}
       <div aria-hidden className="bg-chevrons absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_80%_70%_at_85%_10%,#000_10%,transparent_70%)]" />
       <div aria-hidden className="absolute -right-40 -top-48 -z-10 h-[30rem] w-[30rem] rounded-full bg-brand-500/[0.12] blur-3xl" />
       <div aria-hidden className="absolute -bottom-56 -left-48 -z-10 h-[32rem] w-[32rem] rounded-full bg-gold-500/[0.10] blur-3xl" />
-      <div aria-hidden className="absolute left-[8%] top-[18%] -z-10 h-72 w-72 rounded-full bg-emerald-500/[0.07] blur-3xl" />
+      <div aria-hidden className="absolute left-[8%] top-[18%] -z-10 h-72 w-72 rounded-full bg-emerald-500/[0.09] blur-3xl" />
+      <LeafSprig id="fp-leaf" className="absolute -left-3 bottom-6 -z-10 w-20 opacity-30 sm:w-28 lg:bottom-10 lg:w-32" />
+      <LeafSprig id="fp-leaf2" flip className="absolute -right-3 top-6 -z-10 hidden w-24 opacity-20 lg:block" />
 
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
@@ -80,7 +83,7 @@ export function FeaturedProject({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
               <Eyebrow>Ongoing project</Eyebrow>
-              <span className="inline-flex items-center gap-2 rounded-full bg-brand-600/10 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-600/20">
+              <span className="inline-flex items-center gap-2 rounded-full bg-brand-600/[0.14] px-3 py-1 text-xs font-semibold text-brand-600 ring-1 ring-brand-600/30">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500/60 motion-reduce:hidden" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
@@ -134,7 +137,7 @@ export function FeaturedProject({
               <p data-reveal="up" style={{ ['--d' as string]: '460ms' }} className="mt-6 flex items-center gap-2 text-sm text-charcoal-500">
                 <Phone size={15} className="text-brand-600" />
                 Questions? Call
-                <a href={tel} className="font-semibold text-brand-700 underline-offset-4 hover:text-brand-600 hover:underline">
+                <a href={tel} className="font-semibold text-brand-600 underline-offset-4 hover:text-brand-600 hover:underline">
                   {phone}
                 </a>
               </p>

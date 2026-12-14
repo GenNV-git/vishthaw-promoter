@@ -34,7 +34,7 @@ export function ProjectVisual({
     <div className={cn('relative overflow-hidden bg-navy-900', className)}>
       {!src && layout ? (
         <div className={cn('absolute inset-0 bg-[radial-gradient(110%_80%_at_50%_100%,#164c80_0%,#0d2844_50%,#071a30_100%)]', imgClassName)}>
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(rgba(253,226,143,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(253,226,143,0.05)_1px,transparent_1px)] bg-[size:24px_24px]" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(rgba(249,197,31,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(249,197,31,0.05)_1px,transparent_1px)] bg-[size:24px_24px]" />
           <div className="absolute inset-x-[10%] bottom-[1%] top-[50%] flex items-center [transform:perspective(900px)_rotateX(46deg)_rotateZ(-12deg)]">
             <PlanChart layout={layout} theme="gold" />
           </div>

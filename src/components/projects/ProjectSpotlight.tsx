@@ -35,14 +35,14 @@ export function ProjectSpotlight({
 
   return (
     <section id="PROJECT-SPOTLIGHT" className="relative overflow-hidden bg-ivory-200 py-20 md:py-28">
-      <GridPattern className="text-brand-700/[0.06]" id="spot-grid" />
+      <GridPattern className="text-brand-600/[0.06]" id="spot-grid" />
       <Container className="relative">
         <div className="mx-auto max-w-3xl text-center">
-          <p data-reveal="up" className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-700">
+          <p data-reveal="up" className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-600">
             Spotlight · {name}
           </p>
           <h2 data-reveal="up" style={d(80)} className="h-section mt-5 text-navy-900">
-            Walk the layout <em className="font-normal text-brand-700">before you visit</em>
+            Walk the layout <em className="font-normal text-brand-600">before you visit</em>
           </h2>
           <p data-reveal="up" style={d(140)} className="t-lead mx-auto mt-5 max-w-2xl text-charcoal-700">
             {name} is the first Vishthaw layout you can explore plot by plot online, built from its approved plan, with a location
@@ -122,7 +122,7 @@ export function ProjectSpotlight({
                 </span>
               </Link>
               <div className="flex flex-1 flex-col p-7 sm:p-9">
-                <p className="flex items-center gap-2 text-sm text-brand-700">
+                <p className="flex items-center gap-2 text-sm text-brand-600">
                   <Navigation size={15} /> Location &amp; distances
                 </p>
                 <h3 className="mt-2 font-display text-[28px] leading-tight text-navy-900 sm:text-[32px]">Everything nearby, measured</h3>

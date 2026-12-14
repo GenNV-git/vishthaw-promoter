@@ -293,7 +293,7 @@ export default function AdminProjectsPage() {
                       onClick={() => toggleAmenity(a.id)}
                       className={`rounded-full border px-3.5 py-1.5 text-xs ${
                         draft.amenities.includes(a.id)
-                          ? 'border-gold-500 bg-gold-500/15 text-brand-700'
+                          ? 'border-gold-500 bg-gold-500/15 text-brand-600'
                           : 'border-navy-900/20 text-charcoal-700'
                       }`}
                     >
@@ -329,7 +329,7 @@ export default function AdminProjectsPage() {
 
             {/* live preview, the same card the website shows */}
             <div className="mt-7 rounded-xl bg-sand-100 p-5 sm:p-6">
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700">Preview on the website</p>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600">Preview on the website</p>
               <div className="pointer-events-none max-w-[340px]" aria-hidden>
                 <ProjectCard project={{ ...draft, id: editingId ?? 'new', name: draft.name || 'Project name' }} />
               </div>
@@ -368,7 +368,7 @@ export default function AdminProjectsPage() {
                   {p.status}
                 </span>
                 {layoutForProject(p) && (
-                  <span className="ml-1.5 mt-1.5 inline-flex items-center gap-1 rounded bg-gold-500/15 px-2 py-0.5 text-[11px] font-medium text-gold-800">
+                  <span className="ml-1.5 mt-1.5 inline-flex items-center gap-1 rounded bg-gold-500/15 px-2 py-0.5 text-[11px] font-medium text-gold-700">
                     <Box size={11} /> 3D plot picker
                   </span>
                 )}

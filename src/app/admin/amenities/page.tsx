@@ -203,7 +203,7 @@ export default function AdminAmenitiesPage() {
 
             {/* live preview, the same card the website shows */}
             <div className="mt-7 rounded-xl bg-ivory-100 p-5 sm:p-6">
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700">Preview on the website</p>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600">Preview on the website</p>
               <ul className="max-w-[420px]">
                 <AmenityCard
                   item={{

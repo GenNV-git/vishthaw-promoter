@@ -30,8 +30,7 @@ export interface SwipeSlide {
  * bar's CSS animation ends, so the bar and the slides always pause together.
  *
  * - `banner`: shown uncropped at its own shape. On phones it fills the width
- *   edge to edge with only three small progress dots in a glass pill on the
- *   top corner; on computers a slim light control bar sits underneath and
+ *   edge to edge with only thin story-style progress bars along the top edge; on computers a slim light control bar sits underneath and
  *   glass arrows appear on hover. Nothing else covers the artwork.
  * - `card`: rounded photo frame with a caption, progress bars underneath.
  *
@@ -74,7 +73,7 @@ export function AutoSwiper({
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [near, setNear] = useState(!!priority);
+  const [near, setNear] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -84,6 +83,8 @@ export function AutoSwiper({
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean; locked: boolean } | null>(null);
   const suppressClick = useRef(false);
   const lastIndex = useRef(0);
+  // Slides whose photo has been put on the page (current, previous, next, and any shown before).
+  const seen = useRef(new Set<number>());
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -249,7 +250,8 @@ export function AutoSwiper({
           if (pd < -n / 2) pd += n;
           const jump = Math.abs(d - pd) > 1; // wrapping round behind the frame: no animation
           const active = d === 0;
-          const img = (
+          if (Math.abs(d) <= 1) seen.current.add(k);
+          const img = seen.current.has(k) && (
             <Image
               src={s.src}
               alt={s.alt}
@@ -304,10 +306,11 @@ export function AutoSwiper({
         {badge && <div className="pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">{badge}</div>}
         {n > 1 && arrows}
         {dark && n > 1 && (
-          <div className="absolute right-2 top-2 z-10 flex items-center gap-1 rounded-full bg-navy-950/30 px-2 py-1.5 ring-1 ring-white/25 backdrop-blur-md sm:right-3 sm:top-3 lg:hidden" aria-hidden>
+          // phones/tablets: thin story-style bars along the top edge, clear of the artwork's text
+          <div className="pointer-events-none absolute inset-x-2.5 top-2 z-10 flex gap-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] lg:hidden" aria-hidden>
             {slides.map((s, k) => (
-              <span key={s.src} className="w-4 sm:w-5">
-                {progress(k, 'bg-white/45')}
+              <span key={s.src} className="flex-1">
+                {progress(k, 'bg-white/50')}
               </span>
             ))}
           </div>

@@ -187,7 +187,7 @@ export default function VastuWestFacingGuide() {
       />
 
       {/* ============================== HERO ============================== */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#f2f7fc] to-[#eaf2fa] pb-14 pt-[104px] md:pb-20 lg:pt-[128px]">
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#f3f7fb] to-[#ebf2f9] pb-14 pt-[104px] md:pb-20 lg:pt-[128px]">
         <div aria-hidden className="absolute -left-40 bottom-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#f08a3c]/[0.10] blur-3xl" />
         <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-brand-500/[0.14] blur-3xl" />
         <div aria-hidden className="bg-chevrons absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_70%_70%_at_80%_0%,#000_10%,transparent_70%)]" />
@@ -197,11 +197,11 @@ export default function VastuWestFacingGuide() {
             <ChevronRight size={14} aria-hidden />
             <Link href="/guides" className="hover:text-brand-600">Guides</Link>
             <ChevronRight size={14} aria-hidden />
-            <span className="font-medium text-brand-700">Vastu for west-facing homes</span>
+            <span className="font-medium text-brand-600">Vastu for west-facing homes</span>
           </nav>
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
             <div className="min-w-0">
-              <span className="inline-flex items-center gap-2 rounded-full bg-brand-600/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 ring-1 ring-brand-600/20">
+              <span className="inline-flex items-center gap-2 rounded-full bg-brand-600/[0.14] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-600 ring-1 ring-brand-600/30">
                 <Compass size={14} /> Buyer guide · Vastu
               </span>
               <h1 className="mt-5 font-display text-[clamp(34px,5vw,58px)] font-semibold leading-[1.04] tracking-[-0.01em] text-navy-900">
@@ -405,7 +405,7 @@ export default function VastuWestFacingGuide() {
                 <ol className="mt-7 grid gap-3 sm:grid-cols-2">
                   {CHECKLIST.map(({ Icon, title, text }, i) => (
                     <li key={title} data-reveal="up" style={{ ['--d' as string]: `${(i % 2) * 80}ms` }} className="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-navy-900/5 sm:p-5">
-                      <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                      <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-600/[0.14] text-brand-600">
                         <Icon size={18} />
                         <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-brand-600 text-[10px] font-bold text-white">{i + 1}</span>
                       </span>
@@ -438,9 +438,9 @@ export default function VastuWestFacingGuide() {
                 <SectionHead id="colours" n={8} title="Colours and finishing touches" />
                 <div className="mt-7 grid gap-4 sm:grid-cols-3">
                   {[
-                    { Icon: Palette, title: 'Front & exterior', text: 'Light, reflective shades such as white, cream, pale grey or sky blue keep the west face cooler and suit Varuna’s water element.', swatch: ['#ffffff', '#f3ead7', '#dfe5ea', '#cfe3f3'] },
+                    { Icon: Palette, title: 'Front & exterior', text: 'Light, reflective shades such as white, cream, pale grey or sky blue keep the west face cooler and suit Varuna’s water element.', swatch: ['#ffffff', '#f3ead7', '#dfe5ea', '#d1e3f1'] },
                     { Icon: Waves, title: 'Inside', text: 'Keep the north-east the lightest part of the house. Earthy beige, terracotta or soft brown suit the south-west master bedroom.', swatch: ['#f7f3ea', '#e8d6b8', '#c98a5c', '#8a5a3c'] },
-                    { Icon: Trees, title: 'Garden & light', text: 'Taller trees on the south and west give shade; keep tulsi and small plants to the north-east or east. Light the entrance well at dusk.', swatch: ['#2f6b45', '#4f9e63', '#9fd3a6', '#f1d78f'] },
+                    { Icon: Trees, title: 'Garden & light', text: 'Taller trees on the south and west give shade; keep tulsi and small plants to the north-east or east. Light the entrance well at dusk.', swatch: ['#2f6b45', '#4f9e63', '#9fd3a6', '#f9c51f'] },
                   ].map(({ Icon, title, text, swatch }) => (
                     <div key={title} className="rounded-2xl bg-white p-5 ring-1 ring-navy-900/5">
                       <Icon size={20} className="text-brand-600" />
@@ -457,7 +457,7 @@ export default function VastuWestFacingGuide() {
               </div>
 
               {/* CTA */}
-              <div className="relative isolate mt-16 overflow-hidden rounded-[26px] bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 p-7 text-white shadow-[0_40px_70px_-40px_rgba(16,108,182,0.9)] sm:p-10">
+              <div className="relative isolate mt-16 overflow-hidden rounded-[26px] bg-gradient-to-br from-brand-500 via-brand-600 to-brand-600 p-7 text-white shadow-[0_40px_70px_-40px_rgba(16,108,182,0.9)] sm:p-10">
                 <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-60" />
                 <div aria-hidden className="absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-gold-400/25 blur-3xl" />
                 <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-gold-300">Plan your home with us</p>
@@ -518,7 +518,7 @@ export default function VastuWestFacingGuide() {
                     { href: '/tools', label: 'Land area & stamp duty tools' },
                     { href: '/brochures', label: 'Green Paradise brochure' },
                   ].map((l) => (
-                    <Link key={l.href} href={l.href} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-brand-700 ring-1 ring-brand-600/25 transition-colors hover:bg-brand-600 hover:text-white">
+                    <Link key={l.href} href={l.href} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-brand-600 ring-1 ring-brand-600/35 transition-colors hover:bg-brand-600 hover:text-white">
                       {l.label} <ArrowRight size={14} />
                     </Link>
                   ))}
