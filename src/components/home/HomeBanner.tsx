@@ -12,14 +12,14 @@ import { GP_BANNERS } from '@/lib/banners';
 export function HomeBanner({ projectHref }: { projectHref: string }) {
   const slides = GP_BANNERS.map((b) => ({ ...b, href: projectHref }));
   return (
-    <section aria-label="Green Paradise highlights" className="bg-navy-950 pt-[72px] lg:pt-[78px]">
-      <div className="mx-auto max-w-[1560px] lg:px-8 lg:pt-6">
+    <section aria-label="Green Paradise highlights" className="bg-white pt-[72px] lg:pt-[78px]">
+      <div className="mx-auto max-w-[1560px] lg:px-8 lg:pb-8 lg:pt-6">
         <AutoSwiper
           slides={slides}
           stayMs={3000}
           swipeMs={700}
           sizes="(min-width: 1560px) 1496px, (min-width: 1024px) calc(100vw - 64px), 100vw"
-          frameClassName="lg:rounded-[22px] lg:ring-1 lg:ring-white/10 lg:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
+          frameClassName="lg:rounded-[22px] lg:shadow-[0_30px_70px_-40px_rgba(13,40,68,0.55)]"
           priority
           label="Green Paradise banners"
           variant="banner"

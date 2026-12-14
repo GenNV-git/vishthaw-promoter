@@ -132,11 +132,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <CalendarCheck size={17} /> Book a site visit
             </Button>
             {plotLayout ? (
-              <Button href={`/projects/${project.id}/plots`} variant="outlineLight">
+              <Button href={`/projects/${project.id}/plots`} variant="outlineDark">
                 Choose a plot in 3D <ArrowRight size={17} />
               </Button>
             ) : (
-              <Button href="#brochure" variant="outlineLight">
+              <Button href="#brochure" variant="outlineDark">
                 Get the brochure <ArrowRight size={17} />
               </Button>
             )}

@@ -38,7 +38,10 @@ export const MEDIA = {
   masterLayoutHd: m('/img/green-paradise/master-layout-hd.webp', 1774, 2354, 'Green Paradise master layout: plot numbers, plot sizes in sq ft, 23, 30 and 40 ft roads and the park'),
   projectLogo: m('/img/green-paradise/logo.svg', 728, 160, 'Vishthaw Green Paradise'),
   mapsQr: m('/img/green-paradise/maps-qr.png', 396, 396, 'QR code that opens Green Paradise in Google Maps'),
-  founderPortrait: m('/img/founder/portrait.webp', 853, 1280, 'Karthikeyan K, Founder and Managing Director of Vishthaw Promoters'),
+  /** Office portrait cropped to 4:5 around his head and shoulders (no empty wall above). */
+  founderPortrait: m('/img/founder/portrait-fit.webp', 784, 980, 'Karthikeyan K, Founder and Managing Director of Vishthaw Promoters'),
+  /** Square face crop of the same portrait, for small round photos. */
+  founderFace: m('/img/founder/face.webp', 480, 480, 'Karthikeyan K, Founder and Managing Director of Vishthaw Promoters'),
   /** In the order the founder asked for: SIREF first, then the Taekwondo honour, then the CNI awards. */
   moments: [
     m('/img/founder/siref-speech.webp', 1400, 933, 'Karthikeyan K speaking at the SIREF real estate summit'),
@@ -61,6 +64,6 @@ export const MEDIA = {
 /** Looks up a photo's size by its path (for images coming from data). */
 export function mediaFor(src?: string): Media | undefined {
   if (!src) return undefined;
-  const all: Media[] = [MEDIA.entrance, MEDIA.layout3d, MEDIA.render, MEDIA.homeHero, MEDIA.map, MEDIA.masterLayout, MEDIA.masterLayoutHd, MEDIA.locationMap, MEDIA.brochureCover, MEDIA.founder, MEDIA.founderPortrait, MEDIA.award, ...MEDIA.site, ...MEDIA.moments, ...MEDIA.handover, ...MEDIA.registration];
+  const all: Media[] = [MEDIA.entrance, MEDIA.layout3d, MEDIA.render, MEDIA.homeHero, MEDIA.map, MEDIA.masterLayout, MEDIA.masterLayoutHd, MEDIA.locationMap, MEDIA.brochureCover, MEDIA.founder, MEDIA.founderPortrait, MEDIA.founderFace, MEDIA.award, ...MEDIA.site, ...MEDIA.moments, ...MEDIA.handover, ...MEDIA.registration];
   return all.find((m) => m.src === src);
 }

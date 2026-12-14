@@ -6,8 +6,8 @@ import { GreenParadiseLogo } from '@/components/brand/GreenParadiseLogo';
 
 /**
  * PROJECT SHOWCASE HEADER - the top of a flagship project's own page:
- * the project banners (3 s each, hover to hold), then a navy band with the
- * animated logo (transparent, light colours), the name, location,
+ * the project banners (3 s each, hover to hold), then a light Vishthaw-blue
+ * band with the animated logo in its own colours, the name, location,
  * status chips and the main actions.
  */
 export function ProjectShowcaseHeader({
@@ -25,14 +25,14 @@ export function ProjectShowcaseHeader({
 }) {
   return (
     <>
-      <section aria-label={`${name} highlights`} className="bg-navy-950 pt-[72px] lg:pt-[78px]">
-        <div className="mx-auto max-w-[1560px] lg:px-8 lg:pt-6">
+      <section aria-label={`${name} highlights`} className="bg-white pt-[72px] lg:pt-[78px]">
+        <div className="mx-auto max-w-[1560px] lg:px-8 lg:pb-8 lg:pt-6">
           <AutoSwiper
             slides={banners}
             stayMs={3000}
             swipeMs={700}
             sizes="(min-width: 1560px) 1496px, (min-width: 1024px) calc(100vw - 64px), 100vw"
-            frameClassName="lg:rounded-[22px] lg:ring-1 lg:ring-white/10 lg:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
+            frameClassName="lg:rounded-[22px] lg:shadow-[0_30px_70px_-40px_rgba(13,40,68,0.55)]"
             priority
             label={`${name} banners`}
             variant="banner"
@@ -40,28 +40,28 @@ export function ProjectShowcaseHeader({
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-navy-950 pb-20 pt-10 text-white md:pb-24 md:pt-14">
-        <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_70%_80%_at_80%_0%,#000_10%,transparent_70%)]" />
-        <div aria-hidden className="absolute -left-40 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-emerald-500/10 blur-3xl" />
-        <div aria-hidden className="absolute -right-32 top-10 -z-10 h-[26rem] w-[26rem] rounded-full bg-gold-500/[0.12] blur-3xl" />
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#f2f7fc] to-[#eaf2fa] pb-20 pt-6 md:pb-24 md:pt-10">
+        <div aria-hidden className="bg-chevrons absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_70%_80%_at_80%_0%,#000_10%,transparent_70%)]" />
+        <div aria-hidden className="absolute -left-40 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-emerald-500/[0.08] blur-3xl" />
+        <div aria-hidden className="absolute -right-32 top-10 -z-10 h-[26rem] w-[26rem] rounded-full bg-brand-500/[0.12] blur-3xl" />
         <Container>
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-white/55">
-            <Link href="/" className="transition-colors hover:text-white">Home</Link>
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-charcoal-500">
+            <Link href="/" className="transition-colors hover:text-brand-600">Home</Link>
             <ChevronRight size={14} aria-hidden />
-            <Link href="/projects" className="transition-colors hover:text-white">Projects</Link>
+            <Link href="/projects" className="transition-colors hover:text-brand-600">Projects</Link>
             <ChevronRight size={14} aria-hidden />
-            <span className="font-medium text-gold-300">{name}</span>
+            <span className="font-medium text-brand-700">{name}</span>
           </nav>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,470px)_1fr] lg:gap-16">
             <div className="mx-auto w-full max-w-[420px] lg:mx-0 lg:max-w-none">
-              <GreenParadiseLogo id="gpl-page" tone="light" animated title={name} />
+              <GreenParadiseLogo id="gpl-page" animated title={name} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-display text-[clamp(34px,4.6vw,56px)] font-semibold leading-[1.05] tracking-[-0.01em]">{name}</h1>
+              <h1 className="font-display text-[clamp(34px,4.6vw,56px)] font-semibold leading-[1.05] tracking-[-0.01em] text-navy-900">{name}</h1>
               {location && (
-                <p className="mt-4 flex items-start gap-2 text-white/75">
-                  <MapPin size={18} className="mt-0.5 shrink-0 text-gold-400" /> {location}
+                <p className="mt-4 flex items-start gap-2 font-medium text-charcoal-700">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-brand-600" /> {location}
                 </p>
               )}
               <div className="mt-6 flex flex-wrap gap-2">
@@ -70,11 +70,11 @@ export function ProjectShowcaseHeader({
                     key={c}
                     className={
                       i === 0
-                        ? 'inline-flex items-center gap-2 rounded-full bg-gold-500 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-navy-950'
-                        : 'glass-dark rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/85'
+                        ? 'inline-flex items-center gap-2 rounded-full bg-brand-600 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-[0_8px_18px_-8px_rgba(16,108,182,0.8)]'
+                        : 'rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-700 ring-1 ring-brand-600/20'
                     }
                   >
-                    {i === 0 && <span className="h-1.5 w-1.5 rounded-full bg-navy-950" />}
+                    {i === 0 && <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />}
                     {c}
                   </span>
                 ))}

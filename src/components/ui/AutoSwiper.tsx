@@ -29,11 +29,14 @@ export interface SwipeSlide {
  * Timing comes from the gold progress bar: the next slide shows when the
  * bar's CSS animation ends, so the bar and the slides always pause together.
  *
- * - `banner`: full width, shown uncropped at its own shape, with a slim
- *   control bar underneath (nothing covers the artwork) and glass arrows on hover.
+ * - `banner`: shown uncropped at its own shape. On phones it fills the width
+ *   edge to edge with only three small progress dots in a glass pill on the
+ *   top corner; on computers a slim light control bar sits underneath and
+ *   glass arrows appear on hover. Nothing else covers the artwork.
  * - `card`: rounded photo frame with a caption, progress bars underneath.
  *
- * Both are made for navy backgrounds.
+ * The banner is made for light backgrounds; the card for navy ones, or light
+ * ones with `surface="light"`.
  */
 export function AutoSwiper({
   slides,
@@ -47,6 +50,7 @@ export function AutoSwiper({
   badge,
   className,
   frameClassName,
+  surface = 'dark',
 }: {
   slides: SwipeSlide[];
   stayMs: number;
@@ -63,6 +67,8 @@ export function AutoSwiper({
   className?: string;
   /** Extra classes for the photo frame (e.g. rounded corners on desktop). */
   frameClassName?: string;
+  /** Background the card variant sits on (sets the progress-bar track colour). */
+  surface?: 'dark' | 'light';
 }) {
   const n = slides.length;
   const [index, setIndex] = useState(0);
@@ -154,8 +160,10 @@ export function AutoSwiper({
   const ratio = aspect ?? slides[0].w / slides[0].h;
   const dark = variant === 'banner';
 
-  const progress = (k: number) => (
-    <span className="block h-[3px] overflow-hidden rounded-full bg-white/20 transition-colors group-hover/dot:bg-white/35">
+  // Exactly one set of progress bars is visible at any screen size; its
+  // animation is what moves the slides on (hidden ones never animate).
+  const progress = (k: number, track = 'bg-white/20 group-hover/dot:bg-white/35') => (
+    <span className={cn('block h-[3px] overflow-hidden rounded-full transition-colors', track)}>
       {k === index && (
         <span
           key={index}
@@ -210,7 +218,11 @@ export function AutoSwiper({
         ref={frameRef}
         className={cn(
           'group/frame relative w-full touch-pan-y select-none overflow-hidden',
-          dark ? 'bg-navy-950' : 'rounded-[22px] bg-navy-900 shadow-[0_40px_80px_-32px_rgba(0,0,0,0.85)] ring-1 ring-white/15 sm:rounded-[26px]',
+          dark
+            ? 'bg-[#e9edf1]'
+            : surface === 'light'
+              ? 'rounded-[22px] bg-navy-900 shadow-[0_40px_70px_-36px_rgba(16,108,182,0.55)] ring-1 ring-navy-900/10 sm:rounded-[26px]'
+              : 'rounded-[22px] bg-navy-900 shadow-[0_40px_80px_-32px_rgba(0,0,0,0.85)] ring-1 ring-white/15 sm:rounded-[26px]',
           frameClassName
         )}
         style={{ aspectRatio: String(ratio) }}
@@ -291,11 +303,20 @@ export function AutoSwiper({
 
         {badge && <div className="pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">{badge}</div>}
         {n > 1 && arrows}
+        {dark && n > 1 && (
+          <div className="absolute right-2 top-2 z-10 flex items-center gap-1 rounded-full bg-navy-950/30 px-2 py-1.5 ring-1 ring-white/25 backdrop-blur-md sm:right-3 sm:top-3 lg:hidden" aria-hidden>
+            {slides.map((s, k) => (
+              <span key={s.src} className="w-4 sm:w-5">
+                {progress(k, 'bg-white/45')}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* ---- control bar ---- */}
       {n > 1 && (
-        <div className={cn('flex items-center gap-3 sm:gap-5', dark ? 'bg-navy-950 px-4 py-2.5 sm:px-6 lg:px-0' : 'mt-4')}>
+        <div className={cn('items-center gap-3 sm:gap-5', dark ? 'hidden pt-3 lg:flex' : 'mt-4 flex')}>
           <div className={cn('flex min-w-0 flex-1 items-center gap-1.5', dark && 'max-w-[420px]')}>
             {slides.map((s, k) => (
               <button
@@ -306,16 +327,16 @@ export function AutoSwiper({
                 aria-current={k === index ? 'true' : undefined}
                 className="group/dot flex-1 py-2.5"
               >
-                {progress(k)}
+                {progress(k, dark || surface === 'light' ? 'bg-navy-900/10 group-hover/dot:bg-navy-900/25' : undefined)}
               </button>
             ))}
           </div>
           {dark && (
             <div className="ml-auto flex shrink-0 items-center gap-2">
-              <button type="button" onClick={prev} aria-label="Previous slide" className="grid h-9 w-9 place-items-center rounded-full text-white/80 ring-1 ring-white/20 transition-colors hover:bg-white/10 hover:text-white">
+              <button type="button" onClick={prev} aria-label="Previous slide" className="grid h-10 w-10 place-items-center rounded-full text-navy-900 ring-1 ring-navy-900/15 transition-colors hover:bg-navy-900 hover:text-white">
                 <ChevronLeft size={18} />
               </button>
-              <button type="button" onClick={next} aria-label="Next slide" className="grid h-9 w-9 place-items-center rounded-full bg-gold-500 text-navy-950 transition-colors hover:bg-gold-400">
+              <button type="button" onClick={next} aria-label="Next slide" className="grid h-10 w-10 place-items-center rounded-full bg-navy-900 text-white transition-colors hover:bg-gold-500 hover:text-navy-950">
                 <ChevronRight size={18} />
               </button>
             </div>

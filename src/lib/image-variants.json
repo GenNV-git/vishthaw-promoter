@@ -104,6 +104,10 @@
   828,
   1080
  ],
+ "/img/founder/face.webp": [
+  256,
+  384
+ ],
  "/img/founder/instagram/post-actor-senthil-visit.webp": [
   256,
   384
@@ -140,6 +144,13 @@
   256
  ],
  "/img/founder/portrait-cutout.webp": [
+  256,
+  384,
+  512,
+  640,
+  750
+ ],
+ "/img/founder/portrait-fit.webp": [
   256,
   384,
   512,

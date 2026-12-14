@@ -48,7 +48,7 @@ export function AboutSplit({ title, text }: { title: string; text?: string }) {
               </Button>
               <div className="flex items-center gap-3">
                 <span className="relative h-12 w-12 overflow-hidden rounded-full ring-2 ring-gold-500">
-                  <Image src={MEDIA.founderPortrait.src} alt="" fill sizes="48px" className="object-cover object-top" />
+                  <Image src={MEDIA.founderFace.src} alt="" fill sizes="48px" className="object-cover" />
                 </span>
                 <span className="leading-tight">
                   <span className="block font-semibold text-navy-900">Karthikeyan K</span>

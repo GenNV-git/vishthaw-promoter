@@ -176,6 +176,20 @@ export function Navbar({
                 </Link>
               );
             })}
+            <Link
+              href="/guides/vastu-west-facing-homes"
+              style={{ transitionDelay: menuOpen ? `${60 + NAV_LINKS.length * 40}ms` : '0ms' }}
+              className={cn(
+                'mx-1 mt-3 flex items-center justify-between rounded-xl bg-sand-100 px-4 py-3 transition-all duration-500',
+                menuOpen ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
+              )}
+            >
+              <span>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-700">Buyer guide</span>
+                <span className="block text-sm font-semibold text-navy-900">Vastu for west-facing homes</span>
+              </span>
+              <ArrowUpRight size={16} className="text-gold-700" />
+            </Link>
           </nav>
           <div className="mt-auto space-y-3 border-t border-navy-900/10 p-5">
             <Link href="/enquire" className="flex items-center justify-center gap-2 rounded-lg bg-brand-600 py-3.5 font-semibold text-white">
@@ -222,6 +236,13 @@ function ToolsMenu() {
           </li>
         ))}
       </ul>
+      <Link href="/guides/vastu-west-facing-homes" className="group/item mx-2 mb-2 flex items-center justify-between gap-3 rounded-xl bg-navy-900 px-4 py-3 text-white transition-colors hover:bg-navy-950">
+        <span>
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-300">Buyer guide</span>
+          <span className="block text-sm font-medium">Vastu for west-facing homes &amp; plots</span>
+        </span>
+        <ArrowUpRight size={16} className="text-gold-400 transition-transform group-hover/item:rotate-45" />
+      </Link>
     </MenuCard>
   );
 }

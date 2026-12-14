@@ -15,8 +15,9 @@ const PHOTOS: SwipeSlide[] = [
 ];
 
 /**
- * FEATURED-PROJECT - the layout open for booking, on deep navy: the Green
- * Paradise logo (transparent, light colours), real site photos swiping by on their
+ * FEATURED-PROJECT - the layout open for booking, in the light Vishthaw
+ * style (white with soft logo-blue tints, blue buttons): the Green Paradise
+ * logo in its own colours, real site photos swiping by on their
  * own (one second each, hover to hold), and the key facts in a ruled
  * two-column list beside the two main actions.
  */
@@ -45,13 +46,12 @@ export function FeaturedProject({
   const tel = phone ? `tel:${phone.replace(/\s/g, '')}` : undefined;
 
   return (
-    <section id="featured-project" className="relative isolate overflow-hidden bg-navy-950 py-20 text-white md:py-28">
-      {/* quiet backdrop: masked chevrons, a warm gold glow and a cool blue one */}
-      <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-50 [mask-image:radial-gradient(ellipse_80%_70%_at_85%_10%,#000_10%,transparent_70%)]" />
-      <div aria-hidden className="absolute -right-40 -top-48 -z-10 h-[30rem] w-[30rem] rounded-full bg-gold-500/[0.14] blur-3xl" />
-      <div aria-hidden className="absolute -bottom-56 -left-48 -z-10 h-[32rem] w-[32rem] rounded-full bg-brand-500/20 blur-3xl" />
-      <div aria-hidden className="absolute left-[8%] top-[18%] -z-10 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent" />
+    <section id="featured-project" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#f2f7fc] to-white py-20 md:py-28">
+      {/* light backdrop: masked chevrons and soft logo-blue and gold glows */}
+      <div aria-hidden className="bg-chevrons absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_80%_70%_at_85%_10%,#000_10%,transparent_70%)]" />
+      <div aria-hidden className="absolute -right-40 -top-48 -z-10 h-[30rem] w-[30rem] rounded-full bg-brand-500/[0.12] blur-3xl" />
+      <div aria-hidden className="absolute -bottom-56 -left-48 -z-10 h-[32rem] w-[32rem] rounded-full bg-gold-500/[0.10] blur-3xl" />
+      <div aria-hidden className="absolute left-[8%] top-[18%] -z-10 h-72 w-72 rounded-full bg-emerald-500/[0.07] blur-3xl" />
 
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
@@ -60,7 +60,7 @@ export function FeaturedProject({
             <div aria-hidden className="bg-dots-gold absolute -left-5 top-10 hidden h-24 w-24 rounded-lg opacity-70 sm:block" />
             {/* the logo, transparent, above the photos */}
             <div data-reveal="up" className="relative mx-auto mb-7 w-[84%] max-w-[400px] sm:mb-9">
-              <GreenParadiseLogo id="gpl-featured" tone="light" animated title={name} />
+              <GreenParadiseLogo id="gpl-featured" animated title={name} />
             </div>
             <div data-reveal="up" style={{ ['--d' as string]: '120ms' }}>
               <AutoSwiper
@@ -70,6 +70,7 @@ export function FeaturedProject({
                 swipeMs={600}
                 aspect={4 / 3}
                 sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw"
+                surface="light"
                 label={`${name} site photos`}
               />
             </div>
@@ -78,62 +79,62 @@ export function FeaturedProject({
           {/* ------------------------------ details ------------------------------ */}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <Eyebrow onDark>Ongoing project</Eyebrow>
-              <span className="glass-dark inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold text-gold-300">
+              <Eyebrow>Ongoing project</Eyebrow>
+              <span className="inline-flex items-center gap-2 rounded-full bg-brand-600/10 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-600/20">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400/60 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500/60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
                 </span>
                 Open for booking
               </span>
             </div>
-            <h2 data-reveal="up" className="h-section mt-4 text-white">
+            <h2 data-reveal="up" className="h-section mt-4 text-navy-900">
               {name}
             </h2>
             {location && (
-              <p data-reveal="up" className="mt-4 flex items-start gap-2 text-white/80">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-gold-400" /> {location}
+              <p data-reveal="up" className="mt-4 flex items-start gap-2 font-medium text-charcoal-700">
+                <MapPin size={18} className="mt-0.5 shrink-0 text-brand-600" /> {location}
               </p>
             )}
             {intro && (
-              <p data-reveal="up" style={{ ['--d' as string]: '80ms' }} className="mt-6 text-[15px] leading-relaxed text-white/70 sm:text-base">
+              <p data-reveal="up" style={{ ['--d' as string]: '80ms' }} className="mt-6 text-[15px] leading-relaxed text-charcoal-700 sm:text-base">
                 {intro}
               </p>
             )}
 
-            <dl className="mt-9 grid grid-cols-2 border-t border-white/10">
+            <dl className="mt-9 grid grid-cols-2 rounded-2xl border border-navy-900/[0.08] bg-white/80 px-4 shadow-[0_24px_50px_-36px_rgba(16,108,182,0.5)] backdrop-blur sm:px-5">
               {specs.map(({ Icon, k, v }, i) => (
                 <div
                   key={k}
                   data-reveal="up"
                   style={{ ['--d' as string]: `${120 + i * 70}ms` }}
-                  className={`flex flex-col items-start gap-2.5 border-b border-white/10 py-5 sm:flex-row sm:gap-3 ${i % 2 === 0 ? 'border-r pr-3 sm:pr-5' : 'pl-4 sm:pl-6'}`}
+                  className={`flex flex-col items-start gap-2.5 border-navy-900/[0.08] py-5 sm:flex-row sm:gap-3 ${i < 2 ? 'border-b' : ''} ${i % 2 === 0 ? 'border-r pr-3 sm:pr-5' : 'pl-4 sm:pl-6'}`}
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold-400/10 sm:h-10 sm:w-10 text-gold-300 ring-1 ring-gold-400/35">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-600 text-white shadow-[0_8px_18px_-8px_rgba(16,108,182,0.8)] sm:h-10 sm:w-10">
                     <Icon size={18} />
                   </span>
                   <div className="min-w-0">
-                    <dt className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/50 sm:text-[11px]">{k}</dt>
-                    <dd className="mt-1 text-sm font-semibold leading-snug text-white sm:text-[15px]">{v}</dd>
+                    <dt className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-charcoal-500 sm:text-[11px]">{k}</dt>
+                    <dd className="mt-1 text-sm font-semibold leading-snug text-navy-900 sm:text-[15px]">{v}</dd>
                   </div>
                 </div>
               ))}
             </dl>
 
             <div data-reveal="up" style={{ ['--d' as string]: '400ms' }} className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href={`/projects/${id}`} variant="gold">
+              <Button href={`/projects/${id}`}>
                 View project <ArrowRight size={17} />
               </Button>
-              <Button href="/brochures" variant="outlineLight">
+              <Button href="/brochures" variant="outlineDark">
                 <FileText size={17} /> Get the brochure
               </Button>
             </div>
 
             {phone && tel && (
-              <p data-reveal="up" style={{ ['--d' as string]: '460ms' }} className="mt-6 flex items-center gap-2 text-sm text-white/60">
-                <Phone size={15} className="text-gold-400" />
+              <p data-reveal="up" style={{ ['--d' as string]: '460ms' }} className="mt-6 flex items-center gap-2 text-sm text-charcoal-500">
+                <Phone size={15} className="text-brand-600" />
                 Questions? Call
-                <a href={tel} className="font-semibold text-white underline-offset-4 hover:text-gold-300 hover:underline">
+                <a href={tel} className="font-semibold text-brand-700 underline-offset-4 hover:text-brand-600 hover:underline">
                   {phone}
                 </a>
               </p>

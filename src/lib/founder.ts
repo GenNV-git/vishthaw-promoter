@@ -28,7 +28,7 @@ export const FOUNDER = {
   /** Cut-out portrait (transparent background) for the dark hero. */
   portrait: { src: '/img/founder/portrait-cutout.webp', w: 808, h: 794 },
   /** The same photo with its studio background, for link previews. */
-  photo: '/img/founder/portrait.webp',
+  photo: '/img/founder/portrait-fit.webp',
   portraitAlt: 'S K Karthikeyan, Founder and Managing Director of Vishthaw Promoters',
   intro:
     'Founder of more than 33 projects, S K Karthikeyan has spent over eighteen years helping families around Chengalpattu own land that is safe, transparent and worth passing on.',

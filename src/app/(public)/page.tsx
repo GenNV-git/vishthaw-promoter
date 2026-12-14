@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { HeroPremium } from '@/components/home/HeroPremium';
 import { HomeBanner } from '@/components/home/HomeBanner';
+import { GuidesBand } from '@/components/guides/GuidesBand';
 import { ToolsGrid } from '@/components/tools/ToolsGrid';
 import { StatsBar } from '@/components/sections/StatsBar';
 import { AboutSplit } from '@/components/sections/AboutSplit';
@@ -111,6 +112,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      <GuidesBand />
       <ProcessTimeline />
       <FaqBlock phone={phones[0]} />
 

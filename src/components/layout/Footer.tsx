@@ -12,6 +12,7 @@ const EXPLORE = [
   { href: '/brochures', label: 'Brochures' },
   { href: '/about', label: 'About us' },
   { href: '/founder', label: 'Our founder' },
+  { href: '/guides/vastu-west-facing-homes', label: 'Vastu guide' },
   { href: '/contact', label: 'Contact us' },
   { href: '/enquire', label: 'Book a site visit' },
 ];
@@ -42,15 +43,16 @@ export function Footer({
       <div aria-hidden className="absolute -left-40 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-gold-500/[0.07] blur-3xl" />
 
       {/* top strip */}
-      <div className="border-b border-white/10">
+      <div className="relative isolate bg-gradient-to-r from-brand-700 via-brand-600 to-brand-500">
+        <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-50" />
         <Container className="flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
           <div>
             <p className="font-display text-2xl font-semibold text-white">Ready to see Green Paradise?</p>
-            <p className="mt-1 text-sm">Free guided site visits, any day that suits your family.</p>
+            <p className="mt-1 text-sm text-white/85">Free guided site visits, any day that suits your family.</p>
           </div>
           <Link
             href="/enquire"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gold-500 px-6 py-3.5 text-[15px] font-semibold text-navy-950 transition-all hover:-translate-y-0.5 hover:bg-gold-400"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-[15px] font-semibold text-brand-700 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] transition-all hover:-translate-y-0.5 hover:bg-gold-400 hover:text-navy-950"
           >
             Book a site visit <ArrowRight size={17} />
           </Link>
