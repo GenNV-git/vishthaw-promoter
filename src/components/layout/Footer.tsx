@@ -38,13 +38,13 @@ export function Footer({
   ].filter((s) => s.href);
 
   return (
-    <footer className="relative isolate overflow-hidden bg-navy-950 text-white/70">
-      <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10" />
+    <footer className="relative isolate overflow-hidden bg-[#0b223d] text-white/70">
+      <div aria-hidden className="bg-star-lattice absolute inset-0 -z-10" />
       <div aria-hidden className="absolute -left-40 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-gold-500/[0.07] blur-3xl" />
 
       {/* top strip */}
-      <div className="relative isolate bg-gradient-to-r from-brand-600 via-brand-600 to-brand-500">
-        <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-50" />
+      <div className="relative isolate bg-[#0e61a4]">
+        <div aria-hidden className="bg-star-lattice absolute inset-0 -z-10 opacity-70" />
         <Container className="flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
           <div>
             <p className="font-display text-2xl font-semibold text-white">Ready to see Green Paradise?</p>

@@ -292,7 +292,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {amenities.length > 0 && (
-        <AmenitiesGrid amenities={amenities} eyebrow="Amenities" title={`Amenities at ${project.name.replace(/^Vishthaw\s+/i, '')}`} text="Everything below is part of the layout, so you can start building as soon as your plans are ready." />
+        <AmenitiesGrid amenities={amenities} eyebrow="Amenities" title={`Amenities at ${project.name.replace(/^Vishthaw\s+/i, '')}`} text="Everything below is part of the layout, so you can start building as soon as your plans are ready." autoplay />
       )}
 
       {!boardLocation && extras && <LocationSection />}

@@ -58,7 +58,7 @@ export default async function AmenitiesPage() {
         </Container>
       </section>
 
-      <AmenitiesGrid amenities={amenities} eyebrow="What every plot comes with" title="Amenities at Green Paradise" />
+      <AmenitiesGrid amenities={amenities} eyebrow="What every plot comes with" title="Amenities at Green Paradise" autoplay />
 
       {/* real photos */}
       <section className="bg-white py-20 md:py-28">
