@@ -113,68 +113,32 @@
   1080,
   1600
  ],
- "/img/banners/panels/gp-amenities-1.webp": [
+ "/img/banners/mobile/gp-amenities.webp": [
   256,
   384,
   512,
   640,
-  750
+  750,
+  828,
+  1080
  ],
- "/img/banners/panels/gp-amenities-2.webp": [
+ "/img/banners/mobile/gp-premium-plots.webp": [
   256,
   384,
   512,
   640,
-  750
+  750,
+  828,
+  1080
  ],
- "/img/banners/panels/gp-amenities-3.webp": [
+ "/img/banners/mobile/gp-upcoming-development.webp": [
   256,
   384,
   512,
   640,
-  750
- ],
- "/img/banners/panels/gp-premium-plots-1.webp": [
-  256,
-  384,
-  512,
-  640,
-  750
- ],
- "/img/banners/panels/gp-premium-plots-2.webp": [
-  256,
-  384,
-  512,
-  640,
-  750
- ],
- "/img/banners/panels/gp-premium-plots-3.webp": [
-  256,
-  384,
-  512,
-  640,
-  750
- ],
- "/img/banners/panels/gp-upcoming-development-1.webp": [
-  256,
-  384,
-  512,
-  640,
-  750
- ],
- "/img/banners/panels/gp-upcoming-development-2.webp": [
-  256,
-  384,
-  512,
-  640,
-  750
- ],
- "/img/banners/panels/gp-upcoming-development-3.webp": [
-  256,
-  384,
-  512,
-  640,
-  750
+  750,
+  828,
+  1080
  ],
  "/img/founder-karthikeyan.webp": [
   256,

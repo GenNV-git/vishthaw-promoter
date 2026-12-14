@@ -14,15 +14,15 @@ export function ProjectShowcaseHeader({
   name,
   location,
   banners,
-  panels,
+  mobile,
   chips,
   children,
 }: {
   name: string;
   location?: string;
   banners: SwipeSlide[];
-  /** The banners cut into panels, for phones. */
-  panels: SwipeSlide[];
+  /** The 4:3 phone versions of the banners. */
+  mobile: SwipeSlide[];
   chips: string[];
   children?: React.ReactNode;
 }) {
@@ -30,7 +30,7 @@ export function ProjectShowcaseHeader({
     <>
       <section aria-label={`${name} highlights`} className="bg-white pt-[72px] lg:pt-[78px]">
         <div className="sm:hidden">
-          <AutoSwiper slides={panels} stayMs={3000} swipeMs={600} sizes="100vw" priority label={`${name} banners`} variant="banner" />
+          <AutoSwiper slides={mobile} stayMs={3000} swipeMs={600} sizes="100vw" priority label={`${name} banners`} variant="banner" barsBelow />
         </div>
         <div className="mx-auto hidden max-w-[1760px] sm:block lg:px-4 lg:pb-6 lg:pt-4 xl:px-6">
           <AutoSwiper

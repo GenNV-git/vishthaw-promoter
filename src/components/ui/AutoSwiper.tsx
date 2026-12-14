@@ -30,8 +30,10 @@ export interface SwipeSlide {
  * bar's CSS animation ends, so the bar and the slides always pause together.
  *
  * - `banner`: shown uncropped at its own shape. On phones it fills the width
- *   edge to edge with only thin story-style progress bars along the top edge; on computers a slim light control bar sits underneath and
- *   glass arrows appear on hover. Nothing else covers the artwork.
+ *   edge to edge with only thin story-style progress bars along the top edge
+ *   (or, with `barsBelow`, a short row of bars just under the picture); on
+ *   computers a slim light control bar sits underneath and glass arrows
+ *   appear on hover. Nothing else covers the artwork.
  * - `card`: rounded photo frame with a caption, progress bars underneath.
  *
  * The banner is made for light backgrounds; the card for navy ones, or light
@@ -50,6 +52,7 @@ export function AutoSwiper({
   className,
   frameClassName,
   surface = 'dark',
+  barsBelow = false,
 }: {
   slides: SwipeSlide[];
   stayMs: number;
@@ -68,6 +71,8 @@ export function AutoSwiper({
   frameClassName?: string;
   /** Background the card variant sits on (sets the progress-bar track colour). */
   surface?: 'dark' | 'light';
+  /** Banner on phones/tablets: progress bars under the picture instead of over its top edge. */
+  barsBelow?: boolean;
 }) {
   const n = slides.length;
   const [index, setIndex] = useState(0);
@@ -305,7 +310,7 @@ export function AutoSwiper({
 
         {badge && <div className="pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">{badge}</div>}
         {n > 1 && arrows}
-        {dark && n > 1 && (
+        {dark && n > 1 && !barsBelow && (
           // phones/tablets: thin story-style bars along the top edge, clear of the artwork's text
           <div className="pointer-events-none absolute inset-x-2.5 top-2 z-10 flex gap-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] lg:hidden" aria-hidden>
             {slides.map((s, k) => (
@@ -316,6 +321,24 @@ export function AutoSwiper({
           </div>
         )}
       </div>
+
+      {dark && n > 1 && barsBelow && (
+        // phones/tablets: a short row of bars under the picture, so nothing sits on the artwork
+        <div className="mx-auto flex w-[46%] max-w-[220px] items-center gap-1.5 pt-1.5 lg:hidden">
+          {slides.map((s, k) => (
+            <button
+              key={s.src}
+              type="button"
+              onClick={() => go(k)}
+              aria-label={`Show slide ${k + 1}`}
+              aria-current={k === index ? 'true' : undefined}
+              className="group/dot flex-1 py-2"
+            >
+              {progress(k, 'bg-navy-900/10')}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* ---- control bar ---- */}
       {n > 1 && (

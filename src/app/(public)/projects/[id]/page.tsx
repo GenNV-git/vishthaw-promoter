@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           name={project.name}
           location={project.location}
           banners={banners.banners}
-          panels={banners.panels}
+          mobile={banners.mobile}
           chips={[status, ...(project.category ? [project.category] : []), 'DTCP approved']}
         >
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
