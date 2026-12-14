@@ -1,6 +1,6 @@
 'use client';
 
-import { plotLabel } from '@/lib/layouts/types';
+import { isPlot, plotLabel } from '@/lib/layouts/types';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -33,7 +33,7 @@ const STEP_OF: Record<PhaseKey, number> = { explore: 0, tap: 1, selected: 1, boo
 const STEP_MS = [PHASES[0].ms, PHASES[1].ms + PHASES[2].ms, PHASES[3].ms];
 
 /** Plots the demo visits, in order (only the ones still available are used). */
-const DEMO_ORDER = [12, 27, 2, 21, 8, 33, 16, 24];
+const DEMO_ORDER = [32, 60, 4, 43, 25, 64, 53, 1]; // unsold plots spread round the layout (Dec 2026 list)
 
 const STEPS = [
   { t: 'Explore the layout in 3D', d: 'Turn around the real site plan: every road, plot and the entrance, to scale.' },
@@ -64,15 +64,15 @@ export function PlotPickerShowcase({
   }, [layout, plotStatus]);
   const counts = useMemo(() => {
     const c = { available: 0, reserved: 0, sold: 0 };
-    Object.values(status).forEach((s) => (c[s] += 1));
+    layout.plots.filter(isPlot).forEach((p) => (c[status[p.no]] += 1));
     return c;
-  }, [status]);
+  }, [status, layout]);
   const demo = useMemo(() => {
     const open = DEMO_ORDER.filter((n) => status[n] === 'available' && layout.plots.some((p) => p.no === n));
     if (open.length) return open;
-    return layout.plots.filter((p) => status[p.no] === 'available').map((p) => p.no).slice(0, 6);
+    return layout.plots.filter((p) => isPlot(p) && status[p.no] === 'available').map((p) => p.no).slice(0, 6);
   }, [status, layout]);
-  const sizes = useMemo(() => layout.plots.map((p) => sqft(p.areaSqm)), [layout]);
+  const sizes = useMemo(() => layout.plots.filter(isPlot).map((p) => sqft(p.areaSqm)), [layout]);
 
   /* ---------- mounting, visibility, device ---------- */
   const stageRef = useRef<HTMLAnchorElement>(null);
@@ -232,7 +232,7 @@ export function PlotPickerShowcase({
 
         <div aria-hidden className="absolute right-5 top-5 z-10 flex items-center gap-3 lg:right-10 lg:top-[88px]">
           <span className="hidden text-right text-[10.5px] font-medium leading-tight tracking-[0.14em] text-ivory-100/50 lg:block">
-            {layout.plots.length} PLOTS
+            {layout.plots.filter(isPlot).length} PLOTS
             <br />
             <span className="text-emerald-300/80">{counts.available} OPEN NOW</span>
           </span>
@@ -282,7 +282,7 @@ export function PlotPickerShowcase({
                   transition={{ duration: 0.5, delay: 0.25, ease: MOTION_GLOBAL.ease }}
                 >
                   <div className="relative whitespace-nowrap rounded-xl border border-gold-300/60 bg-ivory-100 px-3.5 py-2 text-navy-900 shadow-[0_18px_30px_-12px_rgba(0,0,0,0.7)]">
-                    <p className="text-[10px] font-semibold tracking-[0.18em] text-brand-600">PLOT</p>
+                    <p className="text-[10px] font-semibold tracking-[0.18em] text-brand-600">{plot.kind === 'shop' ? 'SHOP SITE' : 'PLOT'}</p>
                     <p className="font-display text-[22px] leading-none">{plotLabel(plot)}</p>
                     <p className="mt-1 text-[11.5px] text-charcoal-700">
                       {sqft(plot.areaSqm).toLocaleString('en-IN')} sq ft · {plot.facing[0]}
@@ -388,7 +388,7 @@ export function PlotPickerShowcase({
 
           <dl className="mt-9 grid grid-cols-3 lg:hidden divide-x divide-ivory-100/10 border-y border-ivory-100/10 py-3.5 text-center lg:text-left">
             {[
-              { k: 'Plots', v: String(layout.plots.length) },
+              { k: 'Plots', v: String(layout.plots.filter(isPlot).length) },
               { k: 'Open now', v: String(counts.available) },
               { k: 'Sizes, sq ft', v: `${Math.min(...sizes).toLocaleString('en-IN')}–${Math.max(...sizes).toLocaleString('en-IN')}` },
             ].map((x) => (

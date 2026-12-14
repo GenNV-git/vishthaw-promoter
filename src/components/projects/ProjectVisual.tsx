@@ -1,6 +1,6 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { cn } from '@/lib/utils/cn';
-import { layoutForProject } from '@/lib/layouts';
+import { isPlot, layoutForProject } from '@/lib/layouts';
 import { PlanChart } from '@/components/plots/PlanChart';
 
 /**
@@ -40,7 +40,7 @@ export function ProjectVisual({
           </div>
           <div className="absolute inset-x-0 top-[21%] text-center">
             <p className="font-display text-2xl text-ivory-100">{name}</p>
-            <p className="mt-1 text-xs tracking-wide text-gold-300/80">Approved layout · {layout.plots.length} plots</p>
+            <p className="mt-1 text-xs tracking-wide text-gold-300/80">Approved layout · {layout.plots.filter(isPlot).length} plots</p>
           </div>
         </div>
       ) : src ? (

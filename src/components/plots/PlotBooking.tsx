@@ -1,6 +1,6 @@
 'use client';
 
-import { plotLabel } from '@/lib/layouts/types';
+import { isPlot, plotLabel, unitName } from '@/lib/layouts/types';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -71,9 +71,9 @@ export function PlotBooking({
   const byNo = useMemo(() => new Map(layout.plots.map((p) => [p.no, p])), [layout]);
   const counts = useMemo(() => {
     const c = { available: 0, reserved: 0, sold: 0 };
-    Object.values(status).forEach((s) => (c[s] += 1));
+    layout.plots.filter(isPlot).forEach((p) => (c[status[p.no]] += 1));
     return c;
-  }, [status]);
+  }, [status, layout]);
 
   const [selected, setSelected] = useState<number[]>([]);
   const [hover, setHover] = useState<{ no: number; x: number; y: number } | null>(null);
@@ -127,7 +127,7 @@ export function PlotBooking({
       if (s !== 'available') {
         sfx('deny');
         const pl = byNo.get(no);
-        say(`Plot ${pl ? plotLabel(pl) : no} is ${s === 'sold' ? 'already booked' : 'reserved'}.`);
+        say(`${pl ? unitName(pl) : `Plot ${no}`} is ${s === 'sold' ? 'already booked' : 'reserved'}.`);
         return;
       }
       // the sound is chosen here, from the current picks, so it plays once
@@ -206,7 +206,7 @@ export function PlotBooking({
           <div className="pointer-events-none absolute left-4 top-4 hidden rounded-2xl border border-white/10 bg-navy-950/55 px-4 py-3 backdrop-blur-md sm:left-5 sm:top-5 sm:block">
             <p className="text-[11px] font-medium tracking-[0.18em] text-gold-300">{layout.projectName.toUpperCase()}</p>
             <p className="mt-0.5 text-sm text-ivory-100/80">
-              {layout.plots.length} plots · {fmt(layout.siteAreaSqm)} m² site
+              {layout.plots.filter(isPlot).length} plots · {fmt(layout.siteAreaSqm)} m² site
             </p>
           </div>
 
@@ -311,7 +311,7 @@ export function PlotBooking({
               }}
             >
               <div className="flex items-center justify-between">
-                <p className="font-display text-lg">Plot {plotLabel(hovered)}</p>
+                <p className="font-display text-lg">{unitName(hovered)}</p>
                 <StatusPill s={selected.includes(hovered.no) ? 'selected' : status[hovered.no]} />
               </div>
               <p className="mt-1.5 text-xs text-ivory-100/70">{hovered.size}</p>
@@ -336,11 +336,11 @@ export function PlotBooking({
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-white/15 bg-navy-950/90 p-4 text-ivory-100 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl"
                 role="dialog"
-                aria-label={`Plot ${plotLabel(carded)} details`}
+                aria-label={`${unitName(carded)} details`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <p className="font-display text-2xl leading-none">Plot {plotLabel(carded)}</p>
+                    <p className="font-display text-2xl leading-none">{unitName(carded)}</p>
                     <StatusPill s={selected.includes(carded.no) ? 'selected' : status[carded.no]} />
                   </div>
                   <button
@@ -600,7 +600,7 @@ function BookingPanel({
     setError('');
     setState('sending');
     const lines = chosen
-      .map((p) => `Plot ${plotLabel(p)} (${p.size}, approx. ${fmt(sqft(p.areaSqm))} sq ft, ${facingText(p)})`)
+      .map((p) => `${unitName(p)} (${p.size}, approx. ${fmt(sqft(p.areaSqm))} sq ft, ${facingText(p)})`)
       .join('; ');
     try {
       await submitEnquiry({
@@ -610,7 +610,7 @@ function BookingPanel({
         source: 'enquire',
         message: `Plot booking request - ${layout.projectName}: ${lines}.`,
       });
-      setSentPlots(chosen.map((p) => plotLabel(p)));
+      setSentPlots(chosen.map((p) => unitName(p)));
       setState('sent');
       sfx('success');
       onDone();
@@ -630,7 +630,7 @@ function BookingPanel({
         </span>
         <p className="mt-4 font-display text-2xl">Request sent</p>
         <p className="mt-2 text-sm leading-relaxed text-ivory-100/70">
-          We&apos;ve noted plot {sentPlots.join(', ')} for you. Our team will call to confirm availability and fix a site
+          We&apos;ve noted {sentPlots.join(', ')} for you. Our team will call to confirm availability and fix a site
           visit.
         </p>
         <button
@@ -686,7 +686,7 @@ function BookingPanel({
                 <button
                   type="button"
                   onClick={() => onRemove(p.no)}
-                  aria-label={`Remove plot ${plotLabel(p)}`}
+                  aria-label={`Remove ${unitName(p)}`}
                   className="rounded-full p-1 text-ivory-100/50 transition-colors hover:bg-white/10 hover:text-ivory-100"
                 >
                   <X size={15} />

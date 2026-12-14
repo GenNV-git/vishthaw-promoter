@@ -65,6 +65,18 @@ export function CardCarousel({
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.2 });
     io.observe(el);
+    // Cards waiting off to the side sit outside the visible strip, so the
+    // browser's lazy loading would only fetch each photo as it slides in
+    // (an empty card on a slow phone). Once the carousel is close, fetch them all.
+    const soon = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        el.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+        soon.disconnect();
+      },
+      { rootMargin: '600px 0px' }
+    );
+    soon.observe(el);
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMq = () => setReduced(mq.matches);
     const onVis = () => setDocHidden(document.hidden);
@@ -74,6 +86,7 @@ export function CardCarousel({
     document.addEventListener('visibilitychange', onVis);
     return () => {
       io.disconnect();
+      soon.disconnect();
       mq.removeEventListener('change', onMq);
       document.removeEventListener('visibilitychange', onVis);
     };

@@ -36,6 +36,7 @@ import { ORG_ID, breadcrumbLd } from '@/lib/seo/structured-data';
 import { SITE_NAME, absoluteUrl } from '@/lib/site-config';
 import { pageMeta } from '@/lib/seo/root-metadata';
 import { whatsappUrl } from '@/lib/whatsapp';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 const GUIDE = GUIDES.find((g) => g.slug === 'vastu-west-facing-homes')!;
 const TITLE = 'Vastu for West-Facing Homes and Plots: A Practical Guide';
@@ -190,7 +191,6 @@ export default function VastuWestFacingGuide() {
       <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#f3f7fb] to-[#ebf2f9] pb-14 pt-[104px] md:pb-20 lg:pt-[128px]">
         <div aria-hidden className="absolute -left-40 bottom-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#f08a3c]/[0.10] blur-3xl" />
         <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-brand-500/[0.14] blur-3xl" />
-        <div aria-hidden className="bg-chevrons absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_70%_70%_at_80%_0%,#000_10%,transparent_70%)]" />
         <Container>
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-charcoal-500">
             <Link href="/" className="hover:text-brand-600">Home</Link>
@@ -458,7 +458,7 @@ export default function VastuWestFacingGuide() {
 
               {/* CTA */}
               <div className="relative isolate mt-16 overflow-hidden rounded-[26px] bg-gradient-to-br from-brand-500 via-brand-600 to-brand-600 p-7 text-white shadow-[0_40px_70px_-40px_rgba(16,108,182,0.9)] sm:p-10">
-                <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10 opacity-60" />
+                <StarScatter tone="light" seed={47} className="absolute inset-0 -z-10" />
                 <div aria-hidden className="absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-gold-400/25 blur-3xl" />
                 <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-gold-300">Plan your home with us</p>
                 <h2 className="relative mt-3 font-display text-[28px] font-semibold leading-tight sm:text-[34px]">

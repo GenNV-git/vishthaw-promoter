@@ -46,7 +46,6 @@ export function ProjectShowcaseHeader({
       </section>
 
       <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#f3f7fb] to-[#ebf2f9] pb-20 pt-6 md:pb-24 md:pt-10">
-        <div aria-hidden className="bg-chevrons absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_70%_80%_at_80%_0%,#000_10%,transparent_70%)]" />
         <div aria-hidden className="absolute -left-40 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-emerald-500/[0.08] blur-3xl" />
         <div aria-hidden className="absolute -right-32 top-10 -z-10 h-[26rem] w-[26rem] rounded-full bg-brand-500/[0.12] blur-3xl" />
         <Container>

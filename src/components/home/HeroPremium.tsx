@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import Link from 'next/link';
 import { ArrowRight, BadgeCheck, CalendarCheck, MapPin, Ruler, Star } from 'lucide-react';
 import { Container } from '@/components/ui/Container';

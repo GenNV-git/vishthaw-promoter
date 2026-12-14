@@ -16,7 +16,7 @@ import { VisitTracker } from '@/components/seo/VisitTracker';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { organizationLd } from '@/lib/seo/structured-data';
 import { loadProjects, loadSettings } from '@/lib/site-data';
-import { layoutForProject, statusOf } from '@/lib/layouts';
+import { isPlot, layoutForProject, statusOf } from '@/lib/layouts';
 
 // Navbar + Footer only for public pages; the admin dashboard has its own shell.
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -34,8 +34,8 @@ export default async function PublicLayout({ children }: { children: React.React
         projectId: p.id,
         href: `/projects/${p.id}/plots`,
         name: p.name,
-        total: l.plots.length,
-        open: l.plots.filter((pl) => statusOf(p.plotStatus, pl.no, l) === 'available').length,
+        total: l.plots.filter(isPlot).length,
+        open: l.plots.filter((pl) => isPlot(pl) && statusOf(p.plotStatus, pl.no, l) === 'available').length,
         shot: l.shot,
       },
     ];

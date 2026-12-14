@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -53,6 +53,7 @@ export function AutoSwiper({
   frameClassName,
   surface = 'dark',
   barsBelow = false,
+  bars = true,
 }: {
   slides: SwipeSlide[];
   stayMs: number;
@@ -73,6 +74,8 @@ export function AutoSwiper({
   surface?: 'dark' | 'light';
   /** Banner on phones/tablets: progress bars under the picture instead of over its top edge. */
   barsBelow?: boolean;
+  /** false: no progress bars or control bar at all (they can read as loading bars); swipe, arrows on hover. */
+  bars?: boolean;
 }) {
   const n = slides.length;
   const [index, setIndex] = useState(0);
@@ -255,7 +258,9 @@ export function AutoSwiper({
           if (pd < -n / 2) pd += n;
           const jump = Math.abs(d - pd) > 1; // wrapping round behind the frame: no animation
           const active = d === 0;
-          if (Math.abs(d) <= 1) seen.current.add(k);
+          // current, previous and next; once the page has settled, two ahead as well,
+          // so on a slow phone the coming photo is already there when it slides in
+          if (Math.abs(d) <= (warm ? 2 : 1)) seen.current.add(k);
           const img = seen.current.has(k) && (
             <Image
               src={s.src}
@@ -263,7 +268,7 @@ export function AutoSwiper({
               fill
               draggable={false}
               priority={priority && k === 0}
-              loading={priority && k === 0 ? undefined : warm && Math.abs(d) <= 1 ? 'eager' : 'lazy'}
+              loading={priority && k === 0 ? undefined : warm && Math.abs(d) <= 2 ? 'eager' : 'lazy'}
               sizes={sizes}
               className="object-cover"
               style={{ objectPosition: s.pos ?? '50% 50%' }}
@@ -310,7 +315,7 @@ export function AutoSwiper({
 
         {badge && <div className="pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">{badge}</div>}
         {n > 1 && arrows}
-        {dark && n > 1 && !barsBelow && (
+        {bars && dark && n > 1 && !barsBelow && (
           // phones/tablets: thin story-style bars along the top edge, clear of the artwork's text
           <div className="pointer-events-none absolute inset-x-2.5 top-2 z-10 flex gap-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] lg:hidden" aria-hidden>
             {slides.map((s, k) => (
@@ -322,7 +327,7 @@ export function AutoSwiper({
         )}
       </div>
 
-      {dark && n > 1 && barsBelow && (
+      {bars && dark && n > 1 && barsBelow && (
         // phones/tablets: a short row of bars under the picture, so nothing sits on the artwork
         <div className="mx-auto flex w-[46%] max-w-[220px] items-center gap-1.5 pt-1.5 lg:hidden">
           {slides.map((s, k) => (
@@ -340,8 +345,15 @@ export function AutoSwiper({
         </div>
       )}
 
+      {/* without bars, one invisible bar still times the slides (it pauses with them) */}
+      {!bars && n > 1 && (
+        <div aria-hidden className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">
+          {progress(index)}
+        </div>
+      )}
+
       {/* ---- control bar ---- */}
-      {n > 1 && (
+      {bars && n > 1 && (
         <div className={cn('items-center gap-3 sm:gap-5', dark ? 'hidden pt-3 lg:flex' : 'mt-4 flex')}>
           <div className={cn('flex min-w-0 flex-1 items-center gap-1.5', dark && 'max-w-[420px]')}>
             {slides.map((s, k) => (

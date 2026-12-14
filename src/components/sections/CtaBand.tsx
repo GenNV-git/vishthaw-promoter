@@ -2,6 +2,7 @@ import { ArrowRight, FileText, MessageCircle, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { WHATSAPP_DIGITS } from '@/lib/whatsapp';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 /** Closing call to action on a slightly deeper Vishthaw-blue chevron panel (#0E61A4), with every phone number from Site Settings. */
 export function CtaBand({
@@ -18,7 +19,7 @@ export function CtaBand({
     <section className="relative bg-white py-16 md:py-24">
       <Container>
         <div className="relative isolate overflow-hidden rounded-[32px] bg-[#0e61a4] px-6 py-12 text-white shadow-[0_40px_80px_-40px_rgba(16,108,182,0.85)] sm:px-12 sm:py-16">
-          <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10" />
+          <StarScatter tone="light" seed={11} className="absolute inset-0 -z-10" />
           <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full border-[36px] border-white/[0.06]" />
           <div aria-hidden className="absolute -bottom-28 left-1/3 -z-10 h-64 w-64 rounded-full bg-gold-400/20 blur-3xl" />
 

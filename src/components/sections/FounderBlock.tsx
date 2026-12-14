@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { ArrowRight, Instagram, Quote } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionIntro } from '@/components/sections/SectionIntro';
@@ -15,7 +15,6 @@ export function FounderBlock({ full = false }: { full?: boolean }) {
   const message = full ? FOUNDER_MESSAGE : FOUNDER_MESSAGE.slice(0, 2);
   return (
     <section id="founder" className="relative overflow-hidden bg-ivory-100 py-20 md:py-28">
-      <div aria-hidden className="bg-chevrons absolute inset-y-0 right-0 w-1/2 [mask-image:linear-gradient(to_left,#000,transparent)]" />
       <Container className="relative">
         <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           {/* portrait */}

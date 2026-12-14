@@ -124,7 +124,6 @@ export default async function HomePage() {
           <Container>
             <div className="grid overflow-hidden rounded-[28px] border border-navy-900/10 bg-white shadow-soft lg:grid-cols-[0.9fr_1.1fr]">
               <div className="relative p-7 sm:p-10 lg:p-12">
-                <div aria-hidden className="bg-chevrons absolute inset-0 opacity-60" />
                 <div className="relative">
                   <SectionIntro eyebrow="Visit us" title="Walk the layout with us" text="Meet us at the Green Paradise entrance arch, or drop in at one of our offices. Call ahead and we will be there." />
                   <ul className="mt-8 space-y-4 text-sm text-charcoal-700">

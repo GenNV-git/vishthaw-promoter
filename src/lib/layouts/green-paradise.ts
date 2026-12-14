@@ -15,7 +15,18 @@ import type { LayoutArea, LayoutPlot, Pt, Road, RoutePt, SiteLayout } from './ty
  *
  * North is taken as the top of the brochure plan. Origin = north-west corner,
  * x east, y south, metres.
+ *
+ * Plot 44's area is the layout's 2,671.50 sq ft (the brochure table's 3,479
+ * did not match the drawn plot, which measures about 2,614 sq ft).
  */
+
+/**
+ * Sales status, from the Aathur B Block (DTCP 64/2014) unsold-plots list of
+ * December 2026: 22 plots and the shop are unsold; every other plot is sold.
+ * These show until the team saves availability in Admin -> Plot availability,
+ * which then takes over.
+ */
+const UNSOLD = [1, 3, 4, 6, 25, 29, 31, 32, 33, 34, 39, 43, 44, 48, 53, 57, 59, 60, 61, 63, 64, 65, 900];
 
 const BOUNDARY: Pt[] = [[87.42, 12.91], [84.88, 51.86], [116.63, 52.71], [121.71, 88.27], [95.04, 95.67], [90.59, 144.78], [89.75, 145.84], [89.11, 144.57], [82.76, 144.15], [78.95, 158.12], [79.16, 159.17], [90.38, 161.08], [92.71, 190.5], [92.29, 212.3], [30.48, 208.7], [29.85, 162.14], [27.52, 143.09], [14.82, 135.04], [16.93, 129.12], [11.85, 62.87], [0, 6.99], [4.23, 0], [31.96, 8.89]];
 
@@ -63,7 +74,7 @@ const PLOTS: LayoutPlot[] = [
   { no: 41, size: "35′ × 55′", facing: ["South", "East"], areaSqm: 178.84, poly: [[62.87, 137.16], [61.6, 138.43], [52.07, 138.43], [52.07, 121.71], [62.87, 121.71]] },
   { no: 42, size: "35′ × 55′", facing: ["South"], areaSqm: 178.84, poly: [[51.86, 138.64], [41.49, 138.43], [41.28, 121.71], [52.07, 121.71]] },
   { no: 43, size: "30′ × 52′–56′", facing: ["South"], areaSqm: 153.29, poly: [[41.06, 137.58], [40.64, 138.43], [31.96, 138.64], [31.96, 121.71], [41.06, 121.71]] },
-  { no: 44, size: "34′–49′ × 55′ (irregular)", facing: ["South"], areaSqm: 323.21, poly: [[31.75, 138.43], [21.38, 138.64], [16.3, 135.47], [15.88, 133.14], [17.57, 128.69], [16.93, 121.71], [31.75, 121.92]] },
+  { no: 44, size: "34′–49′ × 55′ (irregular)", facing: ["South"], areaSqm: 248.19, poly: [[31.75, 138.43], [21.38, 138.64], [16.3, 135.47], [15.88, 133.14], [17.57, 128.69], [16.93, 121.71], [31.75, 121.92]] },
   { no: 45, size: "36′–41′ × 50′–51′", facing: ["North"], areaSqm: 181.76, poly: [[41.06, 163.62], [30.27, 163.62], [28.58, 148.17], [41.06, 148.17]] },
   { no: 46, size: "35′ × 50′", facing: ["North"], areaSqm: 162.58, poly: [[52.07, 162.98], [51.65, 163.62], [41.28, 163.62], [41.49, 148.17], [51.86, 148.17]] },
   { no: 48, size: "35′ × 54′–55′", facing: ["South", "East"], areaSqm: 177.21, poly: [[62.87, 178.86], [61.6, 180.34], [52.07, 180.55], [52.07, 163.62], [62.87, 163.83]] },
@@ -86,6 +97,8 @@ const PLOTS: LayoutPlot[] = [
   { no: 65, size: "30′–34′ × 46′–49′", facing: ["West"], areaSqm: 141.21, poly: [[86.36, 22.44], [72.39, 22.44], [72.6, 12.28], [87, 13.34]] },
   { no: 471, label: "47N", size: "25′ × 35′", facing: ["East", "North"], areaSqm: 81.29, poly: [[62.87, 149.65], [62.87, 156.63], [52.07, 156.63], [52.07, 148.17], [61.6, 148.38]] },
   { no: 472, label: "47S", size: "25′ × 35′", facing: ["East"], areaSqm: 81.29, poly: [[62.87, 163.41], [52.07, 163.41], [52.07, 156.85], [62.65, 156.85]] },
+  // the shop site beside plot 51, on the 40 ft road: 1,767 sq ft (unsold-plots list, Dec 2026)
+  { no: 900, label: "Shop", kind: 'shop', size: "36′ × 49′–51′", facing: ["North"], areaSqm: 164.16, poly: [[41.7, 208.7], [31.12, 208.07], [30.69, 193.25], [41.7, 193.25]] },
 ];
 
 const ROADS: Road[] = [
@@ -103,7 +116,6 @@ const ROADS: Road[] = [
 
 const AREAS: LayoutArea[] = [
   { key: 'res', label: 'Reserved', poly: [[78.32, 159.17], [72.6, 159.17], [72.39, 149.86], [73.87, 148.17], [81.07, 148.17]] },
-  { key: 'shop', label: 'Shop', poly: [[41.7, 208.7], [31.12, 208.07], [30.69, 193.25], [41.7, 193.25]] },
   { key: 'park', label: 'Park', poly: [[94.9, 97.26], [72.52, 97.26], [72.52, 64.03], [118.18, 64.03], [121.6, 88.6], [96.4, 95.6]] },
 ];
 
@@ -129,6 +141,7 @@ export const GREEN_PARADISE_LAYOUT: SiteLayout = {
   roads: ROADS,
   reserved: AREAS,
   plots: PLOTS,
+  startingStatus: Object.fromEntries(PLOTS.map((p) => [p.no, UNSOLD.includes(p.no) ? 'available' : 'sold'])),
   surroundings: {
     roads: [
       {

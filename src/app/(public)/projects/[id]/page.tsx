@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, CalendarCheck, Compass, MapPin, MessageCircle, Phone, Route, Ruler } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
@@ -15,7 +15,7 @@ import { AmenitiesGrid } from '@/components/sections/AmenitiesGrid';
 import { LocationSection } from '@/components/sections/LocationSection';
 import { PlotSizeExplorer } from '@/components/home/PlotSizeExplorer';
 import { PlotPickerBanner } from '@/components/plots/PlotPickerBanner';
-import { layoutForProject, statusOf } from '@/lib/layouts';
+import { isPlot, layoutForProject, statusOf } from '@/lib/layouts';
 import { locationForProject } from '@/lib/layouts/locations';
 import { LocationBoard } from '@/components/projects/LocationBoard';
 import { ProjectActionBar } from '@/components/projects/ProjectActionBar';
@@ -98,7 +98,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const { tel, wa } = phoneLinks(phones[0]);
   const status = STATUS_LABEL[project.status] ?? project.status;
 
-  const available = plotLayout ? plotLayout.plots.filter((p) => statusOf(project.plotStatus, p.no, plotLayout) === 'available').length : null;
+  const available = plotLayout ? plotLayout.plots.filter((p) => isPlot(p) && statusOf(project.plotStatus, p.no, plotLayout) === 'available').length : null;
   const facts = [
     { Icon: Compass, k: 'Status', v: available != null ? `${status} · ${available} plots open` : status },
     extras && { Icon: Ruler, k: 'Plot sizes', v: extras.plotRange },
@@ -292,7 +292,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {amenities.length > 0 && (
-        <AmenitiesGrid amenities={amenities} eyebrow="Amenities" title={`Amenities at ${project.name.replace(/^Vishthaw\s+/i, '')}`} text="Everything below is part of the layout, so you can start building as soon as your plans are ready." autoplay />
+        <AmenitiesGrid amenities={amenities} eyebrow="Amenities" title={`Amenities at ${project.name.replace(/^Vishthaw\s+/i, '')}`} text="Everything below is part of the layout, so you can start building as soon as your plans are ready." autoplay leaf={/green paradise/i.test(project.name)} />
       )}
 
       {!boardLocation && extras && <LocationSection />}

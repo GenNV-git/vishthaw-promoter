@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import Link from 'next/link';
 import { ArrowRight, Box, Check, MapPin, MousePointerClick, Navigation } from 'lucide-react';
 import { Container } from '@/components/ui/Container';

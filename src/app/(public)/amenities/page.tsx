@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { Building2, Lamp, Route, ShieldCheck, Trees, Zap } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -58,7 +58,7 @@ export default async function AmenitiesPage() {
         </Container>
       </section>
 
-      <AmenitiesGrid amenities={amenities} eyebrow="What every plot comes with" title="Amenities at Green Paradise" autoplay />
+      <AmenitiesGrid amenities={amenities} eyebrow="What every plot comes with" title="Amenities at Green Paradise" autoplay leaf />
 
       {/* real photos */}
       <section className="bg-white py-20 md:py-28">

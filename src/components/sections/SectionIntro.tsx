@@ -9,6 +9,7 @@ export function SectionIntro({
   onDark,
   accent,
   center,
+  leaf,
   className,
   children,
 }: {
@@ -19,6 +20,8 @@ export function SectionIntro({
   /** Brand-blue heading, for a few hero-level sections only. */
   accent?: boolean;
   center?: boolean;
+  /** Green leaf on the eyebrow: Green Paradise sections only. */
+  leaf?: boolean;
   /** @deprecated kept for older call sites */
   mark?: boolean;
   className?: string;
@@ -26,7 +29,7 @@ export function SectionIntro({
 }) {
   return (
     <div className={cn('max-w-2xl', center && 'mx-auto text-center', className)}>
-      {eyebrow && <Eyebrow center={center} onDark={onDark} className="mb-4">{eyebrow}</Eyebrow>}
+      {eyebrow && <Eyebrow center={center} onDark={onDark} leaf={leaf} className="mb-4">{eyebrow}</Eyebrow>}
       <h2 data-reveal="up" className={cn('h-section', onDark ? 'text-white' : accent ? 'text-brand-600' : 'text-navy-900')}>
         {title}
       </h2>

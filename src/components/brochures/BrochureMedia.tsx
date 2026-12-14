@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { cn } from '@/lib/utils/cn';
 import { layoutById } from '@/lib/layouts';
 import { PlanChart } from '@/components/plots/PlanChart';

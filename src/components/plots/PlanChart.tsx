@@ -133,7 +133,7 @@ export function PlanChart({
       viewBox={`${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`}
       className={cn('block h-auto w-full select-none', className)}
       role={onPick ? 'group' : 'img'}
-      aria-label={`${layout.projectName} layout plan, ${layout.plots.length} plots. North is at the top.`}
+      aria-label={`${layout.projectName} layout plan, ${layout.plots.filter((p) => p.kind !== 'shop').length} plots. North is at the top.`}
       fontFamily="inherit"
     >
       {!deco && (

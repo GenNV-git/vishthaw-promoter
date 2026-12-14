@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { Container } from '@/components/ui/Container';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { IconTile } from '@/components/ui/IconTile';
@@ -41,6 +41,7 @@ export function AmenitiesGrid({
   text = 'Walk into Green Paradise and the essentials are already there, so you can start building as soon as your plans are ready.',
   max,
   autoplay = false,
+  leaf = false,
 }: {
   amenities: Pick<Amenity, 'id' | 'title' | 'description' | 'icon'>[];
   eyebrow?: string;
@@ -49,6 +50,8 @@ export function AmenitiesGrid({
   max?: number;
   /** Run the cards as a moving carousel, one card a second. */
   autoplay?: boolean;
+  /** Green leaf accents: Green Paradise pages only. */
+  leaf?: boolean;
 }) {
   const list = max ? amenities.slice(0, max) : amenities;
   const card = (a: (typeof list)[number]) => {
@@ -88,13 +91,16 @@ export function AmenitiesGrid({
   };
   return (
     <section className="relative overflow-hidden bg-sand-100 py-20 md:py-28">
-      <div aria-hidden className="bg-chevrons absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]" />
       <div aria-hidden className="absolute -right-32 top-10 h-80 w-80 rounded-full bg-brand-500/[0.10] blur-3xl" />
       <div aria-hidden className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-emerald-500/[0.10] blur-3xl" />
-      <LeafSprig id="am-l" className="absolute -left-4 top-16 hidden w-24 opacity-30 md:block lg:w-32" />
-      <LeafSprig id="am-r" flip className="absolute -right-2 bottom-10 hidden w-20 opacity-25 md:block lg:w-28" />
+      {leaf && (
+        <>
+          <LeafSprig id="am-l" className="absolute -left-4 top-16 hidden w-24 opacity-30 md:block lg:w-32" />
+          <LeafSprig id="am-r" flip className="absolute -right-2 bottom-10 hidden w-20 opacity-25 md:block lg:w-28" />
+        </>
+      )}
       <Container className="relative">
-        <SectionIntro center eyebrow={eyebrow} title={title} text={text} />
+        <SectionIntro center eyebrow={eyebrow} title={title} text={text} leaf={leaf} />
         {autoplay ? (
           <div className="mt-10 sm:mt-14">
             <CardCarousel label={title} itemClassName="w-[74%] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">

@@ -4,10 +4,10 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { GridPattern } from '@/components/graphics/GridPattern';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { CtaBand } from '@/components/sections/CtaBand';
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import Link from 'next/link';
 import { PlotBooking } from '@/components/plots/PlotBooking';
-import { layoutForProject, sqft, statusOf } from '@/lib/layouts';
+import { isPlot, layoutForProject, sqft, statusOf } from '@/lib/layouts';
 import { loadProject, loadProjects, loadSettings } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -46,11 +46,12 @@ export default async function PlotsPage({ params }: { params: Promise<{ id: stri
   const settings = await loadSettings();
   const hero = mediaFor(layout.heroImage || project.coverImage);
   const heroSize = hero ? { w: hero.w, h: hero.h } : undefined;
-  const available = layout.plots.filter((p) => statusOf(project.plotStatus, p.no, layout) === 'available').length;
-  const sizes = layout.plots.map((p) => sqft(p.areaSqm));
+  const plotsOnly = layout.plots.filter(isPlot);
+  const available = plotsOnly.filter((p) => statusOf(project.plotStatus, p.no, layout) === 'available').length;
+  const sizes = plotsOnly.map((p) => sqft(p.areaSqm));
   const facts = [
     { k: 'Site area', v: `${layout.siteAreaSqm.toLocaleString('en-IN')} m²` },
-    { k: 'Plots', v: String(layout.plots.length) },
+    { k: 'Plots', v: String(plotsOnly.length) },
     { k: 'Plot sizes', v: `≈ ${Math.min(...sizes).toLocaleString('en-IN')}–${Math.max(...sizes).toLocaleString('en-IN')} sq ft` },
     ...layout.facts,
   ];
@@ -75,7 +76,7 @@ export default async function PlotsPage({ params }: { params: Promise<{ id: stri
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <span className="rounded-md bg-gold-500 px-4 py-2 text-xs font-semibold text-navy-950">
-            {available} of {layout.plots.length} plots available
+            {available} of {plotsOnly.length} plots available
           </span>
           {project.location && (
             <span className="rounded-md border border-navy-900/15 bg-white px-4 py-2 text-xs font-medium text-navy-900">

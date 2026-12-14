@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { ArrowRight, ArrowUpRight, CalendarCheck, Download, Eye, Handshake, Instagram, LayoutTemplate, Play, Quote, Users } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -21,6 +21,7 @@ import {
   instagramPostUrl,
 } from '@/lib/founder';
 import { cn } from '@/lib/utils/cn';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 const STAT_ICONS = { years: Handshake, layouts: LayoutTemplate, families: Users } as const;
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -140,7 +141,7 @@ export function FounderStory() {
         <div className="mt-14 grid items-start gap-12 lg:mt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <figure data-reveal="up" className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-navy-900 via-navy-950 to-navy-950 p-8 text-white shadow-[0_40px_80px_-40px_rgba(13,40,68,0.8)] sm:p-10">
             <span aria-hidden className="absolute -bottom-24 -right-16 h-56 w-56 rounded-full bg-gold-500/20 blur-3xl" />
-            <span aria-hidden className="bg-chevrons-light absolute inset-0" />
+            <StarScatter tone="light" seed={31} spacing={100} className="absolute inset-0" />
             <Quote aria-hidden size={40} strokeWidth={1.3} className="relative text-gold-400" />
             <blockquote className="relative mt-5 font-serif text-[clamp(1.6rem,1.2rem+1.3vw,2.3rem)] font-medium italic leading-[1.28] text-gold-400">
               {FOUNDER.quote}
@@ -379,7 +380,7 @@ export function FounderCta() {
     <section className="bg-white pb-20 md:pb-28">
       <Container>
         <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-navy-900 via-navy-950 to-navy-950 px-6 py-14 text-center text-white shadow-[0_40px_80px_-40px_rgba(13,40,68,0.8)] sm:px-12 md:py-16">
-          <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10" />
+          <StarScatter tone="light" seed={37} className="absolute inset-0 -z-10" />
           <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full border-[36px] border-white/[0.06]" />
           <div aria-hidden className="absolute -bottom-28 left-1/3 -z-10 h-64 w-64 rounded-full bg-gold-500/25 blur-3xl" />
           <Eyebrow center onDark>

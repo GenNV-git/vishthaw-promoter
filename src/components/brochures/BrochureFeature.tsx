@@ -1,10 +1,11 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { ArrowUpRight, Check, FileText, Lock } from 'lucide-react';
 import { useBrochureGate } from './useBrochureGate';
 import type { BrochureListItem } from './BrochureLibrary';
 import { cn } from '@/lib/utils/cn';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 const INSIDE = ['Master layout with every plot size', 'Location advantages and drive times', 'Route map from GST Road', 'Amenities and contact details'];
 
@@ -20,7 +21,7 @@ export function BrochureFeature({ brochure, compact, className }: { brochure: Br
     <>
       <article className={cn('grid overflow-hidden rounded-[28px] border border-navy-900/10 bg-white shadow-soft sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]', className)}>
         <div className="relative isolate flex items-center justify-center overflow-hidden bg-gradient-to-br from-navy-900 to-navy-950 px-8 py-8 sm:py-10">
-          <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10" />
+          <StarScatter tone="light" seed={17} spacing={90} className="absolute inset-0 -z-10" />
           <div aria-hidden className="absolute bottom-0 left-1/2 -z-10 h-1/2 w-3/4 -translate-x-1/2 rounded-full bg-gold-500/30 blur-3xl" />
           {cover ? (
             <button type="button" onClick={() => gate.open(brochure)} className="group relative w-full max-w-[160px] transition-transform sm:max-w-[220px] duration-500 ease-premium [transform:rotate(-4deg)] hover:[transform:rotate(0deg)_translateY(-6px)]" aria-label={`Open ${brochure.title}`}>

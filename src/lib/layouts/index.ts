@@ -32,8 +32,9 @@ export function layoutById(id: string | null | undefined): SiteLayout | null {
 
 /** Plot count and size range for one-line summaries ("15 plots · 1,865–2,192 sq ft"). */
 export function layoutSummary(l: SiteLayout): string {
-  const sizes = l.plots.map((p) => Math.round(p.areaSqm * 10.7639));
-  return `${l.plots.length} plots · ${Math.min(...sizes).toLocaleString('en-IN')}–${Math.max(...sizes).toLocaleString('en-IN')} sq ft`;
+  const plots = l.plots.filter((p) => p.kind !== 'shop');
+  const sizes = plots.map((p) => Math.round(p.areaSqm * 10.7639));
+  return `${plots.length} plots · ${Math.min(...sizes).toLocaleString('en-IN')}–${Math.max(...sizes).toLocaleString('en-IN')} sq ft`;
 }
 
 /**

@@ -7,7 +7,7 @@ import { ProjectSpotlight } from '@/components/projects/ProjectSpotlight';
 import { ProjectsBrowser } from '@/components/projects/ProjectsBrowser';
 import { Container } from '@/components/ui/Container';
 import { SectionIntro } from '@/components/sections/SectionIntro';
-import { layoutForProject } from '@/lib/layouts';
+import { isPlot, layoutForProject } from '@/lib/layouts';
 import { locationForProject } from '@/lib/layouts/locations';
 import { PROJECT_EXTRAS, STATS } from '@/lib/company';
 import { MEDIA } from '@/lib/media';
@@ -39,6 +39,7 @@ export default async function ProjectsPage() {
         image={MEDIA.homeHero.src}
         imageSize={{ w: MEDIA.homeHero.w, h: MEDIA.homeHero.h }}
         imageAlt={MEDIA.homeHero.alt}
+        imageOnPhones={false}
       >
         <dl className="mt-8 flex flex-wrap gap-3">
           {[
@@ -62,6 +63,7 @@ export default async function ProjectsPage() {
           intro={paragraphs(lead.description)[0]}
           plotRange={PROJECT_EXTRAS[lead.id]?.plotRange ?? 'Ask for plot sizes'}
           phone={settings.contact?.phones?.[0]}
+          headingFirst
         />
       )}
 
@@ -77,7 +79,7 @@ export default async function ProjectsPage() {
       )}
 
       {spot && spotLayout && (
-        <ProjectSpotlight projectId={spot.id} name={spot.name} plots={spotLayout.plots.length} siteAreaSqm={spotLayout.siteAreaSqm} location={locationForProject(spot)} />
+        <ProjectSpotlight projectId={spot.id} name={spot.name} plots={spotLayout.plots.filter(isPlot).length} siteAreaSqm={spotLayout.siteAreaSqm} location={locationForProject(spot)} />
       )}
 
       <CompletedProjects initial={20} tone="light" />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -13,6 +13,7 @@ import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils/cn';
 import type { ProjectOption } from '@/components/forms/EnquiryForm';
 import entrancePhoto from '../../../public/img/green-paradise-entrance-popup.jpg';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 /**
  * Call-back form that opens once per visit, 15 seconds after the visitor
@@ -176,7 +177,7 @@ export function EnquiryPopup({
       <div className="grid grid-cols-[minmax(0,1fr)] md:min-h-[540px] md:grid-cols-[0.92fr_1.08fr]">
         {/* ---------- Blue panel with the entrance photo, shown whole (tablet / desktop) ---------- */}
         <div className="relative hidden overflow-hidden bg-gradient-to-br from-navy-900 to-navy-950 p-8 text-white md:flex md:flex-col">
-          <div aria-hidden className="bg-chevrons-light absolute inset-0" />
+          <StarScatter tone="light" seed={23} spacing={100} className="absolute inset-0" />
           <div aria-hidden className="absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-gold-500/25 blur-3xl" />
           <div className="relative">
             <p className="text-[11px] font-semibold tracking-[0.22em] text-gold-400">VISHTHAW PROMOTERS</p>
@@ -202,7 +203,7 @@ export function EnquiryPopup({
         <div className="relative min-w-0">
           {/* ---------- Blue header (phones / small tablets) ---------- */}
           <div className="relative h-[86px] overflow-hidden bg-gradient-to-br from-navy-900 to-navy-950 md:hidden">
-            <div aria-hidden className="bg-chevrons-light absolute inset-0" />
+            <StarScatter tone="light" seed={29} spacing={64} minSize={9} maxSize={16} className="absolute inset-0" />
             <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold-500/30 blur-2xl" />
             <span aria-hidden className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-gold-500 via-gold-400 to-transparent" />
           </div>

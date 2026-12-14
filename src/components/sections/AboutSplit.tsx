@@ -1,5 +1,4 @@
-import Image from 'next/image';
-import { LeafSprig } from '@/components/brand/Leaf';
+import Image from '@/components/ui/Img';
 import { ArrowRight, Check } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
@@ -18,7 +17,6 @@ export function AboutSplit({ title, text }: { title: string; text?: string }) {
   const big = MEDIA.moments[0];
   return (
     <section className="relative overflow-hidden bg-ivory-100 py-20 md:py-28">
-      <LeafSprig id="about-leaf" flip className="absolute -right-3 bottom-8 w-20 opacity-25 sm:w-28" />
       <div aria-hidden className="bg-dots absolute left-0 top-10 h-64 w-64 opacity-60 [mask-image:radial-gradient(closest-side,#000,transparent)]" />
       <Container>
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">

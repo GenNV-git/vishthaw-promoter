@@ -18,6 +18,8 @@ export interface LayoutPlot {
   facing: Facing[];
   /** Area in square metres, worked out from the printed dimensions. */
   areaSqm: number;
+  /** A shop site sold like a plot (picked and booked the same way, but not counted as a plot). */
+  kind?: 'shop';
 }
 
 export interface LayoutArea {
@@ -138,6 +140,12 @@ export interface SiteLayout {
 
 /** The plot's printed name: "47N", or the number. */
 export const plotLabel = (p: Pick<LayoutPlot, 'no' | 'label'>) => p.label ?? String(p.no);
+
+/** "Plot 12", "Plot 47N" or "Shop". */
+export const unitName = (p: Pick<LayoutPlot, 'no' | 'label' | 'kind'>) => (p.kind === 'shop' ? 'Shop' : `Plot ${plotLabel(p)}`);
+
+/** Plots only (a shop site is picked like a plot but not counted as one). */
+export const isPlot = (p: Pick<LayoutPlot, 'kind'>) => p.kind !== 'shop';
 
 export const SQFT_PER_SQM = 10.7639;
 export const sqft = (sqm: number) => Math.round(sqm * SQFT_PER_SQM);

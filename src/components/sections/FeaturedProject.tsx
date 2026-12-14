@@ -29,6 +29,7 @@ export function FeaturedProject({
   intro,
   plotRange,
   phone,
+  headingFirst = false,
 }: {
   id: string;
   name: string;
@@ -37,6 +38,8 @@ export function FeaturedProject({
   plotRange: string;
   /** Main call number from site settings. */
   phone?: string;
+  /** Phones: show 'Ongoing project · Open for booking · name' above the logo and photos. */
+  headingFirst?: boolean;
 }) {
   const specs = [
     { Icon: Ruler, k: 'Plot sizes', v: plotRange },
@@ -44,12 +47,34 @@ export function FeaturedProject({
     { Icon: ShieldCheck, k: 'Approval', v: 'DTCP approved layout' },
     { Icon: Trees, k: 'Inside the layout', v: 'Park, street lights, CCTV' },
   ];
+  const head = (
+    <>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <Eyebrow leaf>Ongoing project</Eyebrow>
+          <span className="inline-flex items-center gap-2 rounded-full bg-brand-600/[0.14] px-3 py-1 text-xs font-semibold text-brand-600 ring-1 ring-brand-600/30">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500/60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
+            </span>
+            Open for booking
+          </span>
+        </div>
+        <h2 data-reveal="up" className="h-section mt-4 text-navy-900">
+          {name}
+        </h2>
+        {location && (
+          <p data-reveal="up" className="mt-4 flex items-start gap-2 font-medium text-charcoal-700">
+            <MapPin size={18} className="mt-0.5 shrink-0 text-brand-600" /> {location}
+          </p>
+        )}
+    </>
+  );
+
   const tel = phone ? `tel:${phone.replace(/\s/g, '')}` : undefined;
 
   return (
     <section id="featured-project" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#eff5fa] to-white py-14 md:py-24">
-      {/* light backdrop: masked chevrons and soft logo-blue and gold glows */}
-      <div aria-hidden className="bg-chevrons absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_80%_70%_at_85%_10%,#000_10%,transparent_70%)]" />
+      {/* light backdrop: soft logo-blue and gold glows */}
       <div aria-hidden className="absolute -right-40 -top-48 -z-10 h-[30rem] w-[30rem] rounded-full bg-brand-500/[0.12] blur-3xl" />
       <div aria-hidden className="absolute -bottom-56 -left-48 -z-10 h-[32rem] w-[32rem] rounded-full bg-gold-500/[0.10] blur-3xl" />
       <div aria-hidden className="absolute left-[8%] top-[18%] -z-10 h-72 w-72 rounded-full bg-emerald-500/[0.09] blur-3xl" />
@@ -58,6 +83,7 @@ export function FeaturedProject({
 
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
+          {headingFirst && <div className="-mb-6 min-w-0 lg:hidden">{head}</div>}
           {/* ------------------------------ visuals ------------------------------ */}
           <div className="relative min-w-0">
             <div aria-hidden className="bg-dots-gold absolute -left-5 top-10 hidden h-24 w-24 rounded-lg opacity-70 sm:block" />
@@ -74,6 +100,7 @@ export function FeaturedProject({
                 aspect={4 / 3}
                 sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw"
                 surface="light"
+                bars={false}
                 label={`${name} site photos`}
               />
             </div>
@@ -81,24 +108,7 @@ export function FeaturedProject({
 
           {/* ------------------------------ details ------------------------------ */}
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <Eyebrow>Ongoing project</Eyebrow>
-              <span className="inline-flex items-center gap-2 rounded-full bg-brand-600/[0.14] px-3 py-1 text-xs font-semibold text-brand-600 ring-1 ring-brand-600/30">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500/60 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
-                </span>
-                Open for booking
-              </span>
-            </div>
-            <h2 data-reveal="up" className="h-section mt-4 text-navy-900">
-              {name}
-            </h2>
-            {location && (
-              <p data-reveal="up" className="mt-4 flex items-start gap-2 font-medium text-charcoal-700">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-brand-600" /> {location}
-              </p>
-            )}
+            <div className={headingFirst ? 'hidden lg:block' : undefined}>{head}</div>
             {intro && (
               <p data-reveal="up" style={{ ['--d' as string]: '80ms' }} className="mt-6 text-[15px] leading-relaxed text-charcoal-700 sm:text-base">
                 {intro}

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { Eye, Target } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { PageHeader } from '@/components/layout/PageHeader';

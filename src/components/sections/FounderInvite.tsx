@@ -1,8 +1,9 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { FOUNDER } from '@/lib/founder';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 /**
  * About page: the way into the Founder page (it is not in the main menu).
@@ -15,7 +16,7 @@ export function FounderInvite() {
     <section className="bg-white pb-6 pt-4 md:pb-10">
       <Container>
         <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-navy-900 via-navy-950 to-navy-950 text-white shadow-[0_40px_80px_-40px_rgba(13,40,68,0.8)]">
-          <div aria-hidden className="bg-chevrons-light absolute inset-0 -z-10" />
+          <StarScatter tone="light" seed={13} className="absolute inset-0 -z-10" />
           <div aria-hidden className="absolute -left-20 -top-24 -z-10 h-72 w-72 rounded-full border-[36px] border-white/[0.06]" />
           <div aria-hidden className="absolute -bottom-24 right-[18%] -z-10 h-72 w-72 rounded-full bg-gold-500/25 blur-3xl" />
 

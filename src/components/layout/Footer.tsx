@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container';
 import type { SiteSettings } from '@/lib/firebase/types';
 import { DEVELOPER, SITE_NAME, SITE_TAGLINE } from '@/lib/site-config';
 import { BRANCH_OFFICE } from '@/lib/company';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 const EXPLORE = [
   { href: '/projects', label: 'Projects' },
@@ -39,12 +40,12 @@ export function Footer({
 
   return (
     <footer className="relative isolate overflow-hidden bg-[#0b223d] text-white/70">
-      <div aria-hidden className="bg-star-lattice absolute inset-0 -z-10" />
+      <StarScatter tone="light" seed={41} className="absolute inset-0 -z-10" />
       <div aria-hidden className="absolute -left-40 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-gold-500/[0.07] blur-3xl" />
 
       {/* top strip */}
       <div className="relative isolate bg-[#0e61a4]">
-        <div aria-hidden className="bg-star-lattice absolute inset-0 -z-10 opacity-70" />
+        <StarScatter tone="light" seed={43} spacing={80} minSize={10} maxSize={18} className="absolute inset-0 -z-10" />
         <Container className="flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
           <div>
             <p className="font-display text-2xl font-semibold text-white">Ready to see Green Paradise?</p>

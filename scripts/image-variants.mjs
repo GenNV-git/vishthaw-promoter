@@ -4,6 +4,11 @@
  * size it actually shows. The list of copies goes to src/lib/image-variants.json,
  * which src/lib/image-loader.ts reads.
  *
+ * It also makes a tiny blurred preview of every photo (not the logos), kept
+ * in src/lib/image-blur.json: the page shows it at once while the real photo
+ * downloads, so a slow phone sees a soft version of the picture instead of an
+ * empty box.
+ *
  * Run it after adding or replacing photos:   npm run images
  * (`npm run build` runs it too.) Copies that are already up to date are skipped.
  */
@@ -15,9 +20,13 @@ const ROOT = path.resolve('public');
 const SOURCES = ['img', 'brochures', 'brand'];
 const OUT = path.join(ROOT, 'v');
 const WIDTHS = [256, 384, 512, 640, 750, 828, 1080, 1600];
-/* Banners carry text, so their copies are saved a little sharper. */
-const qualityFor = (rel) => (rel.startsWith('img/banners/') ? 90 : 80);
+/* Banners carry text, so their copies are saved a little sharper (the phone
+   banners at 84: the same look on a phone screen, about a quarter lighter). */
+const qualityFor = (rel) => (rel.startsWith('img/banners/mobile/') ? 84 : rel.startsWith('img/banners/') ? 90 : 80);
 const MANIFEST = path.resolve('src/lib/image-variants.json');
+const BLUR = path.resolve('src/lib/image-blur.json');
+/* Blurred previews only for photos: logos and icons have see-through parts. */
+const wantsBlur = (rel) => !rel.startsWith('brand/') && !/icon|logo/i.test(rel);
 const EXT = /\.(webp|jpe?g|png)$/i;
 
 function walk(dir) {
@@ -29,6 +38,7 @@ function walk(dir) {
 }
 
 const manifest = {};
+const blur = {};
 let made = 0;
 
 for (const file of SOURCES.flatMap((s) => walk(path.join(ROOT, s))).sort()) {
@@ -44,7 +54,12 @@ for (const file of SOURCES.flatMap((s) => walk(path.join(ROOT, s))).sort()) {
     made++;
   }
   manifest[`/${rel}`] = widths;
+  if (wantsBlur(rel)) {
+    const tiny = await sharp(file).resize({ width: 16 }).webp({ quality: 45 }).toBuffer();
+    blur[`/${rel}`] = `data:image/webp;base64,${tiny.toString('base64')}`;
+  }
 }
 
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + '\n');
+fs.writeFileSync(BLUR, JSON.stringify(blur, null, 1) + '\n');
 console.log(`image-variants: ${Object.keys(manifest).length} photos, ${made} new copies`);

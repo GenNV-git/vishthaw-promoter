@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { IntroCleanup } from './IntroCleanup';
 
 /** Hides the intro (and the hero's wait for it) once it has played. */

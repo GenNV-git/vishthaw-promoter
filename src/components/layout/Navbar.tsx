@@ -150,7 +150,7 @@ export function Navbar({
       <div className={cn('fixed inset-0 z-[160] lg:hidden', menuOpen ? 'pointer-events-auto' : 'pointer-events-none')} aria-hidden={!menuOpen}>
         <div onClick={() => setMenuOpen(false)} className={cn('absolute inset-0 bg-navy-950/50 backdrop-blur-sm transition-opacity duration-500', menuOpen ? 'opacity-100' : 'opacity-0')} />
         <div className={cn('absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white transition-transform duration-500 ease-premium', menuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full')}>
-          <div className="bg-chevrons flex items-center justify-between border-b border-navy-900/10 px-5 py-4">
+          <div className="flex items-center justify-between border-b border-navy-900/10 px-5 py-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="Vishthaw Promoters" width={400} height={87} className="h-9 w-auto" />
             <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-lg bg-navy-900 text-white">

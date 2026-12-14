@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { InfraIcon, infraKind } from '@/components/graphics/animated/InfraIcons';
 import { MaskedText, FadeIn } from '@/components/motion/MaskedText';

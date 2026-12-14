@@ -3,6 +3,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { Faq } from '@/components/sections/Faq';
+import { StarScatter } from '@/components/brand/StarScatter';
 
 /** FAQ section: heading and a help card on the left, the accordion on the right. */
 export function FaqBlock({ phone }: { phone?: string }) {
@@ -14,7 +15,7 @@ export function FaqBlock({ phone }: { phone?: string }) {
           <div>
             <SectionIntro eyebrow="FAQ" title="Questions buyers ask us" text="Clear answers on approvals, documents, loans and site visits, so you can decide with confidence." />
             <div data-reveal="up" className="relative mt-9 overflow-hidden rounded-[24px] bg-gradient-to-br from-navy-900 to-navy-950 p-6 text-white sm:p-7">
-              <div aria-hidden className="bg-chevrons-light absolute inset-0" />
+              <StarScatter tone="light" seed={19} spacing={90} className="absolute inset-0" />
               <Headphones size={30} className="relative text-gold-400" />
               <p className="relative mt-4 font-display text-xl font-semibold">Still have questions?</p>
               <p className="relative mt-1.5 text-sm leading-relaxed text-white/80">We are here to help. Tell us what you are looking for and we will call you back.</p>

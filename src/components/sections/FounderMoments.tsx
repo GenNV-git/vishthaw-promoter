@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { Container } from '@/components/ui/Container';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { MEDIA } from '@/lib/media';
@@ -16,7 +16,7 @@ export function FounderMoments() {
               key={p.src}
               data-reveal="up"
               style={{ ['--d' as string]: `${(i % 3) * 80}ms`, flexGrow: p.w / p.h, flexBasis: `calc(${(p.w / p.h).toFixed(3)} * var(--row))` }}
-              className="group overflow-hidden rounded-xl bg-navy-950 sm:rounded-2xl shadow-[0_18px_40px_-28px_rgba(13,40,68,0.7)]"
+              className="group overflow-hidden rounded-xl bg-sand-100 sm:rounded-2xl shadow-[0_18px_40px_-28px_rgba(13,40,68,0.7)]"
             >
               <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 1024px) 45vw, (min-width: 640px) 60vw, 50vw" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
             </figure>

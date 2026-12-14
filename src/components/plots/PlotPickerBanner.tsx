@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Box } from 'lucide-react';
 import { GridPattern } from '@/components/graphics/GridPattern';
-import type { SiteLayout } from '@/lib/layouts';
+import { isPlot, type SiteLayout } from '@/lib/layouts';
 import { PlanChart } from './PlanChart';
 
 /** Invitation to the 3D plot picker, shown on a project's page. */
@@ -22,7 +22,7 @@ export function PlotPickerBanner({ projectId, layout }: { projectId: string; lay
           Choose your plot <em className="font-normal text-gold-300">in 3D</em>
         </h2>
         <p className="mt-3 leading-relaxed text-ivory-100/70">
-          Walk around {layout.projectName}, compare all {layout.plots.length} plots by size and facing, and send a booking
+          Walk around {layout.projectName}, compare all {layout.plots.filter(isPlot).length} plots by size and facing, and send a booking
           request in a minute.
         </p>
         <span className="mt-7 inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-gold-300 to-gold-600 px-6 py-3 text-sm font-semibold text-navy-950 transition-transform duration-300 group-hover:-translate-y-0.5">

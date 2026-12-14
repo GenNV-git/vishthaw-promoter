@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/ui/Img';
 import { ArrowLeft, ArrowRight, CalendarCheck, Download, Globe2, MessageSquareText } from 'lucide-react';
 import { useBrochureGate } from '@/components/brochures/useBrochureGate';
 import type { BrochureListItem } from '@/components/brochures/BrochureLibrary';
