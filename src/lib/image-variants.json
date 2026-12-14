@@ -520,5 +520,23 @@
  ],
  "/img/leaders/karthikeyan.webp": [
   256
+ ],
+ "/img/videos/project-film.webp": [
+  256,
+  384,
+  512,
+  640,
+  750,
+  828,
+  1080
+ ],
+ "/img/videos/reel-1.jpg": [
+  256
+ ],
+ "/img/videos/reel-2.jpg": [
+  256
+ ],
+ "/img/videos/reel-3.jpg": [
+  256
  ]
 }

@@ -21,6 +21,8 @@ import { FaqBlock } from '@/components/sections/FaqBlock';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { layoutForProject } from '@/lib/layouts';
 import { PlotPickerShowcase } from '@/components/plots/PlotPickerShowcase';
+import { ProjectVideoSection } from '@/components/videos/ProjectVideoSection';
+import { HOME_VIDEOS } from '@/lib/videos';
 import { BRANCH_OFFICE, GREEN_PARADISE_DIRECTIONS_URL, PROJECT_EXTRAS } from '@/lib/company';
 import { loadAmenities, loadProjects, loadSettings, paragraphs, phoneLinks } from '@/lib/site-data';
 
@@ -87,6 +89,7 @@ export default async function HomePage() {
         <PlotPickerShowcase projectId={pickerProject.id} layout={pickerLayout} plotStatus={pickerProject.plotStatus} />
       )}
 
+      <ProjectVideoSection videos={HOME_VIDEOS} projectHref={`/projects/${HOME_VIDEOS.featured.projectSlug}`} />
       <AmenitiesGrid amenities={amenities} max={8} />
       <LocationSection compact />
       <WhyChoose phone={phones[0]} />

@@ -16,6 +16,9 @@ import { LocationSection } from '@/components/sections/LocationSection';
 import { PlotSizeExplorer } from '@/components/home/PlotSizeExplorer';
 import { PlotPickerBanner } from '@/components/plots/PlotPickerBanner';
 import { isPlot, layoutForProject, statusOf } from '@/lib/layouts';
+import { videosForProject } from '@/lib/videos';
+import { MediaTabs } from '@/components/videos/MediaTabs';
+import { VideoShowcase } from '@/components/videos/VideoShowcase';
 import { locationForProject } from '@/lib/layouts/locations';
 import { LocationBoard } from '@/components/projects/LocationBoard';
 import { ProjectActionBar } from '@/components/projects/ProjectActionBar';
@@ -94,6 +97,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   // no description yet: use the overview written from the layout plan, if there is one
   const body = paragraphs(project.description).length ? paragraphs(project.description) : plotLayout?.overview ?? [];
   const gallery = (project.galleryImages ?? []).filter(Boolean);
+  const projectVideos = videosForProject(project.id);
   const phones = settings.contact?.phones ?? [];
   const { tel, wa } = phoneLinks(phones[0]);
   const status = STATUS_LABEL[project.status] ?? project.status;
@@ -225,31 +229,43 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 )}
               </div>
 
-              {/* gallery: every photo at its own shape */}
-              {gallery.length > 0 && (
+              {/* gallery: every photo at its own shape, plus the project's videos */}
+              {(gallery.length > 0 || projectVideos) && (
                 <div className="mt-14">
-                  <h3 className="font-display text-2xl font-semibold text-navy-900">Photo gallery</h3>
-                  <p className="mt-1 text-sm text-charcoal-500">Real photos from the site, plus the brochure&apos;s artist&apos;s impression.</p>
-                  <div className="mt-6 columns-2 gap-3 sm:gap-4 [&>*]:mb-3 sm:[&>*]:mb-4">
-                    {gallery.map((src, i) => {
-                      const m = mediaFor(src);
-                      return (
-                        <figure key={src + i} data-reveal="up" style={{ ['--d' as string]: `${(i % 2) * 90}ms` }} className="group relative break-inside-avoid overflow-hidden rounded-2xl bg-sand-100 ring-1 ring-navy-900/10">
-                          {isRender(src) && (
-                            <span className="absolute right-2.5 top-2.5 z-10 rounded-md bg-navy-950/60 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">Artist&apos;s impression</span>
-                          )}
-                          <Image
-                            src={src}
-                            alt={m?.alt ?? (isRender(src) ? `${project.name}, artist's impression` : `${project.name}, photo ${i + 1}`)}
-                            width={m?.w ?? 1200}
-                            height={m?.h ?? 900}
-                            sizes="(max-width: 1024px) 50vw, 380px"
-                            className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
-                          />
-                        </figure>
-                      );
-                    })}
-                  </div>
+                  <h3 className="font-display text-2xl font-semibold text-navy-900">{projectVideos ? 'Gallery' : 'Photo gallery'}</h3>
+                  <p className="mt-1 text-sm text-charcoal-500">
+                    {projectVideos ? 'Real photos and videos from the site' : 'Real photos from the site'}, plus the brochure&apos;s artist&apos;s impression.
+                  </p>
+                  {(() => {
+                    const photos = (
+                      <div className="columns-2 gap-3 sm:gap-4 [&>*]:mb-3 sm:[&>*]:mb-4">
+                        {gallery.map((src, i) => {
+                          const m = mediaFor(src);
+                          return (
+                            <figure key={src + i} data-reveal="up" style={{ ['--d' as string]: `${(i % 2) * 90}ms` }} className="group relative break-inside-avoid overflow-hidden rounded-2xl bg-sand-100 ring-1 ring-navy-900/10">
+                              {isRender(src) && (
+                                <span className="absolute right-2.5 top-2.5 z-10 rounded-md bg-navy-950/60 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">Artist&apos;s impression</span>
+                              )}
+                              <Image
+                                src={src}
+                                alt={m?.alt ?? (isRender(src) ? `${project.name}, artist's impression` : `${project.name}, photo ${i + 1}`)}
+                                width={m?.w ?? 1200}
+                                height={m?.h ?? 900}
+                                sizes="(max-width: 1024px) 50vw, 380px"
+                                className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                              />
+                            </figure>
+                          );
+                        })}
+                      </div>
+                    );
+                    if (!projectVideos) return <div className="mt-6">{photos}</div>;
+                    return (
+                      <div className="mt-6">
+                        <MediaTabs photos={gallery.length > 0 ? photos : <p className="text-sm text-charcoal-500">Photos coming soon.</p>} videos={<VideoShowcase videos={projectVideos} layout="stacked" placement="project_gallery" />} />
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
 
