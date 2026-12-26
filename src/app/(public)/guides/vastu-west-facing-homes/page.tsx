@@ -41,7 +41,7 @@ import { StarScatter } from '@/components/brand/StarScatter';
 const GUIDE = GUIDES.find((g) => g.slug === 'vastu-west-facing-homes')!;
 const TITLE = 'Vastu for West-Facing Homes and Plots: A Practical Guide';
 const DESCRIPTION =
-  'Is a west-facing house good as per Vastu? Where to place the main door (Sugriva, Pushpadanta, Varuna padas), a room-by-room plan, benefits, a buyer checklist for west-facing plots and what to avoid.';
+  'Is a west-facing house good as per Vastu? Where to place the main door, a room-by-room plan and a buyer checklist for west-facing plots.';
 
 const base = pageMeta(TITLE, DESCRIPTION, GUIDE.href);
 export const metadata: Metadata = {

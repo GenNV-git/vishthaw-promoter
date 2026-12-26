@@ -10,7 +10,7 @@ export const revalidate = 300;
 
 export const metadata = pageMeta(
   'Privacy Policy',
-  'How Vishthaw Promoters collects, uses and protects your information.',
+  'How Vishthaw Promoters collects, uses and protects the information you share through enquiries, calls and visits to this website.',
   '/privacy'
 );
 

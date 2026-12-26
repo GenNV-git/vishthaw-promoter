@@ -11,6 +11,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { FOUNDER, FOUNDER_INSTAGRAM } from '@/lib/founder';
 import { absoluteUrl } from '@/lib/site-config';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { FOUNDER_ID, ORG_ID, breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const metadata = pageMeta(
   `${FOUNDER.name} – Founder of Vishthaw Promoters`,
@@ -23,13 +24,15 @@ export const metadata = pageMeta(
 export default function FounderPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about' }, { name: 'Founder', path: '/founder' }])} />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
           '@type': 'Person',
+          '@id': FOUNDER_ID,
           name: FOUNDER.name,
           jobTitle: FOUNDER.role,
-          worksFor: { '@type': 'Organization', name: 'Vishthaw Promoters', url: absoluteUrl('/') },
+          worksFor: { '@id': ORG_ID },
           image: absoluteUrl(FOUNDER.photo),
           url: absoluteUrl('/founder'),
           sameAs: [FOUNDER_INSTAGRAM],

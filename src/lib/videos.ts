@@ -29,6 +29,10 @@ export type VideoItem = {
    */
   videoSrc?: string;
   title: string;
+  /** For Google's video results (YouTube only): a short English summary, upload date and length. */
+  description?: string;
+  uploadDate?: string;
+  duration?: string;
   poster: string;
   posterAlt: string;
   posterSize: { w: number; h: number };
@@ -49,6 +53,10 @@ const GREEN_PARADISE: ProjectVideos = {
     sourceUrl: `https://www.youtube.com/watch?v=${YT_ID}&t=${YT_START}s`,
     embedUrl: `https://www.youtube-nocookie.com/embed/${YT_ID}?start=${YT_START}`,
     title: 'Mahindra World City அருகே DTCP Approved Plots & Villas | Chengalpattu Growth Corridor Explained',
+    description:
+      'A walk through Vishthaw Green Paradise, DTCP approved villa plots near GST Road and Mahindra World City, and why the Chengalpattu growth corridor is drawing families and investors.',
+    uploadDate: '2026-01-04T23:07:08-08:00',
+    duration: 'PT3M14S',
     poster: '/img/videos/project-film.webp',
     posterAlt: "Video cover: GST Road's fastest growing area, premium residential plots by Vishthaw Promoters",
     posterSize: { w: 1280, h: 720 },

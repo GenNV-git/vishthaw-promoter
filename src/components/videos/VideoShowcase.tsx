@@ -1,5 +1,7 @@
 'use client';
 
+import { JsonLd } from '@/components/seo/JsonLd';
+import { videoLd } from '@/lib/seo/structured-data';
 import { useCallback, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
@@ -47,11 +49,13 @@ export function VideoShowcase({ videos, layout = 'split', placement }: { videos:
   }, []);
 
   const f = videos.featured;
+  const filmLd = videoLd(f);
 
   return (
     <div className={cn('grid gap-6', split && 'min-[900px]:grid-cols-[1.22fr_1fr] min-[900px]:items-start')}>
       {/* featured film */}
       <div className="min-w-0">
+        {filmLd && <JsonLd data={filmLd} />}
         <FilmPlayer
           video={f}
           placement={placement}

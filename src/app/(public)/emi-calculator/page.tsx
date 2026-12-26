@@ -9,6 +9,8 @@ import { Faq } from '@/components/sections/Faq';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { loadSettings } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const revalidate = 60;
 
@@ -52,6 +54,7 @@ export default async function EmiCalculatorPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }, { name: 'Plot Loan EMI Calculator', path: '/emi-calculator' }])} />
       <PageHeader
         breadcrumb="EMI Calculator"
         title="Plot loan EMI calculator"

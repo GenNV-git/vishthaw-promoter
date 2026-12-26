@@ -12,6 +12,8 @@ import { DEMO_BROCHURES, DEMO_PROJECTS, loadSettings } from '@/lib/site-data';
 import { MEDIA } from '@/lib/media';
 import type { Brochure, Project } from '@/lib/firebase/types';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const revalidate = 60;
 
@@ -43,6 +45,7 @@ export default async function BrochuresPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Brochures', path: '/brochures' }])} />
       <PageHeader
         breadcrumb="Brochures"
         title="Project brochures"

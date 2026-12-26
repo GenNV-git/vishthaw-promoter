@@ -6,6 +6,8 @@ import { ToolsGrid } from '@/components/tools/ToolsGrid';
 import { ToolsArt } from '@/components/tools/ToolsArt';
 import { loadSettings } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const revalidate = 300;
 
@@ -19,6 +21,7 @@ export default async function ToolsPage() {
   const settings = await loadSettings();
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }])} />
       <PageHeader
         breadcrumb="Calculators & Tools"
         title="Calculators & tools"

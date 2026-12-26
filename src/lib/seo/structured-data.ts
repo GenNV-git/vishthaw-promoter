@@ -1,9 +1,11 @@
 import type { SiteSettings } from '@/lib/firebase/types';
-import { BRANCH_OFFICE } from '@/lib/company';
-import { AREA_SERVED, FACEBOOK_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, absoluteUrl } from '@/lib/site-config';
+import { BRANCH_OFFICE, INSTAGRAM_URL, YOUTUBE_URL } from '@/lib/company';
+import { FOUNDER } from '@/lib/founder';
+import { ALTERNATE_NAMES, AREA_SERVED, FACEBOOK_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, absoluteUrl } from '@/lib/site-config';
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const FOUNDER_ID = `${SITE_URL}/founder#person`;
 
 const e164 = (phone: string) => {
   const digits = phone.replace(/[^\d+]/g, '');
@@ -17,7 +19,9 @@ export function organizationLd(settings: SiteSettings) {
   const c = settings.contact ?? {};
   const phones = (c.phones ?? []).filter(Boolean).map(e164);
   const social = settings.social ?? {};
-  const sameAs = [...new Set([FACEBOOK_URL, social.facebook, social.instagram, social.linkedin, social.youtube].filter(Boolean))] as string[];
+  const sameAs = [
+    ...new Set([FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL, social.facebook, social.instagram, social.linkedin, social.youtube].filter(Boolean)),
+  ] as string[];
   // The office customers visit (GST Road) unless another address is saved in Admin.
   const street = c.address || BRANCH_OFFICE;
   const pin = street.match(/\b6\d{5}\b/)?.[0];
@@ -28,11 +32,14 @@ export function organizationLd(settings: SiteSettings) {
       '@type': 'RealEstateAgent',
       '@id': ORG_ID,
       name: SITE_NAME,
+      alternateName: ALTERNATE_NAMES,
       url: SITE_URL,
-      logo: absoluteUrl('/brand/vishthaw-icon-512.png'),
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/brand/vishthaw-icon-512.png'), width: 512, height: 512 },
       image: absoluteUrl('/brand/og-image.jpg'),
       slogan: SITE_TAGLINE,
       foundingDate: '2008',
+      founder: { '@type': 'Person', '@id': FOUNDER_ID, name: FOUNDER.name },
+      knowsAbout: ['DTCP approved layouts', 'Residential villa plots', 'Plot registration in Tamil Nadu', 'Land documentation'],
       description:
         'Vishthaw Promoters is a Chennai-based developer of DTCP approved residential villa plot layouts in Chengalpattu and across Tamil Nadu, since 2008.',
       ...(phones[0] ? { telephone: phones[0] } : {}),
@@ -65,6 +72,7 @@ export function organizationLd(settings: SiteSettings) {
       '@id': WEBSITE_ID,
       url: SITE_URL,
       name: SITE_NAME,
+      alternateName: ALTERNATE_NAMES,
       inLanguage: 'en-IN',
       publisher: { '@id': ORG_ID },
     },
@@ -102,5 +110,31 @@ export function projectLd(
     ...(where
       ? { geo: { '@type': 'GeoCoordinates', latitude: where.lat, longitude: where.lng }, hasMap: where.mapsUrl }
       : {}),
+  };
+}
+
+/** Questions and answers shown on the page, so they can appear in Google and AI answers. */
+export function faqLd(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+/** A YouTube film shown on the page (needs its upload date to qualify for video results). */
+export function videoLd(v: { id: string; title: string; description?: string; poster: string; uploadDate?: string; duration?: string; embedUrl?: string; sourceUrl: string }) {
+  if (!v.uploadDate) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: v.title,
+    description: v.description || v.title,
+    thumbnailUrl: [v.poster.startsWith('http') ? v.poster : absoluteUrl(v.poster)],
+    uploadDate: v.uploadDate,
+    ...(v.duration ? { duration: v.duration } : {}),
+    ...(v.embedUrl ? { embedUrl: v.embedUrl.split('?')[0] } : {}),
+    url: v.sourceUrl,
+    publisher: { '@id': ORG_ID },
   };
 }

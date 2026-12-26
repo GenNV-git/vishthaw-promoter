@@ -4,13 +4,16 @@
    ------------------------------------------------------------------ */
 
 /** The live address. Override with NEXT_PUBLIC_SITE_URL (no trailing slash). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vishthawpromoter.com').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vishthawpromoters.com').replace(/\/+$/, '');
 
 export const SITE_NAME = 'Vishthaw Promoters';
 export const SITE_TAGLINE = 'Building Trust. Creating Future.';
 
+/** Other names people search for (the old site and Facebook page used these). */
+export const ALTERNATE_NAMES = ['Vishthaw Promoter', 'Vishthaw Builders and Promoters', 'Vishthaw'];
+
 /** Default title (Google shows about 60 characters). */
-export const DEFAULT_TITLE = 'Vishthaw Promoters | DTCP Approved Villa Plots in Chengalpattu';
+export const DEFAULT_TITLE = 'Vishthaw Promoters | DTCP Approved Villa Plots, Chengalpattu';
 
 /** Default description (Google shows about 155 characters). */
 export const DEFAULT_DESCRIPTION =

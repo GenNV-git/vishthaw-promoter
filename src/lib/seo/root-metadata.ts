@@ -64,10 +64,12 @@ const OG_IMAGE = { url: '/brand/og-image.jpg', width: 1200, height: 630, alt: 'V
  * (Next replaces openGraph/twitter as a whole, so the shared bits are repeated here.)
  */
 export function pageMeta(title: string, description: string, path: string, image?: string): Metadata {
-  const full = `${title} | ${SITE_NAME}`;
+  // Google cuts titles at about 60 characters: long ones go without the brand suffix.
+  const branded = `${title} | ${SITE_NAME}`;
+  const full = branded.length <= 60 ? branded : title;
   const images = image ? [{ url: image, alt: title }] : [OG_IMAGE];
   return {
-    title,
+    title: full === branded ? title : { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: { type: 'website', locale: 'en_IN', siteName: SITE_NAME, title: full, description, url: path, images },

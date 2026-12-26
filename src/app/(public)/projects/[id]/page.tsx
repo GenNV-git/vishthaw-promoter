@@ -63,8 +63,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const description = (first ?? `${project.name}: villa plots by Vishthaw Promoters in ${where}.`).slice(0, 158);
   // keep the title short enough for Google (about 60 characters)
   const town = where.split(',').pop()?.trim() || where;
-  const kind = project.category ? project.category.replace(/^\w/, (c) => c.toUpperCase()) : 'Plots';
-  const title = `${project.name} – ${kind} for Sale in ${town}`;
+  const kind = project.category ? project.category.replace(/\b\w/g, (c) => c.toUpperCase()) : 'Plots';
+  const title = `${project.name} – ${kind} for Sale in ${town}`.length <= 60 ? `${project.name} – ${kind} for Sale in ${town}` : `${project.name} – ${kind} in ${town}`;
   return pageMeta(title, description, `/projects/${project.id}`, project.coverImage || undefined);
 }
 

@@ -10,6 +10,8 @@ import { LayoutIllustration } from '@/components/graphics/LayoutIllustration';
 import { MEDIA } from '@/lib/media';
 import { loadAmenities, loadSettings } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const revalidate = 60;
 
@@ -34,6 +36,7 @@ export default async function AmenitiesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Amenities', path: '/amenities' }])} />
       <PageHeader
         breadcrumb="Amenities"
         title="Infrastructure in place, not promised"

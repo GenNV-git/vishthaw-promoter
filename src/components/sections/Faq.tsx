@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd';
+import { faqLd } from '@/lib/seo/structured-data';
 import { Plus } from 'lucide-react';
 
 export const FAQS = [
@@ -35,6 +37,7 @@ export const FAQS = [
 export function Faq({ items = FAQS }: { items?: { q: string; a: string }[] }) {
   return (
     <div className="space-y-3">
+      <JsonLd data={faqLd(items)} />
       {items.map((f, i) => (
         <details
           key={f.q}

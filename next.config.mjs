@@ -27,7 +27,15 @@ const nextConfig = {
    */
   async headers() {
     const cache = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }];
-    return ['/v/:path*', '/img/:path*', '/brand/:path*', '/brochures/:path*'].map((source) => ({ source, headers: cache }));
+    return [
+      ...['/v/:path*', '/img/:path*', '/brand/:path*', '/brochures/:path*'].map((source) => ({ source, headers: cache })),
+      // The *.vercel.app copies of the site stay out of Google; only the real domain is indexed.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?<vercelhost>.+\\.vercel\\.app)' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
   },
   async redirects() {
     return [

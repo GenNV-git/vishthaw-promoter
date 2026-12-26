@@ -5,6 +5,8 @@ import { MEDIA } from '@/lib/media';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import { loadProjects, loadSettings, phoneLinks } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const revalidate = 60;
 
@@ -27,6 +29,7 @@ export default async function EnquirePage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Book a Site Visit', path: '/enquire' }])} />
       <PageHeader
         breadcrumb="Enquire"
         title="Book a site visit"

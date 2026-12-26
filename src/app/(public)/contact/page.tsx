@@ -7,6 +7,8 @@ import { SectionIntro } from '@/components/sections/SectionIntro';
 import { Faq } from '@/components/sections/Faq';
 import { loadProjects, loadSettings, phoneLinks } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 import { BRANCH_OFFICE, GREEN_PARADISE_DIRECTIONS_URL } from '@/lib/company';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
@@ -34,6 +36,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])} />
       <PageHeader
         breadcrumb="Contact Us"
         title="Contact Vishthaw Promoters"

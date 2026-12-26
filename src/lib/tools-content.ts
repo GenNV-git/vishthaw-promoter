@@ -24,7 +24,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     ],
   },
   'stamp-duty-calculator': {
-    metaTitle: 'Stamp Duty Calculator Tamil Nadu – Plot & Home Registration Charges',
+    metaTitle: 'Stamp Duty & Registration Charges Calculator, Tamil Nadu',
     metaDescription: 'Calculate stamp duty and registration fee for a plot or home in Tamil Nadu on the sale value or guideline value, including the concession for women.',
     intro: 'Find the stamp duty and registration fee you pay when a sale deed is registered in Tamil Nadu, worked out on the right value.',
     how: [
@@ -53,7 +53,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     ],
   },
   'home-loan-prepayment-calculator': {
-    metaTitle: 'Home Loan Prepayment Calculator – Interest Saved by Part-Payment',
+    metaTitle: 'Home Loan Prepayment Calculator – Part-Payment Savings',
     metaDescription: 'See how much interest and how many years a home or plot loan part-payment saves, whether you keep the EMI or lower it.',
     intro: 'A part-payment cuts the loan you pay interest on. See how much it saves, and whether to shorten the loan or lower your EMI.',
     how: [
@@ -81,7 +81,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     ],
   },
   'home-loan-affordability-calculator': {
-    metaTitle: 'Home Loan Affordability Calculator – What Budget Can I Afford?',
+    metaTitle: 'Home Loan Affordability Calculator – What Can I Afford?',
     metaDescription: 'Find the plot or home budget your savings and income can support, including the bank’s loan limit, down payment and registration costs.',
     intro: 'Find the budget your savings and income can carry, after the down payment, registration and the bank’s loan limits.',
     how: [

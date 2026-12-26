@@ -7,24 +7,32 @@ import { layoutForProject } from '@/lib/layouts';
 
 export const revalidate = 3600;
 
-/** Every public page, plus one entry per project (and its 3D plot picker). */
+const abs = (u: string) => (u.startsWith('http') ? u : `${SITE_URL}${u.startsWith('/') ? u : `/${u}`}`);
+
+/**
+ * Every public page, plus one entry per project (and its 3D plot picker).
+ * No "last modified" dates: the old ones changed on every visit, and Google
+ * stops trusting sitemap dates that are not real.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-  const page = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: now,
-    changeFrequency,
-    priority,
-  });
+  const page = (
+    path: string,
+    priority: number,
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'],
+    extra: Partial<MetadataRoute.Sitemap[number]> = {}
+  ) => ({ url: `${SITE_URL}${path}`, changeFrequency, priority, ...extra });
 
   const projects = await loadProjects().catch(() => []);
   return [
-    page('/', 1, 'weekly'),
+    page('/', 1, 'weekly', { images: [abs('/brand/og-image.jpg')] }),
     page('/projects', 0.9, 'weekly'),
-    ...projects.flatMap((p) => [
-      page(`/projects/${p.id}`, 0.9, 'weekly'),
-      ...(layoutForProject(p) ? [page(`/projects/${p.id}/plots`, 0.8, 'daily')] : []),
-    ]),
+    ...projects.flatMap((p) => {
+      const images = [p.coverImage, ...(p.galleryImages ?? [])].filter((u): u is string => Boolean(u)).slice(0, 20).map(abs);
+      return [
+        page(`/projects/${p.id}`, 0.9, 'weekly', images.length ? { images } : {}),
+        ...(layoutForProject(p) ? [page(`/projects/${p.id}/plots`, 0.8, 'daily')] : []),
+      ];
+    }),
     page('/amenities', 0.7, 'monthly'),
     page('/brochures', 0.7, 'monthly'),
     page('/emi-calculator', 0.6, 'monthly'),

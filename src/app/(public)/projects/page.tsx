@@ -13,6 +13,8 @@ import { PROJECT_EXTRAS, STATS } from '@/lib/company';
 import { MEDIA } from '@/lib/media';
 import { loadProjects, loadSettings, paragraphs } from '@/lib/site-data';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const revalidate = 60;
 
@@ -32,6 +34,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }])} />
       <PageHeader
         breadcrumb="Projects"
         title="Our projects"

@@ -4,6 +4,8 @@ import { GuideCard } from '@/components/guides/GuideCard';
 import { VastuCompass } from '@/components/guides/VastuDiagrams';
 import { GUIDES } from '@/lib/guides';
 import { pageMeta } from '@/lib/seo/root-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd } from '@/lib/seo/structured-data';
 
 export const metadata = pageMeta(
   'Buyer guides',
@@ -14,6 +16,7 @@ export const metadata = pageMeta(
 export default function GuidesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Buyer Guides', path: '/guides' }])} />
       <PageHeader
         breadcrumb="Guides"
         title="Buyer guides"
